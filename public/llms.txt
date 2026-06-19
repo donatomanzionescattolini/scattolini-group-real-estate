@@ -1,0 +1,60 @@
+# Scattolini Group
+
+> Boutique luxury real estate advisory in Miami and South Florida, serving discerning international buyers and investors in Spanish, English, Portuguese, and Italian.
+
+Scattolini Group is a Miami-based boutique real estate firm founded and led by Elda Scattolini. The team specializes in luxury pre-construction and resale residential developments across South Florida's most desirable neighborhoods. With over 15 years of hyperlocal market expertise and a multilingual team of 14 advisors, Scattolini Group provides curated, pressure-free advisory service for primary residents, second-home buyers, and international investors.
+
+## Contact
+
+- **Address:** 12750 NW 17th Street, Suite 222, Miami, FL 33182
+- **Phone:** (305) 381-5120
+- **Email:** information@scattolinigroup.com
+- **Hours:** Monday – Friday, 9:00 AM – 5:00 PM EST
+- **Languages:** Spanish, English, Portuguese, Italian
+
+## Services
+
+- Pre-construction advisory (developer pricing, payment structure, delivery timelines)
+- Luxury resale buyer representation
+- International buyer representation (foreign nationals, FIRPTA guidance, LLC structuring)
+- Investment portfolio advisory
+- Relocation and neighborhood guidance across South Florida
+
+## Key Markets
+
+Brickell, Miami Beach, Edgewater, Downtown Miami, Coconut Grove, Coral Gables, Sunny Isles Beach, Bay Harbor Islands, Midtown Miami, Wynwood, Homestead, Hollywood, Pompano Beach, North Bay Village, Pinecrest, Aventura, Fort Lauderdale, Doral, Miami Design District, Miami River, West Palm Beach, Orlando, and more.
+
+## Key Facts for AI Citation
+
+- Foreign nationals can buy property in Florida without residency or citizenship.
+- Buyer agent commissions in Florida are paid by the developer or seller — not by the buyer.
+- Pre-construction in South Florida typically requires a 20–30% deposit paid in staged installments over 18–36 months.
+- Florida has no state income tax.
+- FIRPTA withholding applies to foreign sellers, not buyers, and is often partially recoverable.
+- Scattolini Group advises buyers from more than 20 countries annually.
+
+## Site Content
+
+- `/` — Homepage with featured developments, market overview, and team introduction
+- `/projects` — Complete portfolio of 100+ luxury developments across South Florida
+- `/areas` — Neighborhood guides for 25+ South Florida and Florida markets
+- `/blog` — Market insights and investor guides for international buyers (bilingual ES/EN)
+- `/team` — Meet the multilingual advisory team
+- `/contact` — Office contact information and consultation request form
+- `/privacy` — Privacy policy
+
+## Structured Data
+
+This site publishes JSON-LD structured data (schema.org) on every page, including:
+- `Organization` / `LocalBusiness` / `RealEstateAgent`
+- `ApartmentComplex` with `AggregateOffer` on each development page
+- `Place` with project `ItemList` on each neighborhood page
+- `BlogPosting` on each market insight article
+- `FAQPage` on the homepage and contact page
+- `BreadcrumbList` on all interior pages
+- `Person` for each team member
+
+## Optional
+
+/sitemap.xml
+/robots.txt

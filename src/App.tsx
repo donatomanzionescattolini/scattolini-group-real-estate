@@ -7,6 +7,7 @@ import PageMeta from './components/ui/PageMeta';
 import Footer from './components/layout/Footer';
 import Header from './components/layout/Header';
 import FloatingContact from './components/ui/FloatingContact';
+import FloatingLangToggle from './components/ui/FloatingLangToggle';
 import LeadCaptureModal from './components/ui/LeadCaptureModal';
 import { TranslationProvider } from './i18n';
 import { Analytics } from '@vercel/analytics/react';
@@ -78,6 +79,7 @@ function AppShell() {
       </main>
       <Footer />
       <FloatingContact />
+      <FloatingLangToggle />
       <LeadCaptureModal />
       <Analytics />
     </div>

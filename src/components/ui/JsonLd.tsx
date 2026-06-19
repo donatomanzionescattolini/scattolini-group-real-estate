@@ -6,6 +6,7 @@ import { blogPosts, getPostById } from '../../data/blog';
 import { contactFaq, homeFaq } from '../../data/faq';
 import { localize, localizeBody } from '../../data/localize';
 import { projects } from '../../data/projects';
+import { testimonials } from '../../data/testimonials';
 import { useTranslation } from '../../i18n';
 
 const SITE_URL = 'https://scattolinigroup.com';
@@ -18,6 +19,16 @@ const ORGANIZATION = {
   '@id': ORG_ID,
   name: 'Scattolini Group',
   url: SITE_URL,
+  description:
+    'Boutique luxury real estate advisory in Miami and South Florida, serving discerning international buyers and investors in Spanish, English, Portuguese, and Italian.',
+  slogan: 'South Florida Luxury Real Estate, Advisory-First.',
+  foundingDate: '2010',
+  founder: {
+    '@type': 'Person',
+    name: 'Elda Scattolini',
+    jobTitle: 'Founder & Broker',
+  },
+  numberOfEmployees: { '@type': 'QuantitativeValue', value: 14 },
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_URL}/brand/logo.png`,
@@ -27,6 +38,16 @@ const ORGANIZATION = {
   image: DEFAULT_IMAGE,
   telephone: '+13053815120',
   email: 'information@scattolinigroup.com',
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+13053815120',
+      email: 'information@scattolinigroup.com',
+      availableLanguage: ['Spanish', 'English', 'Portuguese', 'Italian'],
+      areaServed: 'US',
+    },
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: '12750 NW 17th Street, Suite 222',
@@ -100,8 +121,34 @@ function buildFaqSchema(items: typeof homeFaq, lang: 'es' | 'en') {
   };
 }
 
-function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>) {
+function buildReviewSchema(items: typeof testimonials, lang: 'es' | 'en') {
+  const ratings = items.map((item) => item.rating);
+  const average = ratings.reduce((sum, value) => sum + value, 0) / ratings.length;
   return {
+    '@type': ['RealEstateAgent', 'LocalBusiness'],
+    '@id': ORG_ID,
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: Number(average.toFixed(1)),
+      reviewCount: items.length,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: items.map((item) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: item.name },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: item.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      reviewBody: item.quote[lang],
+    })),
+  };
+}
+
+function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>) {  return {
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
@@ -123,6 +170,11 @@ export default function JsonLd() {
     // ── Homepage ─────────────────────────────────────────────────────────────
     if (pathname === '/') {
       graph.push(buildFaqSchema(homeFaq, lang));
+
+      // Ratings & reviews (rendered on the homepage testimonials section)
+      if (testimonials.length > 0) {
+        graph.push(buildReviewSchema(testimonials, lang));
+      }
 
       // ItemList of featured projects for the homepage
       const featured = projects.filter((p) => p.featured);

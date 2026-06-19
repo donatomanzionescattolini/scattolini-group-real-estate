@@ -201,7 +201,7 @@ export default function JsonLd() {
         };
 
         if (price) {
-          const unitCount = project.units ? parseInt(localize(project.units, 'en')) : undefined;
+          const unitCount = project.units ? parseInt(localize(project.units, 'en'), 10) : undefined;
           apartmentSchema.offers = {
             '@type': 'AggregateOffer',
             lowPrice: price,

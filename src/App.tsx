@@ -2,6 +2,7 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import ErrorBoundary from './components/ui/ErrorBoundary';
+import JsonLd from './components/ui/JsonLd';
 import PageLoader from './components/ui/PageLoader';
 import PageMeta from './components/ui/PageMeta';
 import Footer from './components/layout/Footer';
@@ -56,6 +57,7 @@ function AppShell() {
     <div className="min-h-screen bg-section-bg text-charcoal">
       <ScrollToTop />
       <PageMeta />
+      <JsonLd />
       <Header />
       <main className="pt-24">
         <ErrorBoundary>

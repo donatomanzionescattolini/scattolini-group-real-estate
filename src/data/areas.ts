@@ -71,7 +71,7 @@ export const areas: Area[] = [
       es: 'Edgewater es uno de los corredores residenciales más dinámicos de Miami, que se extiende a lo largo de la Bahía de Biscayne al norte del centro. Torres de lujo con vistas panorámicas al agua están transformando el horizonte, mientras la energía cultural de Wynwood se encuentra a pocos pasos. Una rara combinación de conectividad urbana y serena vida frente al agua.',
     },
     image: areaThumbnail('edgewater'),
-    projectCount: 7,
+    projectCount: 8,
     bannerImage: areaBanner('edgewater'),
     gallery: areaGallery('edgewater', 8),
   },

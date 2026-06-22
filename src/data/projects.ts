@@ -220,6 +220,7 @@ const projectSeeds: ProjectSeed[] = [
   { id: 'windsor-cay-resort', name: 'Windsor Cay Resort', areaId: 'orlando', areaName: 'Orlando', tagline: { en: 'A vacation-home resort designed for leisure and flexibility', es: 'Un resort de casas de vacaciones diseñado para el ocio y la flexibilidad' }, priceFrom: '$690K', type: 'resort', status: 'under-construction' },
   { id: 'doppio', name: 'Doppio Orlando', areaId: 'orlando', areaName: 'Orlando', tagline: { en: 'A dual-lifestyle resort concept near Orlando\'s major attractions', es: 'Un concepto de resort de doble estilo de vida cerca de las principales atracciones de Orlando' }, priceFrom: '$630K', type: 'resort', status: 'pre-construction' },
   { id: 'dania-project', name: 'Dania Beach Residences', areaId: 'dania-beach', areaName: 'Dania Beach', tagline: { en: 'Modern coastal living near marina, airport, and beach', es: 'Vida costera moderna cerca de la marina, el aeropuerto y la playa' }, priceFrom: '$720K', type: 'luxury', status: 'pre-construction' },
+  { id: 'anantara', name: 'Anantara Residences Miami', areaId: 'edgewater', areaName: 'Edgewater', tagline: { en: 'Thai-inspired wellness living rising 650 feet above Biscayne Bay', es: 'Vida de bienestar de inspiración tailandesa que se eleva 650 pies sobre la Bahía de Biscayne' }, priceFrom: '$1.8M', type: 'branded', status: 'pre-construction', featured: true },
 ];
 
 function rotateTake(values: string[], start: number, count: number) {

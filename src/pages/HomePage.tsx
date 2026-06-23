@@ -10,6 +10,7 @@ import WhyUs from '../components/home/WhyUs';
 import InquiryForm from '../components/ui/InquiryForm';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import { companyStats, formatStatValue } from '../data/stats';
+import { ASSETS_BASE } from '../data/media';
 import { useTranslation } from '../i18n';
 
 export default function HomePage() {
@@ -43,7 +44,7 @@ export default function HomePage() {
             <div className="mt-8 flex items-start gap-6">
               <div className="flex-shrink-0">
                 <img
-                  src="https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg"
+                  src={`${ASSETS_BASE}/elda/elda.jpg`}
                   alt="Elda Scattolini"
                   className="h-32 w-32 rounded-full border-2 border-gold object-cover shadow-card"
                 />

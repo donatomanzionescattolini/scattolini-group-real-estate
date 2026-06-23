@@ -2,9 +2,35 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Single source of truth for the remote media host. Override per-environment
+// with VITE_MEDIA_BASE_URL to migrate off the legacy (closed) AWS S3 bucket.
+const MEDIA_BASE = (process.env.VITE_MEDIA_BASE_URL || 'https://pagina-mama.s3.amazonaws.com').replace(/\/+$/, '');
+
+/** Escape a string for safe use inside a RegExp. */
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Matches the configured media host (and the legacy bucket as a fallback). */
+const mediaHostPattern = new RegExp(
+  `^(${escapeRegExp(MEDIA_BASE)}|https://pagina-mama\\.s3\\.amazonaws\\.com)/.*`,
+  'i',
+);
+
+/** Replace the `__MEDIA_BASE__` placeholder in index.html at build time. */
+function mediaBaseHtmlPlugin() {
+  return {
+    name: 'inject-media-base',
+    transformIndexHtml(html: string) {
+      return html.replaceAll('__MEDIA_BASE__', MEDIA_BASE);
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
+    mediaBaseHtmlPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
@@ -34,7 +60,9 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api/],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/pagina-mama\.s3\.amazonaws\.com\/.*/i,
+            // Host-agnostic: cache remotely hosted media regardless of which
+            // provider VITE_MEDIA_BASE_URL points at (Supabase, R2, CDN, …).
+            urlPattern: mediaHostPattern,
             handler: 'CacheFirst',
             options: {
               cacheName: 'sg-remote-images',

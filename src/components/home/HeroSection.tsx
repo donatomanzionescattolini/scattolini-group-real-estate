@@ -1,10 +1,11 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ASSETS_BASE } from '../../data/media';
 import { useTranslation } from '../../i18n';
 import PropertyFinder from './PropertyFinder';
 
-const VIDEO_SRC = 'https://pagina-mama.s3.amazonaws.com/assets2/video-homepage.mp4';
-const POSTER_SRC = 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/AriaReserve/banner.jpg';
+const VIDEO_SRC = `${ASSETS_BASE}/video-homepage.mp4`;
+const POSTER_SRC = `${ASSETS_BASE}/desarrollos/AriaReserve/banner.jpg`;
 
 export default function HeroSection() {
   const { t } = useTranslation();

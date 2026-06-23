@@ -1,4 +1,5 @@
 import { LocaleString, Project } from './types';
+import { ASSETS_BASE } from './media';
 
 type ProjectSeed = Omit<Project, 'description' | 'amenities' | 'features' | 'image' | 'floors' | 'units' | 'completionYear'>;
 
@@ -273,8 +274,8 @@ function buildDescription(project: ProjectSeed, index: number): LocaleString {
   };
 }
 
-const S3_BASE = 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos';
-const S3_AREAS_BASE = 'https://pagina-mama.s3.amazonaws.com/assets2/areas';
+const S3_BASE = `${ASSETS_BASE}/desarrollos`;
+const S3_AREAS_BASE = `${ASSETS_BASE}/areas`;
 
 function buildGallery(projectId: string, count: number): string[] {
   return Array.from({ length: count }, (_, i) => `${S3_BASE}/${projectId}/image-gallery/image (${i + 1}).jpg`);

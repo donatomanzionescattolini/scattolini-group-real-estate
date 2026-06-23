@@ -5,9 +5,11 @@ import ErrorBoundary from './components/ui/ErrorBoundary';
 import JsonLd from './components/ui/JsonLd';
 import PageLoader from './components/ui/PageLoader';
 import PageMeta from './components/ui/PageMeta';
+import SiteAnalytics from './components/ui/Analytics';
 import Footer from './components/layout/Footer';
 import Header from './components/layout/Header';
 import FloatingContact from './components/ui/FloatingContact';
+import FloatingLangToggle from './components/ui/FloatingLangToggle';
 import LeadCaptureModal from './components/ui/LeadCaptureModal';
 import { TranslationProvider } from './i18n';
 import { Analytics } from '@vercel/analytics/react';
@@ -58,6 +60,7 @@ function AppShell() {
       <ScrollToTop />
       <PageMeta />
       <JsonLd />
+      <SiteAnalytics />
       <Header />
       <main className="pt-24">
         <ErrorBoundary>
@@ -80,6 +83,7 @@ function AppShell() {
       </main>
       <Footer />
       <FloatingContact />
+      <FloatingLangToggle />
       <LeadCaptureModal />
       <Analytics />
     </div>

@@ -5,6 +5,7 @@ import { areas } from '../../data/areas';
 import { blogPosts, getPostById } from '../../data/blog';
 import { contactFaq, homeFaq } from '../../data/faq';
 import { localize, localizeBody } from '../../data/localize';
+import { ASSETS_BASE } from '../../data/media';
 import { projects } from '../../data/projects';
 import { testimonials } from '../../data/testimonials';
 import { useTranslation } from '../../i18n';
@@ -12,7 +13,7 @@ import { useTranslation } from '../../i18n';
 const SITE_URL = 'https://scattolinigroup.com';
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const DEFAULT_IMAGE = 'https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg';
+const DEFAULT_IMAGE = `${ASSETS_BASE}/elda/elda.jpg`;
 
 const ORGANIZATION = {
   '@type': ['RealEstateAgent', 'LocalBusiness'],

@@ -12,6 +12,47 @@ function normalize(value: string): string {
   return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
+function toTokens(query: string): string[] {
+  return normalize(query)
+    .replace(/[-_/]+/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function buildSearchText(project: (typeof projects)[number]): string {
+  return normalize([
+    project.name,
+    project.areaName,
+    project.id.replace(/[-_]/g, ' '),
+    project.tagline.en,
+    project.tagline.es,
+  ].join(' '));
+}
+
+function scoreProjectMatch(project: (typeof projects)[number], query: string, tokens: string[]): number {
+  if (!tokens.length) return 0;
+
+  const normalizedQuery = normalize(query.trim());
+  const name = normalize(project.name);
+  const area = normalize(project.areaName);
+  const slug = normalize(project.id.replace(/[-_]/g, ' '));
+  const haystack = buildSearchText(project);
+
+  let score = 0;
+  if (normalizedQuery && name.includes(normalizedQuery)) score += 8;
+  if (normalizedQuery && area.includes(normalizedQuery)) score += 6;
+
+  for (const token of tokens) {
+    if (name.includes(token)) score += 4;
+    if (area.includes(token)) score += 3;
+    if (slug.includes(token)) score += 2;
+    if (haystack.includes(token)) score += 1;
+  }
+
+  return score;
+}
+
 export default function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useTranslation();
@@ -25,13 +66,28 @@ export default function ProjectsPage() {
   );
 
   const visibleProjects = useMemo(() => {
-    const needle = normalize(searchQuery.trim());
+    const tokens = toTokens(searchQuery.trim());
     const filtered = projects.filter((project) => {
       if (activeAreaId !== 'all' && project.areaId !== activeAreaId) return false;
-      if (needle && !normalize(`${project.name} ${project.areaName}`).includes(needle)) return false;
-      return true;
+
+      if (!tokens.length) return true;
+
+      const searchableText = buildSearchText(project);
+      return tokens.every((token) => searchableText.includes(token));
     });
-    return [...filtered].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.name.localeCompare(b.name));
+
+    const withScore = filtered.map((project) => ({
+      project,
+      score: scoreProjectMatch(project, searchQuery, tokens),
+    }));
+
+    return withScore
+      .sort((a, b) =>
+        Number(Boolean(b.project.featured)) - Number(Boolean(a.project.featured))
+        || b.score - a.score
+        || a.project.name.localeCompare(b.project.name),
+      )
+      .map(({ project }) => project);
   }, [activeAreaId, searchQuery]);
 
   const updateParam = (key: string, value: string) => {

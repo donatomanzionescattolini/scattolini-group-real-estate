@@ -42,7 +42,7 @@ export default function ProjectFilter({ areas, activeAreaId, onAreaChange, searc
         />
         <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
       </div>
-      <div className="flex flex-wrap gap-3">
+      <div className="hidden flex-wrap gap-3 md:flex">
         <FilterPill active={activeAreaId === 'all'} onClick={() => onAreaChange('all')}>
           {t('projectFilter.allAreas')}
         </FilterPill>

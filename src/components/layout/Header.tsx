@@ -1,6 +1,6 @@
-import { Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, Search, X } from 'lucide-react';
+import { FormEvent, useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from '../../i18n';
 
 /**
@@ -62,7 +62,9 @@ const NAV_STYLES: Record<NavTheme, {
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const location = useLocation();
+  const navigate = useNavigate();
   const { t, lang, setLang } = useTranslation();
   const c = NAV_STYLES[NAV_THEME];
 
@@ -85,6 +87,14 @@ export default function Header() {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const next = searchQuery.trim();
+    const target = next ? `/projects?q=${encodeURIComponent(next)}` : '/projects';
+    navigate(target);
+    setMobileOpen(false);
+  };
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-shadow duration-500 ${c.header} ${scrolled ? c.scrolledShadow : ''}`}>
@@ -117,6 +127,24 @@ export default function Header() {
                 {item.label}
               </NavLink>
             ))}
+
+            <form onSubmit={submitSearch} className="relative hidden lg:block">
+              <input
+                type="search"
+                className="h-11 w-56 border border-navy/[0.14] bg-white px-4 pr-10 text-sm text-navy placeholder:text-muted focus:border-gold focus:outline-none"
+                placeholder={t('projectFilter.searchPlaceholder')}
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                aria-label={t('projectFilter.searchPlaceholder')}
+              />
+              <button
+                type="submit"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-navy"
+                aria-label={t('projectFilter.searchPlaceholder')}
+              >
+                <Search size={16} />
+              </button>
+            </form>
 
             {/* Language toggle */}
             <div className={`flex items-center gap-1 border ${c.toggleBorder} px-1 py-1`}>
@@ -155,6 +183,23 @@ export default function Header() {
       {mobileOpen ? (
         <div className={`${c.mobilePanel} lg:hidden`}>
           <div className="site-container flex flex-col py-6">
+            <form onSubmit={submitSearch} className="relative mb-4">
+              <input
+                type="search"
+                className="h-11 w-full border border-navy/[0.14] bg-white px-4 pr-10 text-sm text-navy placeholder:text-muted focus:border-gold focus:outline-none"
+                placeholder={t('projectFilter.searchPlaceholder')}
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                aria-label={t('projectFilter.searchPlaceholder')}
+              />
+              <button
+                type="submit"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-navy"
+                aria-label={t('projectFilter.searchPlaceholder')}
+              >
+                <Search size={16} />
+              </button>
+            </form>
             {navigation.map((item) => (
               <NavLink
                 key={item.to}

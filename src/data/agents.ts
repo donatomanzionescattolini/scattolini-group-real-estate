@@ -1,7 +1,6 @@
 import { Agent } from './types';
-import { ASSETS_BASE } from './media';
 
-const S3 = `${ASSETS_BASE}/asociados`;
+const S3 = 'https://pagina-mama.s3.amazonaws.com/assets2/asociados';
 
 const ROLES = {
   ownerAgent: { en: 'Owner & Agent', es: 'Propietaria y Agente' },

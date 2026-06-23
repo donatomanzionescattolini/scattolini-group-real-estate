@@ -1,10 +1,9 @@
 ﻿import AgentCard from '../components/team/AgentCard';
 import SectionHeader from '../components/ui/SectionHeader';
 import { agents } from '../data/agents';
-import { ASSETS_BASE } from '../data/media';
 import { useTranslation } from '../i18n';
 
-const TEAM_HERO_BG = `${ASSETS_BASE}/asociados/backgroundImage.jpg`;
+const TEAM_HERO_BG = 'https://pagina-mama.s3.amazonaws.com/assets2/asociados/backgroundImage.jpg';
 
 export default function TeamPage() {
   const { t } = useTranslation();

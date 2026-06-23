@@ -1,7 +1,6 @@
 import { Area } from './types';
-import { ASSETS_BASE } from './media';
 
-const S3_AREAS = `${ASSETS_BASE}/areas`;
+const S3_AREAS = 'https://pagina-mama.s3.amazonaws.com/assets2/areas';
 
 function areaGallery(areaId: string, count: number): string[] {
   return Array.from({ length: count }, (_, i) => `${S3_AREAS}/${areaId}/carousel-${i + 1}.webp`);

@@ -2,12 +2,11 @@ import { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { areas } from '../../data/areas';
 import { getPostById } from '../../data/blog';
-import { ASSETS_BASE } from '../../data/media';
 import { projects } from '../../data/projects';
 import { useTranslation } from '../../i18n';
 
 const SITE_URL = 'https://scattolinigroup.com';
-const DEFAULT_OG_IMAGE = `${ASSETS_BASE}/elda/elda.jpg`;
+const DEFAULT_OG_IMAGE = 'https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg';
 
 const ROUTE_KEYS: Record<string, string> = {
   '/': 'seo.home',

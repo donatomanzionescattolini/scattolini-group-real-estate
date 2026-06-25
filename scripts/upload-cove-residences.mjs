@@ -1,0 +1,344 @@
+/* eslint-env node */
+import { readFileSync, existsSync, mkdirSync } from "node:fs";
+import { resolve, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import { execFileSync } from "node:child_process";
+import { S3Client, PutObjectCommand, ListObjectsV2Command, HeadObjectCommand } from "@aws-sdk/client-s3";
+import sharp from "sharp";
+
+const __dir = dirname(fileURLToPath(import.meta.url));
+const root = resolve(__dir, "..");
+
+function loadDotEnv(path) {
+  if (!existsSync(path)) return;
+  for (const line of readFileSync(path, "utf-8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eqIdx = trimmed.indexOf("=");
+    if (eqIdx === -1) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, "");
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
+loadDotEnv(resolve(root, ".env.local"));
+loadDotEnv(resolve(root, ".env"));
+
+const PROJECT_ID = "cove-residences";
+const AREA_ID = "edgewater";
+const PREFIX = `assets2/desarrollos/${PROJECT_ID}`;
+const GALLERY_PREFIX = `${PREFIX}/image-gallery`;
+const PDF_PREFIX = `${PREFIX}/pdfs`;
+const THUMB_KEYS = [
+  `assets2/areas/${AREA_ID}/${PROJECT_ID}.webp`,
+  `assets/areas/${AREA_ID}/${PROJECT_ID}.webp`,
+];
+const CACHE_DIR = resolve(root, ".tmp-cove-media-cache");
+
+const SOURCE_DIR = (() => {
+  const candidates = [
+    process.env.SOURCE_DIR,
+    join(homedir(), "Downloads", "_The_Cove_Residences_Broker_Toolkit"),
+    resolve(root, "_The_Cove_Residences_Broker_Toolkit"),
+  ].filter(Boolean);
+  return candidates.find((p) => existsSync(p)) || candidates[0];
+})();
+
+const SOURCE_ZIP = (() => {
+  const candidates = [
+    process.env.SOURCE_ZIP,
+    join(homedir(), "Downloads", "_The_Cove_Residences_Broker_Toolkit.zip"),
+  ].filter(Boolean);
+  return candidates.find((p) => existsSync(p)) || candidates[0];
+})();
+
+const BANNER_SRC = "04 Renderings/The Cove Hero _Day.png";
+const THUMB_SRC = "04 Renderings/TheCove_Pool_Aerial.png";
+const GALLERY_SRCS = [
+  "04 Renderings/The Cove Hero _Day.png",
+  "04 Renderings/The Cove Hero_Twilight.jpg",
+  "04 Renderings/TheCove_Pool_Aerial.png",
+  "04 Renderings/The Cove_Pool.png",
+  "04 Renderings/The Cove_Lobby_01.jpg",
+  "04 Renderings/The Cove__Living_03.jpg",
+];
+const PDF_SRCS = {
+  brochure: "02 Brochures/TheCove_RestaurantOffering 051726.pdf",
+  hoja: "01 Fact Sheet/The Cove Fact Sheet 2026.03.17.pdf",
+  planos: "03 Floor Plans/The Cove_Keyplans.pdf",
+};
+
+function parseIni(text) {
+  const out = {};
+  let section = null;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#") || line.startsWith(";")) continue;
+    const sec = line.match(/^\[(.+)]$/);
+    if (sec) {
+      section = sec[1].trim();
+      out[section] = out[section] || {};
+      continue;
+    }
+    const eqIdx = line.indexOf("=");
+    if (!section || eqIdx === -1) continue;
+    out[section][line.slice(0, eqIdx).trim()] = line.slice(eqIdx + 1).trim();
+  }
+  return out;
+}
+
+function loadAwsCredentials() {
+  const envAccess = process.env.AWS_ACCESS_KEY_ID || process.env.VITE_AWS_ACCESS_KEY_ID || "";
+  const envSecret = process.env.AWS_SECRET_ACCESS_KEY || process.env.VITE_AWS_SECRET_ACCESS_KEY || "";
+  const envSession = process.env.AWS_SESSION_TOKEN || process.env.VITE_AWS_SESSION_TOKEN || undefined;
+  if (envAccess && envSecret) {
+    return {
+      credentials: {
+        accessKeyId: envAccess,
+        secretAccessKey: envSecret,
+        ...(envSession ? { sessionToken: envSession } : {}),
+      },
+      source: "env-vars",
+      profile: null,
+    };
+  }
+
+  const credPath = join(homedir(), ".aws", "credentials");
+  if (!existsSync(credPath)) return { credentials: null, source: "none", profile: null };
+
+  const ini = parseIni(readFileSync(credPath, "utf-8"));
+  const available = Object.keys(ini);
+  const candidates = [process.env.AWS_PROFILE, "default", "donato manzione", "278754547329", available[0]].filter(Boolean);
+  for (const profile of candidates) {
+    const section = ini[profile];
+    if (!section?.aws_access_key_id || !section?.aws_secret_access_key) continue;
+    return {
+      credentials: {
+        accessKeyId: section.aws_access_key_id,
+        secretAccessKey: section.aws_secret_access_key,
+        ...(section.aws_session_token ? { sessionToken: section.aws_session_token } : {}),
+      },
+      source: "shared-credentials-file",
+      profile,
+    };
+  }
+
+  return { credentials: null, source: "none", profile: null };
+}
+
+function psQuote(str) {
+  return `'${String(str).replace(/'/g, "''")}'`;
+}
+
+function extractFromZip(relPath) {
+  if (!SOURCE_ZIP || !existsSync(SOURCE_ZIP)) {
+    throw new Error(`Source file not found in extracted folder and zip is unavailable: ${relPath}`);
+  }
+
+  const target = resolve(CACHE_DIR, relPath.replace(/[\\/]/g, "/"));
+  if (existsSync(target)) return target;
+  mkdirSync(dirname(target), { recursive: true });
+
+  const ps = [
+    "Add-Type -AssemblyName System.IO.Compression.FileSystem",
+    `$zip = ${psQuote(SOURCE_ZIP)}`,
+    `$entryPath = ${psQuote(relPath.replace(/\\/g, "/"))}`,
+    `$target = ${psQuote(target)}`,
+    "$z = [System.IO.Compression.ZipFile]::OpenRead($zip)",
+    "try {",
+    "  $entry = $z.Entries | Where-Object { $_.FullName -eq $entryPath } | Select-Object -First 1",
+    "  if (-not $entry) { throw \"Zip entry not found: $entryPath\" }",
+    "  $dir = Split-Path -Parent $target",
+    "  if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }",
+    "  [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $target, $true)",
+    "} finally {",
+    "  $z.Dispose()",
+    "}",
+  ].join("; ");
+
+  execFileSync("powershell.exe", ["-NoProfile", "-Command", ps], { stdio: "pipe" });
+  return target;
+}
+
+function resolveSourceFile(relPath) {
+  const local = SOURCE_DIR ? join(SOURCE_DIR, relPath) : null;
+  if (local && existsSync(local)) return local;
+  return extractFromZip(relPath);
+}
+
+async function optimizeJpeg(absPath, maxWidth) {
+  return sharp(absPath)
+    .rotate()
+    .resize({ width: maxWidth, withoutEnlargement: true })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+}
+
+async function optimizeWebp(absPath, width, height) {
+  return sharp(absPath)
+    .rotate()
+    .resize({ width, height, fit: "cover", position: "attention", withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toBuffer();
+}
+
+const REGION = process.env.AWS_REGION || process.env.VITE_AWS_REGION || "us-east-1";
+const BUCKET = process.env.S3_BUCKET || process.env.VITE_S3_BUCKET || "pagina-mama";
+const aws = loadAwsCredentials();
+
+if (!aws.credentials) {
+  console.error("Missing usable AWS credentials. Env vars are absent and no readable shared credential profile was found.");
+  process.exit(1);
+}
+
+const s3 = new S3Client({ region: REGION, credentials: aws.credentials });
+
+async function upload(buffer, key, contentType) {
+  console.log(`   uploading -> ${key} (${buffer.length} bytes)`);
+  await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: buffer, ContentType: contentType }));
+}
+
+async function headKey(key) {
+  const r = await s3.send(new HeadObjectCommand({ Bucket: BUCKET, Key: key }));
+  return {
+    key,
+    size: r.ContentLength || 0,
+    type: r.ContentType || "",
+    modified: r.LastModified ? r.LastModified.toISOString() : "",
+  };
+}
+
+async function listPrefix(prefix) {
+  const out = [];
+  let token;
+  do {
+    const r = await s3.send(new ListObjectsV2Command({ Bucket: BUCKET, Prefix: prefix, ContinuationToken: token }));
+    for (const item of r.Contents || []) out.push({ key: item.Key, size: item.Size || 0 });
+    token = r.IsTruncated ? r.NextContinuationToken : undefined;
+  } while (token);
+  return out;
+}
+
+function errMsg(err) {
+  return err?.message || err?.name || String(err);
+}
+
+async function main() {
+  console.log(`Project : ${PROJECT_ID}`);
+  console.log(`Area    : ${AREA_ID}`);
+  console.log(`Bucket  : ${BUCKET}`);
+  console.log(`Region  : ${REGION}`);
+  console.log(`Source  : ${SOURCE_DIR || "(not found)"}`);
+  console.log(`Zip     : ${SOURCE_ZIP || "(not found)"}`);
+  console.log(`AWS     : ${aws.source}${aws.profile ? ` (${aws.profile})` : ""}`);
+  console.log(`Target  : s3://${BUCKET}/${PREFIX}\n`);
+
+  const uploaded = [];
+  const skipped = [];
+
+  // Thumbnail
+  try {
+    console.log(`\n[1/4] Thumbnail: ${THUMB_SRC}`);
+    const src = resolveSourceFile(THUMB_SRC);
+    console.log(`   source -> ${src}`);
+    const buf = await optimizeWebp(src, 1200, 900);
+    for (const key of THUMB_KEYS) {
+      await upload(buf, key, "image/webp");
+      uploaded.push(key);
+    }
+  } catch (err) {
+    const msg = `Thumbnail failed (${THUMB_SRC}): ${errMsg(err)}`;
+    console.log(`   error -> ${msg}`);
+    skipped.push(msg);
+  }
+
+  // Banner
+  try {
+    console.log(`\n[2/4] Banner: ${BANNER_SRC}`);
+    const src = resolveSourceFile(BANNER_SRC);
+    console.log(`   source -> ${src}`);
+    const buf = await optimizeJpeg(src, 2560);
+    await upload(buf, `${PREFIX}/banner.jpg`, "image/jpeg");
+    uploaded.push(`${PREFIX}/banner.jpg`);
+  } catch (err) {
+    const msg = `Banner failed (${BANNER_SRC}): ${errMsg(err)}`;
+    console.log(`   error -> ${msg}`);
+    skipped.push(msg);
+  }
+
+  // Gallery
+  let index = 1;
+  for (const rel of GALLERY_SRCS) {
+    try {
+      console.log(`\n[3/4] Gallery ${index}: ${rel}`);
+      const src = resolveSourceFile(rel);
+      console.log(`   source -> ${src}`);
+      const buf = await optimizeJpeg(src, 2400);
+      const key = `${GALLERY_PREFIX}/image (${index}).jpg`;
+      await upload(buf, key, "image/jpeg");
+      uploaded.push(key);
+      index += 1;
+    } catch (err) {
+      const msg = `Gallery failed (${rel}): ${errMsg(err)}`;
+      console.log(`   error -> ${msg}`);
+      skipped.push(msg);
+    }
+  }
+
+  // PDFs
+  for (const [name, rel] of Object.entries(PDF_SRCS)) {
+    try {
+      console.log(`\n[4/4] PDF ${name}: ${rel}`);
+      const src = resolveSourceFile(rel);
+      console.log(`   source -> ${src}`);
+      await upload(readFileSync(src), `${PDF_PREFIX}/${name}.pdf`, "application/pdf");
+      uploaded.push(`${PDF_PREFIX}/${name}.pdf`);
+    } catch (err) {
+      const msg = `PDF failed (${name}: ${rel}): ${errMsg(err)}`;
+      console.log(`   error -> ${msg}`);
+      skipped.push(msg);
+    }
+  }
+
+  console.log("Uploaded:");
+  for (const key of uploaded) console.log(` - ${key}`);
+  if (skipped.length) {
+    console.log("\nSkipped:");
+    for (const msg of skipped) console.log(` - ${msg}`);
+  }
+
+  if (uploaded.length) {
+    console.log("\nHead verification:");
+    for (const key of uploaded) {
+      const meta = await headKey(key);
+      console.log(` - ${meta.key} | ${meta.size} bytes | ${meta.type}`);
+    }
+
+    const devObjects = await listPrefix(`${PREFIX}/`);
+    const areaObjectsAssets2 = await listPrefix(`assets2/areas/${AREA_ID}/`);
+    const areaObjectsAssets = await listPrefix(`assets/areas/${AREA_ID}/`);
+    const coveAreaObjectsAssets2 = areaObjectsAssets2.filter((o) => o.key.endsWith(`/${PROJECT_ID}.webp`));
+    const coveAreaObjectsAssets = areaObjectsAssets.filter((o) => o.key.endsWith(`/${PROJECT_ID}.webp`));
+
+    console.log(`\nList verification (${PREFIX}/):`);
+    for (const item of devObjects) console.log(` - ${item.key} | ${item.size} bytes`);
+
+    console.log(`\nList verification (assets2/areas/${AREA_ID}/ filtered to ${PROJECT_ID}):`);
+    for (const item of coveAreaObjectsAssets2) console.log(` - ${item.key} | ${item.size} bytes`);
+
+    console.log(`\nList verification (assets/areas/${AREA_ID}/ filtered to ${PROJECT_ID}):`);
+    for (const item of coveAreaObjectsAssets) console.log(` - ${item.key} | ${item.size} bytes`);
+  } else {
+    console.log("\nVerification skipped: no objects were uploaded.");
+  }
+
+  console.log(`\nGallery images uploaded: ${uploaded.filter((k) => k.includes("/image-gallery/")).length}`);
+}
+
+main().catch((err) => {
+  console.error(`${err?.name || "Error"}: ${errMsg(err)}`);
+  process.exit(1);
+});
+

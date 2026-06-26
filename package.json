@@ -9,6 +9,7 @@
     "lint": "eslint . --ext ts,tsx --max-warnings 0",
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.mjs",
+    "media:web": "node scripts/fetch-web-media.mjs",
     "mobile:sync": "npm run build && cap sync",
     "mobile:android": "npm run build && cap sync android && cap open android",
     "mobile:ios": "npm run build && cap sync ios && cap open ios"

@@ -12,6 +12,7 @@
     "media:web": "node scripts/fetch-web-media.mjs",
     "media:ft-lauderdale": "node scripts/upload-web-media.mjs --upload --ids andare-residences,ritz-carlton-estero-bay-residences,sixth-and-rio,viceroy-fort-lauderdale,ombelle,3000-waterside",
     "media:bungalow-east": "node scripts/upload-bungalow-east.mjs",
+    "media:ombelle": "node scripts/upload-ombelle.mjs",
     "mobile:sync": "npm run build && cap sync",
     "mobile:android": "npm run build && cap sync android && cap open android",
     "mobile:ios": "npm run build && cap sync ios && cap open ios"

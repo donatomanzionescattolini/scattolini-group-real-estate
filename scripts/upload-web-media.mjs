@@ -244,9 +244,22 @@ function imageCandidates(html, baseUrl) {
   }
   // inline background-image
   for (const m of html.matchAll(/background-image:\s*url\((['"]?)([^'")]+)\1\)/gi)) add(m[2]);
+
+  // Next.js pages (e.g. Paperflite) often store media in __NEXT_DATA__ JSON.
+  const nextDataRaw = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/i)?.[1];
+  if (nextDataRaw) {
+    try {
+      const nextData = JSON.parse(nextDataRaw);
+      const blob = JSON.stringify(nextData);
+      for (const m of blob.matchAll(/https?:\/\/[^"\\\s]+/g)) add(m[0], true);
+    } catch {
+      // Non-fatal: keep regular extraction path.
+    }
+  }
+
   // filter: drop obvious logos/icons/svg/tiny
   const isFileExtImage = (u) => /\.(jpe?g|png|webp|avif)(\?|$)/i.test(u);
-  const isImageCdnWithoutExt = (u) => /(ik\.imagekit\.io|paperflite\.com\/.*\/images\/)/i.test(u);
+  const isImageCdnWithoutExt = (u) => /(ik\.imagekit\.io|paperflite\.com\/.*\/images\/|d2uav5q06z9nv6\.cloudfront\.net\/.*\/images\/)/i.test(u);
   const ok = [...urls].filter((u) => (isFileExtImage(u) || isImageCdnWithoutExt(u)) && !/(logo|icon|favicon|sprite|placeholder|avatar|loader|spinner)/i.test(u));
   return ok.map((u) => ({ u, hero: hero.has(u) }));
 }

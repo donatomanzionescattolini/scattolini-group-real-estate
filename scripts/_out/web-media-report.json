@@ -1,38 +1,10 @@
 [
   {
-    "id": "andare-residences",
-    "status": "ok",
-    "site": "https://andareresidences.com/",
-    "source": "curated",
-    "images": 5
-  },
-  {
-    "id": "ritz-carlton-estero-bay-residences",
-    "status": "ok",
-    "site": "https://www.theresidencesesterobay.com/broker-resources",
-    "source": "curated",
-    "images": 1
-  },
-  {
-    "id": "sixth-and-rio",
-    "status": "ok",
-    "site": "https://sixthandrio.com/",
-    "source": "curated",
-    "images": 8
-  },
-  {
-    "id": "viceroy-fort-lauderdale",
-    "status": "ok",
-    "site": "https://viceroyfortlauderdale.com/",
-    "source": "curated",
-    "images": 8
-  },
-  {
     "id": "ombelle",
     "status": "ok",
     "site": "https://views.paperflite.com/collections/67266a1e65b297622c1724fc/sections/67250ca37bb2813289194c96?utm_source=Paperflite%20Link",
     "source": "curated",
-    "images": 1
+    "images": 8
   },
   {
     "id": "3000-waterside",

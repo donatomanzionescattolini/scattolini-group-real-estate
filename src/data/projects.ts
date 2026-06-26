@@ -389,19 +389,16 @@ function buildDescription(project: ProjectSeed, index: number): LocaleString {
   };
 }
 
-const S3_BASE = 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos';
-const S3_AREAS_BASE = 'https://pagina-mama.s3.amazonaws.com/assets2/areas';
-
 function buildGallery(projectId: string, count: number): string[] {
-  return Array.from({ length: count }, (_, i) => `${S3_BASE}/${projectId}/image-gallery/image (${i + 1}).jpg`);
+  return Array.from({ length: count }, (_, i) => `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${projectId}/image-gallery/image (${i + 1}).jpg`);
 }
 
 export const projects: Project[] = projectSeeds.map((project, index) => {
   const unitCount = 90 + ((index * 13) % 260);
   return {
     ...project,
-    image: project.image ?? `${S3_BASE}/${project.id}/image-gallery/image (1).jpg`,
-    thumbnail: project.thumbnail ?? `${S3_AREAS_BASE}/${project.areaId}/${project.id}.webp`,
+    image: project.image ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/image-gallery/image (1).jpg`,
+    thumbnail: project.thumbnail ?? `https://pagina-mama.s3.amazonaws.com/assets2/areas/${project.areaId}/${project.id}.webp`,
     description: buildDescription(project, index),
     amenities: buildAmenities(project, index),
     features: buildFeatures(project, index),
@@ -409,9 +406,9 @@ export const projects: Project[] = projectSeeds.map((project, index) => {
     units: { en: `${unitCount} residences`, es: `${unitCount} residencias` },
     completionYear: completionMap[project.status][index % completionMap[project.status].length],
     gallery: project.gallery ?? buildGallery(project.id, 6 + (index % 5)),
-    factsheetPdf: project.factsheetPdf ?? `${S3_BASE}/${project.id}/pdfs/hoja.pdf`,
-    floorplansPdf: project.floorplansPdf ?? `${S3_BASE}/${project.id}/pdfs/planos.pdf`,
-    videoUrl: project.videoUrl ?? `${S3_BASE}/${project.id}/video.mp4`,
+    factsheetPdf: project.factsheetPdf ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/pdfs/hoja.pdf`,
+    floorplansPdf: project.floorplansPdf ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/pdfs/planos.pdf`,
+    videoUrl: project.videoUrl ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/video.mp4`,
   };
 });
 

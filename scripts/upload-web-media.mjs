@@ -125,7 +125,7 @@ const TARGET_IDS = new Set([
   "9900-west","mandarin-hotel-and-residences","ocean-terrace-miami-beach","shore-club-private-residences",
   "pagani-north-bay-village","ritz-carlton-residences-south-beach","avenia-by-fendi-casa",
   "four-seasons-private-residences-coconut-grove","ocean-house","six-fisher-island","the-perigon-miami-beach",
-  "the-mansions-on-fisher-island","andare-residences","ritz-carlton-estero-bay-residences","sixth-and-rio","viceroy-fort-lauderdale",
+  "the-mansions-on-fisher-island","andare-residences","ritz-carlton-estero-bay-residences","sixth-and-rio","viceroy-fort-lauderdale","ombelle","3000-waterside",
 ]);
 
 /**
@@ -137,6 +137,8 @@ const OFFICIAL_SITES = {
   "ritz-carlton-estero-bay-residences": "https://www.theresidencesesterobay.com/broker-resources",
   "sixth-and-rio": "https://sixthandrio.com/",
   "viceroy-fort-lauderdale": "https://viceroyfortlauderdale.com/",
+  "ombelle": "https://views.paperflite.com/collections/67266a1e65b297622c1724fc/sections/67250ca37bb2813289194c96?utm_source=Paperflite%20Link",
+  "3000-waterside": "https://3000waterside.com/",
 };
 
 /* ----------------------------- parse projects --------------------------- */
@@ -243,7 +245,9 @@ function imageCandidates(html, baseUrl) {
   // inline background-image
   for (const m of html.matchAll(/background-image:\s*url\((['"]?)([^'")]+)\1\)/gi)) add(m[2]);
   // filter: drop obvious logos/icons/svg/tiny
-  const ok = [...urls].filter((u) => /\.(jpe?g|png|webp|avif)(\?|$)/i.test(u) && !/(logo|icon|favicon|sprite|placeholder|avatar|loader|spinner)/i.test(u));
+  const isFileExtImage = (u) => /\.(jpe?g|png|webp|avif)(\?|$)/i.test(u);
+  const isImageCdnWithoutExt = (u) => /(ik\.imagekit\.io|paperflite\.com\/.*\/images\/)/i.test(u);
+  const ok = [...urls].filter((u) => (isFileExtImage(u) || isImageCdnWithoutExt(u)) && !/(logo|icon|favicon|sprite|placeholder|avatar|loader|spinner)/i.test(u));
   return ok.map((u) => ({ u, hero: hero.has(u) }));
 }
 

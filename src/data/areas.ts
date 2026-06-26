@@ -201,7 +201,7 @@ export const areas: Area[] = [
       es: 'Homestead ofrece una calidad de vida excepcional anclada en la belleza natural: el Parque Nacional de los Everglades, la Bahía de Biscayne y una próspera comunidad local. Nuevos desarrollos planificados están trayendo amenidades modernas y viviendas contemporáneas a este centro de rápido crecimiento del sur de Miami-Dade.',
     },
     image: areaThumbnail('homestead'),
-    projectCount: 5,
+    projectCount: 7,
     bannerImage: areaBanner('homestead'),
     gallery: areaGallery('homestead', 6),
   },

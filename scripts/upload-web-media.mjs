@@ -24,8 +24,10 @@
  *   node scripts/upload-web-media.mjs --dry-run --all      # all projects, not just targets
  */
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import { execFileSync } from "node:child_process";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 
@@ -55,20 +57,55 @@ const idsArg = args.find((a) => a.startsWith("--ids="));
 const ONLY_IDS = idsArg ? idsArg.slice("--ids=".length).split(",").map((s) => s.trim()).filter(Boolean) : null;
 
 const REGION = process.env.AWS_REGION || process.env.VITE_AWS_REGION || "us-east-1";
-const ACCESS_KEY = process.env.AWS_ACCESS_KEY_ID || process.env.VITE_AWS_ACCESS_KEY_ID || "";
-const SECRET_KEY = process.env.AWS_SECRET_ACCESS_KEY || process.env.VITE_AWS_SECRET_ACCESS_KEY || "";
-const SESSION_TOKEN = process.env.AWS_SESSION_TOKEN || process.env.VITE_AWS_SESSION_TOKEN || undefined;
 const BUCKET = process.env.S3_BUCKET || process.env.VITE_S3_BUCKET || "pagina-mama";
 
-const s3 = !DRY_RUN
+function parseIni(text) {
+  const out = {};
+  let section = null;
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#") || line.startsWith(";")) continue;
+    const sec = line.match(/^\[(.+)]$/);
+    if (sec) { section = sec[1].trim(); out[section] = out[section] || {}; continue; }
+    const eqIdx = line.indexOf("=");
+    if (!section || eqIdx === -1) continue;
+    out[section][line.slice(0, eqIdx).trim()] = line.slice(eqIdx + 1).trim();
+  }
+  return out;
+}
+
+function loadAwsCredentials() {
+  const envAccess = process.env.AWS_ACCESS_KEY_ID || process.env.VITE_AWS_ACCESS_KEY_ID || "";
+  const envSecret = process.env.AWS_SECRET_ACCESS_KEY || process.env.VITE_AWS_SECRET_ACCESS_KEY || "";
+  const envSession = process.env.AWS_SESSION_TOKEN || process.env.VITE_AWS_SESSION_TOKEN || undefined;
+  if (envAccess && envSecret) {
+    return { credentials: { accessKeyId: envAccess, secretAccessKey: envSecret, ...(envSession ? { sessionToken: envSession } : {}) }, source: "env-vars", profile: null };
+  }
+
+  const credPath = join(homedir(), ".aws", "credentials");
+  if (!existsSync(credPath)) return { credentials: null, source: "none", profile: null };
+
+  const ini = parseIni(readFileSync(credPath, "utf-8"));
+  const candidates = [process.env.AWS_PROFILE, "default", ...Object.keys(ini)].filter(Boolean);
+  for (const profile of candidates) {
+    const section = ini[profile];
+    if (!section?.aws_access_key_id || !section?.aws_secret_access_key) continue;
+    return { credentials: { accessKeyId: section.aws_access_key_id, secretAccessKey: section.aws_secret_access_key, ...(section.aws_session_token ? { sessionToken: section.aws_session_token } : {}) }, source: "shared-credentials-file", profile };
+  }
+
+  return { credentials: null, source: "none", profile: null };
+}
+
+const aws = loadAwsCredentials();
+const s3 = !DRY_RUN && aws.credentials
   ? new S3Client({
       region: REGION,
-      credentials: { accessKeyId: ACCESS_KEY, secretAccessKey: SECRET_KEY, ...(SESSION_TOKEN ? { sessionToken: SESSION_TOKEN } : {}) },
+      credentials: aws.credentials,
     })
   : null;
 
-if (!DRY_RUN && (!ACCESS_KEY || !SECRET_KEY)) {
-  console.error("Missing AWS credentials in env (.env.local). Aborting upload.");
+if (!DRY_RUN && !aws.credentials) {
+  console.error("Missing AWS credentials in env or ~/.aws/credentials. Aborting upload.");
   process.exit(1);
 }
 
@@ -88,7 +125,7 @@ const TARGET_IDS = new Set([
   "9900-west","mandarin-hotel-and-residences","ocean-terrace-miami-beach","shore-club-private-residences",
   "pagani-north-bay-village","ritz-carlton-residences-south-beach","avenia-by-fendi-casa",
   "four-seasons-private-residences-coconut-grove","ocean-house","six-fisher-island","the-perigon-miami-beach",
-  "the-mansions-on-fisher-island",
+  "the-mansions-on-fisher-island","andare-residences","ritz-carlton-estero-bay-residences","sixth-and-rio","viceroy-fort-lauderdale",
 ]);
 
 /**
@@ -96,7 +133,10 @@ const TARGET_IDS = new Set([
  * Leave a project out to let validated auto-discovery try candidate domains.
  */
 const OFFICIAL_SITES = {
-  // "una-residences": "https://unaresidences.com/",
+  "andare-residences": "https://andareresidences.com/",
+  "ritz-carlton-estero-bay-residences": "https://www.theresidencesesterobay.com/broker-resources",
+  "sixth-and-rio": "https://sixthandrio.com/",
+  "viceroy-fort-lauderdale": "https://viceroyfortlauderdale.com/",
 };
 
 /* ----------------------------- parse projects --------------------------- */

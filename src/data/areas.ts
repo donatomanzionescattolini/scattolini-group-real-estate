@@ -266,7 +266,7 @@ export const areas: Area[] = [
       es: 'Las 165 millas de vías navegables de Fort Lauderdale le han valido el título de "Venecia de América". Desde la gastronomía y las boutiques de alto nivel de Las Olas Boulevard hasta la prístina costa, Fort Lauderdale ofrece un elevado estilo de vida costero con un valor excepcional en comparación con Miami.',
     },
     image: areaThumbnail('ft-lauderdale'),
-    projectCount: 0,
+    projectCount: 5,
     bannerImage: areaBanner('ft-lauderdale'),
     gallery: areaGallery('ft-lauderdale', 6),
   },

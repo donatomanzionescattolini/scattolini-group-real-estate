@@ -100,7 +100,7 @@ export default function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-shadow duration-500 ${c.header} ${scrolled ? c.scrolledShadow : ''}`}>
       <div className="site-container">
         <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-[4.5rem]' : 'h-24'}`}>
-          <Link to="/" className="flex items-center gap-2 sm:gap-0" aria-label="Scattolini Group — Real Estate">
+          <Link to="/" className="flex items-center gap-0 sm:gap-2" aria-label="Scattolini Group — Real Estate">
             <img
               src="/brand/symbol.png"
               alt=""

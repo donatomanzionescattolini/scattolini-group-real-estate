@@ -106,6 +106,7 @@ export default function Header() {
               alt=""
               className={`w-auto transition-all duration-500 ${scrolled ? 'h-9' : 'h-12'}`}
             />
+            <span aria-hidden="true" className="inline-block w-3 sm:w-4" />
             <span
               className={`font-serif leading-none transition-all duration-500 ${c.logo} ${
                 scrolled ? 'text-[1.6rem] sm:text-[1.75rem]' : 'text-[2rem] sm:text-[2.2rem]'

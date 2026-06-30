@@ -427,19 +427,6 @@ export const areas: Area[] = [
     gallery: areaGallery('hallandale-hollywood', 6),
   },
   {
-    id: 'north-miami',
-    name: 'North Miami',
-    tagline: { en: 'Waterfront Growth North of the Core', es: 'Crecimiento Frente al Agua al Norte del Centro' },
-    description: {
-      en: 'North Miami is evolving into a strategic waterfront growth node with new branded and lifestyle-oriented developments appealing to both end users and long-term investors.',
-      es: 'North Miami evoluciona como un nodo estrategico de crecimiento frente al agua, con nuevos desarrollos de marca y estilo de vida atractivos para usuarios finales e inversionistas de largo plazo.',
-    },
-    image: areaThumbnail('north-miami'),
-    projectCount: 1,
-    bannerImage: areaBanner('north-miami'),
-    gallery: areaGallery('north-miami', 6),
-  },
-  {
     id: 'surfside',
     name: 'Surfside',
     tagline: { en: 'Boutique Oceanfront Exclusivity', es: 'Exclusividad Boutique Frente al Mar' },

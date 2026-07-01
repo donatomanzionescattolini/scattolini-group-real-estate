@@ -33,3 +33,12 @@ public/assets2/
 .env.*.local
 .env*.local
 .env*
+
+#pdfs & md
+BLOG_GUIDE.md
+DEPLOYMENT_GUIDE.md
+UI_DOCUMENTATION.md
+TESTING_GUIDE.md
+
+!/IMPLEMENTATION_SUMMARY.md
+!/MOBILE.md

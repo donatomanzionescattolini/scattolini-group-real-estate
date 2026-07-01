@@ -253,7 +253,7 @@ export const areas: Area[] = [
       es: 'Aventura es una ciudad planificada que se ha convertido en una de las direcciones más deseadas del Sur de Florida. Anclada por Aventura Mall —uno de los centros comerciales más grandes de EE. UU.— y bordeada por el Intracoastal Waterway, Aventura ofrece un estilo de vida pulido y peatonal.',
     },
     image: areaThumbnail('aventura'),
-    projectCount: 0,
+    projectCount: 1,
     bannerImage: areaBanner('aventura'),
     gallery: areaGallery('aventura', 6),
   },

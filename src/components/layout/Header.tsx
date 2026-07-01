@@ -100,15 +100,15 @@ export default function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-shadow duration-500 ${c.header} ${scrolled ? c.scrolledShadow : ''}`}>
       <div className="site-container gap-2">
         <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-[4.5rem]' : 'h-24'}`}>
-          <Link to="/" className="flex items-center gap-2" aria-label="Scattolini Group — Real Estate">
+          <Link to="/" className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial" aria-label="Scattolini Group — Real Estate">
             <img
               src="/brand/symbol.png"
               alt=""
-              className={`w-auto transition-all duration-500 ${scrolled ? 'h-9' : 'h-12'}`}
+              className={`h-10 w-auto shrink-0 transition-all duration-500 sm:h-11 ${scrolled ? 'sm:h-9' : 'sm:h-12'}`}
             />
             <span
-              className={`font-serif leading-none transition-all duration-500 ${c.logo} ${
-                scrolled ? 'text-[1.6rem] sm:text-[1.75rem]' : 'text-[2rem] sm:text-[2.2rem]'
+              className={`min-w-0 truncate font-serif leading-none transition-all duration-500 ${c.logo} ${
+                scrolled ? 'text-[1.2rem] sm:text-[1.6rem] lg:text-[1.75rem]' : 'text-[1.4rem] sm:text-[2rem] lg:text-[2.2rem]'
               }`}
             >
               Scattolini Group
@@ -121,7 +121,7 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `text-xs font-medium uppercase tracking-editorial transition-colors ${isActive ? `${c.navActive} nav-link-active` : c.navIdle}`
+                  `text-xs font-medium uppercase tracking-editorial transition-colors ${isActive ? c.navActive + ' nav-link-active' : c.navIdle}`
                 }
               >
                 {item.label}

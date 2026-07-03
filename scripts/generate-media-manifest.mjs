@@ -186,7 +186,15 @@ function buildManifest(objects) {
   return { desarrolloMedia, areaMedia };
 }
 
-const objects = await listBucket();
+const objects = await listBucket().catch((err) => {
+  // Fail-soft when run as `prebuild`: keep the committed manifest if the
+  // bucket can't be listed (no credentials, offline CI, …).
+  if (process.argv.includes('--soft')) {
+    console.warn(`media-manifest: skipped regeneration (${err.message}) — using committed manifest.`);
+    process.exit(0);
+  }
+  throw err;
+});
 console.log(`Listed ${objects.size} objects from s3://${BUCKET}/assets2/`);
 const { desarrolloMedia, areaMedia } = buildManifest(objects);
 

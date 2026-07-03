@@ -143,6 +143,15 @@ const OFFICIAL_SITES = {
   "501-first-residences": "https://501firstmiami.com",
   "frida-kahlo-wynwood": "https://fridakahloresidences.com",
   "hollywood-moon": "https://hollywoodmoonfl.com",
+  "oasis-hallandale": "https://www.oasishallandalecondo.com",
+  "palm-tree-residences": "https://palmtreeresidencesmiami.com",
+  "koya-bay": "https://koyabay.com",
+  "melia-brickell": "https://meliaresidencesbrickell.com",
+  "four-seasons-private-residences-coconut-grove": "https://fourseasonsprivateresidencescoconutgrove.com",
+  "surf-row-residences": "https://www.surfrowresidences.com",
+  "miami-design-residences": "https://www.fouquetsmiami.com",
+  "one-west-12-miami": "https://www.onew12.com",
+  "cloud-one-residences": "https://thecloudoneresidenceswynwood.com",
 };
 
 /* --------------------------- parse projects.ts -------------------------- */

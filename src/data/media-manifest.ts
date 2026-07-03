@@ -395,7 +395,6 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (2).jpg",
       "image (3).jpg",
       "image (4).jpg",
-      "image (5).jpg",
       "image (6).jpg",
       "image (7).jpg",
       "image (8).jpg"
@@ -1012,7 +1011,11 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (5).jpg",
       "image (6).jpg",
       "image (7).jpg",
-      "image (8).jpg"
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg"
     ]
   },
   "continuum-12000-residences": {
@@ -1408,9 +1411,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (1).jpg",
       "image (2).jpg",
       "image (3).jpg",
-      "image (4).jpg",
       "image (5).jpg",
-      "image (6).jpg",
       "image (7).jpg"
     ]
   },
@@ -1420,9 +1421,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (1).jpg",
       "image (2).jpg",
       "image (3).jpg",
-      "image (4).jpg",
       "image (5).jpg",
-      "image (6).jpg",
       "image (7).jpg"
     ]
   },
@@ -1907,19 +1906,6 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
-  "flow-house-miami": {
-    "banner": "banner.jpg",
-    "gallery": [
-      "image (1).jpg",
-      "image (2).jpg",
-      "image (3).jpg",
-      "image (4).jpg",
-      "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg"
-    ]
-  },
   "fouquets-hotel-residences": {
     "gallery": [
       "image (1).jpg",
@@ -1959,25 +1945,18 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
   "four-seasons-private-residences-coconut-grove": {
     "banner": "banner.jpg",
     "gallery": [
-      "image (1).jpg",
-      "image (2).jpg"
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg"
     ]
   },
   "frida-kahlo-wynwood": {
-    "banner": "banner.jpg",
     "gallery": [
       "image (1).jpg",
-      "image (2).jpg",
       "image (3).jpg",
       "image (4).jpg",
       "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg",
-      "image (9).jpg",
-      "image (10).jpg",
-      "image (11).jpg",
-      "image (12).jpg"
+      "image (6).jpg"
     ]
   },
   "gaia-residences": {
@@ -2234,12 +2213,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
   "koya-bay": {
     "banner": "banner.jpg",
     "gallery": [
-      "image (1).jpg",
-      "image (4).jpg",
-      "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg"
+      "image (1).jpg"
     ]
   },
   "la-baia": {
@@ -2453,14 +2427,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
   "melia-brickell": {
     "banner": "banner.jpg",
     "gallery": [
-      "image (1).jpg",
-      "image (2).jpg",
-      "image (3).jpg",
-      "image (4).jpg",
-      "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg"
+      "image (1).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
     "floorplansPdf": "planos.pdf",
@@ -2491,6 +2458,23 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "factsheetPdf": "hoja.pdf",
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
+  },
+  "miami-design-residences": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg"
+    ]
   },
   "midtown-park-residences": {
     "banner": "banner.jpg",
@@ -2698,7 +2682,6 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "gallery": [
       "image (1).jpg",
       "image (2).jpg",
-      "image (3).jpg",
       "image (4).jpg",
       "image (5).jpg",
       "image (6).jpg",
@@ -2738,15 +2721,41 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "banner": "banner.jpg",
     "gallery": [
       "image (1).jpg",
-      "image (2).jpg"
-    ]
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg"
+    ],
+    "factsheetPdf": "brochure.pdf"
   },
   "ocean-house": {
     "banner": "banner.jpg",
     "gallery": [
       "image (1).jpg",
-      "image (2).jpg"
-    ]
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg",
+      "image (13).jpg",
+      "image (14).jpg"
+    ],
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "ocean-terrace-miami-beach": {
     "banner": "banner.jpg",
@@ -2879,14 +2888,10 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
   "one-west-12-miami": {
     "banner": "banner.jpg",
     "gallery": [
-      "image (1).jpg",
       "image (2).jpg",
       "image (3).jpg",
       "image (4).jpg",
-      "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg"
+      "image (5).jpg"
     ]
   },
   "ora": {
@@ -3121,7 +3126,11 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "banner": "banner.jpg",
     "gallery": [
       "image (1).jpg",
-      "image (2).jpg"
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg"
     ]
   },
   "palma": {
@@ -3827,8 +3836,13 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (5).jpg",
       "image (6).jpg",
       "image (7).jpg",
-      "image (8).jpg"
-    ]
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg"
+    ],
+    "factsheetPdf": "hoja.pdf"
   },
   "terra-sol": {
     "banner": "banner.jpg",
@@ -4721,16 +4735,11 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf"
   },
   "west-eleventh-residences": {
-    "banner": "banner.jpg",
     "gallery": [
-      "image (1).jpg",
       "image (2).jpg",
       "image (3).jpg",
       "image (4).jpg",
-      "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg"
+      "image (5).jpg"
     ]
   },
   "windsor-cay-resort": {
@@ -5163,7 +5172,6 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "e11even-residences-miami": "e11even-residences-miami.webp",
       "edgewater": "edgewater.webp",
       "firstsection": "firstsection.webp",
-      "flow-house-miami": "flow-house-miami.webp",
       "gale-hotel-and-residences": "gale-hotel-and-residences.webp",
       "jem": "jem.webp",
       "okan-tower": "okan-tower.webp",
@@ -5538,6 +5546,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
     "projectThumbs": {
       "carousel-(1)": "carousel-(1).jpg",
       "jean-georges-miami-tropic-residences": "jean-georges-miami-tropic-residences.webp",
+      "miami-design-residences": "miami-design-residences.webp",
       "midtown-park-residences": "midtown-park-residences.webp",
       "the-standard-residences": "the-standard-residences.webp",
       "tula-residences": "tula-residences.webp"
@@ -5829,7 +5838,6 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
   },
   "surfside": {
     "banner": "banner.webp",
-    "thumbnail": "thumbnail.webp",
     "carousel": [
       "carousel-1.webp",
       "carousel-2.webp",

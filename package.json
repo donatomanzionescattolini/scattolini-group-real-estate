@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/generate-media-manifest.mjs --soft",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint . --ext ts,tsx --max-warnings 0",
     "preview": "vite preview",

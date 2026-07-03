@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface ImageGalleryProps {
   images: string[];
@@ -7,8 +7,20 @@ interface ImageGalleryProps {
 }
 
 
-export default function ImageGallery({ images, alt }: ImageGalleryProps) {
+export default function ImageGallery({ images: sourceImages, alt }: ImageGalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  // Images that fail to load at runtime are dropped so the layout re-flows
+  // instead of showing a broken/empty tile.
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
+  const images = useMemo(() => sourceImages.filter((src) => !failed.has(src)), [sourceImages, failed]);
+
+  const markFailed = useCallback((src: string) => {
+    setFailed((prev) => {
+      const next = new Set(prev);
+      next.add(src);
+      return next;
+    });
+  }, []);
 
   const close = useCallback(() => setLightboxIndex(null), []);
   const prev = useCallback(() => setLightboxIndex((i) => (i !== null ? (i - 1 + images.length) % images.length : null)), [images.length]);
@@ -31,39 +43,57 @@ export default function ImageGallery({ images, alt }: ImageGalleryProps) {
 
   if (!images.length) return null;
 
+  // The mosaic adapts to how many photos exist: 1 hero shot, side-by-side
+  // pairs, 1+2, 1+3, or the full 1+4 grid with a "+N" counter.
   const visible = images.slice(0, 5);
   const remaining = images.length - visible.length;
 
+  const gridClass = {
+    1: 'grid-cols-1 grid-rows-1',
+    2: 'grid-cols-2 grid-rows-1',
+    3: 'grid-cols-3 grid-rows-2',
+    4: 'grid-cols-4 grid-rows-2',
+    5: 'grid-cols-4 grid-rows-2',
+  }[visible.length as 1 | 2 | 3 | 4 | 5];
+
+  const tileClass = (i: number): string => {
+    if (visible.length <= 2) return '';
+    if (i === 0) return 'col-span-2 row-span-2';
+    if (visible.length === 4 && i === 1) return 'col-span-2';
+    return '';
+  };
+
+  const galleryImg = (src: string, i: number) => (
+    <button
+      key={src}
+      type="button"
+      className={`group relative cursor-pointer overflow-hidden ${tileClass(i)}`}
+      onClick={() => setLightboxIndex(i)}
+    >
+      <img
+        src={src}
+        alt={`${alt} ${i + 1}`}
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        loading="lazy"
+        decoding="async"
+        onError={() => markFailed(src)}
+      />
+      {i === visible.length - 1 && remaining > 0 && (
+        <span className="absolute inset-0 flex items-center justify-center bg-[rgba(15,27,45,0.55)] text-lg font-medium text-amber-100">
+          +{remaining}
+        </span>
+      )}
+    </button>
+  );
+
   return (
     <>
-      {/* Compass-style mosaic grid: 1 large + 4 small */}
-      <div className="grid grid-cols-4 grid-rows-2 gap-1.5 overflow-hidden rounded-lg" style={{ height: 420 }}>
-        <button
-          type="button"
-          className="group relative col-span-2 row-span-2 cursor-pointer overflow-hidden"
-          onClick={() => setLightboxIndex(0)}
-        >
-          <img src={visible[0]} alt={`${alt} 1`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
-        </button>
-        {visible.slice(1).map((src, i) => (
-          <button
-            key={i}
-            type="button"
-            className="group relative cursor-pointer overflow-hidden"
-            onClick={() => setLightboxIndex(i + 1)}
-          >
-            <img src={src} alt={`${alt} ${i + 2}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
-            {i === 3 && remaining > 0 && (
-              <span className="absolute inset-0 flex items-center justify-center bg-[rgba(15,27,45,0.55)] text-lg font-medium text-amber-100">
-                +{remaining}
-              </span>
-            )}
-          </button>
-        ))}
+      <div className={`grid ${gridClass} gap-1.5 overflow-hidden rounded-lg`} style={{ height: 420 }}>
+        {visible.map((src, i) => galleryImg(src, i))}
       </div>
 
       {/* Lightbox overlay */}
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && images[lightboxIndex] !== undefined && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.92)]" onClick={close}>
           <div className="absolute right-4 top-4 z-10">
             <button type="button" onClick={close} className="rounded-full bg-white/[0.12] p-2 text-amber-100 transition hover:bg-white/[0.24]">

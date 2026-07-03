@@ -1016,7 +1016,9 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (10).jpg",
       "image (11).jpg",
       "image (12).jpg"
-    ]
+    ],
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf"
   },
   "continuum-12000-residences": {
     "banner": "banner.jpg",

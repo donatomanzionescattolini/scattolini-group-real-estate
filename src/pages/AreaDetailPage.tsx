@@ -5,6 +5,7 @@ import ImageGallery from '../components/ui/ImageGallery';
 import { areas, BANNER_EXTENSIONS } from '../data/areas';
 import { localize } from '../data/localize';
 import { projects } from '../data/projects';
+import { useLiveAreaGallery } from '../hooks/useLiveMedia';
 import { useTranslation } from '../i18n';
 
 const MARKET_READ_KEYS = {
@@ -28,11 +29,18 @@ function getMarketReadKey(launchPipelineCount: number, deliveryReadyCount: numbe
 export default function AreaDetailPage() {
   const { areaId } = useParams();
   const area = areas.find((entry) => entry.id === areaId);
-  const { t, lang } = useTranslation();
 
   if (!area) {
     return <Navigate to="/areas" replace />;
   }
+
+  return <AreaDetail key={area.id} area={area} />;
+}
+
+function AreaDetail({ area }: { area: (typeof areas)[number] }) {
+  const { t, lang } = useTranslation();
+  // Gallery validated against S3 at runtime — deleted/broken images drop out.
+  const gallery = useLiveAreaGallery(area);
 
   const areaProjects = projects.filter((project) => project.areaId === area.id);
   const { launchPipelineCount, deliveryReadyCount } = areaProjects.reduce(
@@ -46,7 +54,7 @@ export default function AreaDetailPage() {
     },
     { launchPipelineCount: 0, deliveryReadyCount: 0 },
   );
-  const galleryCount = area.gallery?.length ?? 0;
+  const galleryCount = gallery.length;
   const marketReadKey = getMarketReadKey(launchPipelineCount, deliveryReadyCount);
 
   return (
@@ -78,11 +86,11 @@ export default function AreaDetailPage() {
       </section>
 
       {/* Neighborhood Gallery */}
-      {area.gallery && area.gallery.length > 0 && (
+      {gallery.length > 0 && (
         <section className="site-container py-16">
           <p className="editorial-label">{t('areaDetail.gallery')}</p>
           <h2 className="mt-4 mb-8 text-4xl">{t('areaDetail.areaGallery')}</h2>
-          <ImageGallery images={area.gallery} alt={area.name} />
+          <ImageGallery images={gallery} alt={area.name} />
         </section>
       )}
 

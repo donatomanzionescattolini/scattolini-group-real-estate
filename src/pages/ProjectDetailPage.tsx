@@ -6,16 +6,25 @@ import ImageGallery from '../components/ui/ImageGallery';
 import InquiryForm from '../components/ui/InquiryForm';
 import { localize } from '../data/localize';
 import { projects } from '../data/projects';
+import { useLiveProjectMedia } from '../hooks/useLiveMedia';
 import { useTranslation } from '../i18n';
 
 export default function ProjectDetailPage() {
   const { projectId } = useParams();
   const project = projects.find((entry) => entry.id === projectId);
-  const { t, lang } = useTranslation();
 
   if (!project) {
     return <Navigate to="/projects" replace />;
   }
+
+  return <ProjectDetail key={project.id} project={project} />;
+}
+
+function ProjectDetail({ project }: { project: (typeof projects)[number] }) {
+  const { t, lang } = useTranslation();
+  // Live view of the media: validated against S3 at runtime, so deleted files
+  // vanish and newly-uploaded photos/video/PDFs appear without a rebuild.
+  const media = useLiveProjectMedia(project);
 
   const relatedProjects = projects.filter((entry) => entry.areaId === project.areaId && entry.id !== project.id).slice(0, 3);
 
@@ -25,9 +34,9 @@ export default function ProjectDetailPage() {
     completed: t('projectDetail.statusLabels.completed'),
   };
 
-  const hasGallery = Boolean(project.gallery && project.gallery.length > 0);
-  const hasVideo = Boolean(project.videoUrl);
-  const hasDocs = Boolean(project.factsheetPdf || project.floorplansPdf);
+  const hasGallery = media.gallery.length > 0;
+  const hasVideo = Boolean(media.videoUrl);
+  const hasDocs = Boolean(media.factsheetPdf || media.floorplansPdf);
 
   /**
    * Compute a clean two-tone (section-bg/white) rhythm that stays consistent across
@@ -85,7 +94,7 @@ export default function ProjectDetailPage() {
           <div className="site-container">
             <p className="editorial-label">{t('projectDetail.gallery')}</p>
             <h2 className="mt-4 mb-8 text-4xl">{t('projectDetail.photoGallery')}</h2>
-            <ImageGallery images={project.gallery!} alt={project.name} />
+            <ImageGallery images={media.gallery} alt={project.name} />
           </div>
         </section>
       )}
@@ -182,7 +191,7 @@ export default function ProjectDetailPage() {
                 poster={project.image}
               >
                 {/* Video hosted on S3: assets2/desarrollos/{id}/video.mp4 */}
-                <source src={project.videoUrl} type="video/mp4" />
+                <source src={media.videoUrl} type="video/mp4" />
               </video>
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity peer-paused:opacity-100">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/[0.18] backdrop-blur-sm">
@@ -201,9 +210,9 @@ export default function ProjectDetailPage() {
             <p className={`text-[11px] font-medium uppercase tracking-editorial ${labelClass(tone.documents)}`}>{t('projectDetail.documents')}</p>
             <h2 className={`mt-4 mb-8 text-4xl ${headingClass(tone.documents)}`}>{project.name}</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {project.factsheetPdf && (
+              {media.factsheetPdf && (
                 <a
-                  href={project.factsheetPdf}
+                  href={media.factsheetPdf}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-5 rounded-lg border border-navy/[0.18] bg-navy p-6 shadow-card transition hover:border-gold hover:shadow-card"
@@ -218,9 +227,9 @@ export default function ProjectDetailPage() {
                   <Download size={16} className="shrink-0 text-cream/[0.7] transition group-hover:text-gold" />
                 </a>
               )}
-              {project.floorplansPdf && (
+              {media.floorplansPdf && (
                 <a
-                  href={project.floorplansPdf}
+                  href={media.floorplansPdf}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-5 rounded-lg border border-navy/[0.18] bg-navy p-6 shadow-card transition hover:border-gold hover:shadow-card"

@@ -4,7 +4,7 @@ import { useTranslation } from '../../i18n';
 import PropertyFinder from './PropertyFinder';
 
 const VIDEO_SRC = 'https://pagina-mama.s3.amazonaws.com/assets2/video-homepage.mp4';
-const POSTER_SRC = 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/AriaReserve/banner.jpg';
+const POSTER_SRC = 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/aria-reserve/banner.jpg';
 
 export default function HeroSection() {
   const { t } = useTranslation();

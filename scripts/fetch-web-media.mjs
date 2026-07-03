@@ -138,6 +138,11 @@ const OFFICIAL_SITES = {
   "edition-residences": "https://www.editionresidencesmiami.com",
   anantara: "https://www.anantararesidencesmiami.com",
   "the-perigon-miami-beach": "https://www.theperigon.com",
+  "terra-sol": "https://www.lennar.com/new-homes/florida/miami/homestead/terra-sol",
+  "faena-residences-miami-river": "https://residencesatmiamiriver.com",
+  "501-first-residences": "https://501firstmiami.com",
+  "frida-kahlo-wynwood": "https://fridakahloresidences.com",
+  "hollywood-moon": "https://hollywoodmoonfl.com",
 };
 
 /* --------------------------- parse projects.ts -------------------------- */

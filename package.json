@@ -15,7 +15,8 @@
     "media:ombelle": "node scripts/upload-ombelle.mjs",
     "mobile:sync": "npm run build && cap sync",
     "mobile:android": "npm run build && cap sync android && cap open android",
-    "mobile:ios": "npm run build && cap sync ios && cap open ios"
+    "mobile:ios": "npm run build && cap sync ios && cap open ios",
+    "media:manifest": "node scripts/generate-media-manifest.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.0",

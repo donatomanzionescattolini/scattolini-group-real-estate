@@ -1,9 +1,12 @@
 import { Area } from './types';
+import { resolveAreaMedia } from './media';
 
-const S3_AREAS = 'https://pagina-mama.s3.amazonaws.com/assets2/areas';
-
-function areaGallery(areaId: string, count: number): string[] {
-  return Array.from({ length: count }, (_, i) => `${S3_AREAS}/${areaId}/carousel-${i + 1}.webp`);
+/**
+ * Area gallery images resolved from the verified S3 manifest — only files
+ * that actually exist (in whatever format they were uploaded) are returned.
+ */
+function areaGallery(areaId: string): string[] {
+  return resolveAreaMedia(areaId).gallery;
 }
 
 /**
@@ -13,12 +16,11 @@ function areaGallery(areaId: string, count: number): string[] {
 export const BANNER_EXTENSIONS = ['webp', 'jpg', 'jpeg', 'png'] as const;
 
 /**
- * Builds an area's banner URL. The file extension is centralized here (and can
- * be resolved across BANNER_EXTENSIONS at render time), so individual Area
- * objects never hardcode an image format — keeping every value extension-agnostic.
+ * Resolves an area's banner URL from the verified S3 manifest (falling back to
+ * carousel/thumbnail imagery so the hero never renders an empty container).
  */
 function areaBanner(id: string): string {
-  return `${S3_AREAS}/${id}/banner.${BANNER_EXTENSIONS[0]}`;
+  return resolveAreaMedia(id).bannerImage;
 }
 
 /**
@@ -28,11 +30,10 @@ function areaBanner(id: string): string {
 export const THUMBNAIL_EXTENSIONS = ['webp', 'jpg', 'jpeg', 'png'] as const;
 
 /**
- * Builds an area's thumbnail URL. Like areaBanner, the extension is centralized
- * here so individual Area objects stay extension-agnostic.
+ * Resolves an area's thumbnail URL from the verified S3 manifest.
  */
 function areaThumbnail(id: string): string {
-  return `${S3_AREAS}/${id}/thumbnail.${THUMBNAIL_EXTENSIONS[0]}`;
+  return resolveAreaMedia(id).image;
 }
 
 export const areas: Area[] = [
@@ -47,7 +48,7 @@ export const areas: Area[] = [
     image: areaThumbnail('brickell'),
     projectCount: 20,
     bannerImage: areaBanner('brickell'),
-    gallery: areaGallery('brickell', 11),
+    gallery: areaGallery('brickell'),
   },
   {
     id: 'miami-beach',
@@ -60,7 +61,7 @@ export const areas: Area[] = [
     image: areaThumbnail('miami-beach'),
     projectCount: 10,
     bannerImage: areaBanner('miami-beach'),
-    gallery: areaGallery('miami-beach', 8),
+    gallery: areaGallery('miami-beach'),
   },
   {
     id: 'edgewater',
@@ -73,7 +74,7 @@ export const areas: Area[] = [
     image: areaThumbnail('edgewater'),
     projectCount: 12,
     bannerImage: areaBanner('edgewater'),
-    gallery: areaGallery('edgewater', 8),
+    gallery: areaGallery('edgewater'),
   },
   {
     id: 'downtown',
@@ -86,7 +87,7 @@ export const areas: Area[] = [
     image: areaThumbnail('downtown'),
     projectCount: 19,
     bannerImage: areaBanner('downtown'),
-    gallery: areaGallery('downtown', 8),
+    gallery: areaGallery('downtown'),
   },
   {
     id: 'coconut-grove',
@@ -99,7 +100,7 @@ export const areas: Area[] = [
     image: areaThumbnail('coconut-grove'),
     projectCount: 7,
     bannerImage: areaBanner('coconut-grove'),
-    gallery: areaGallery('coconut-grove', 6),
+    gallery: areaGallery('coconut-grove'),
   },
   {
     id: 'coral-gables',
@@ -112,7 +113,7 @@ export const areas: Area[] = [
     image: areaThumbnail('coral-gables'),
     projectCount: 6,
     bannerImage: areaBanner('coral-gables'),
-    gallery: areaGallery('coral-gables', 6),
+    gallery: areaGallery('coral-gables'),
   },
   {
     id: 'sunny-isles',
@@ -125,7 +126,7 @@ export const areas: Area[] = [
     image: areaThumbnail('sunny-isles'),
     projectCount: 3,
     bannerImage: areaBanner('sunny-isles'),
-    gallery: areaGallery('sunny-isles', 6),
+    gallery: areaGallery('sunny-isles'),
   },
   {
     id: 'wynwood',
@@ -138,7 +139,7 @@ export const areas: Area[] = [
     image: areaThumbnail('wynwood'),
     projectCount: 4,
     bannerImage: areaBanner('wynwood'),
-    gallery: areaGallery('wynwood', 6),
+    gallery: areaGallery('wynwood'),
   },
   {
     id: 'bay-harbor',
@@ -151,7 +152,7 @@ export const areas: Area[] = [
     image: areaThumbnail('bay-harbor'),
     projectCount: 11,
     bannerImage: areaBanner('bay-harbor'),
-    gallery: areaGallery('bay-harbor', 6),
+    gallery: areaGallery('bay-harbor'),
   },
   {
     id: 'midtown-miami',
@@ -164,7 +165,7 @@ export const areas: Area[] = [
     image: areaThumbnail('midtown-miami'),
     projectCount: 4,
     bannerImage: areaBanner('midtown-miami'),
-    gallery: areaGallery('midtown-miami', 6),
+    gallery: areaGallery('midtown-miami'),
   },
   {
     id: 'north-bay-village',
@@ -177,7 +178,7 @@ export const areas: Area[] = [
     image: areaThumbnail('north-bay-village'),
     projectCount: 4,
     bannerImage: areaBanner('north-bay-village'),
-    gallery: areaGallery('north-bay-village', 6),
+    gallery: areaGallery('north-bay-village'),
   },
   {
     id: 'south-miami',
@@ -190,7 +191,7 @@ export const areas: Area[] = [
     image: areaThumbnail('south-miami'),
     projectCount: 0,
     bannerImage: areaBanner('south-miami'),
-    gallery: areaGallery('south-miami', 6),
+    gallery: areaGallery('south-miami'),
   },
   {
     id: 'homestead',
@@ -203,7 +204,7 @@ export const areas: Area[] = [
     image: areaThumbnail('homestead'),
     projectCount: 5,
     bannerImage: areaBanner('homestead'),
-    gallery: areaGallery('homestead', 6),
+    gallery: areaGallery('homestead'),
   },
   {
     id: 'pinecrest',
@@ -216,7 +217,7 @@ export const areas: Area[] = [
     image: areaThumbnail('pinecrest'),
     projectCount: 3,
     bannerImage: areaBanner('pinecrest'),
-    gallery: areaGallery('pinecrest', 6),
+    gallery: areaGallery('pinecrest'),
   },
   {
     id: 'doral',
@@ -229,7 +230,7 @@ export const areas: Area[] = [
     image: areaThumbnail('doral'),
     projectCount: 1,
     bannerImage: areaBanner('doral'),
-    gallery: areaGallery('doral', 6),
+    gallery: areaGallery('doral'),
   },
   {
     id: 'hollywood',
@@ -242,7 +243,7 @@ export const areas: Area[] = [
     image: areaThumbnail('hollywood'),
     projectCount: 3,
     bannerImage: areaBanner('hollywood'),
-    gallery: areaGallery('hollywood', 6),
+    gallery: areaGallery('hollywood'),
   },
   {
     id: 'aventura',
@@ -255,7 +256,7 @@ export const areas: Area[] = [
     image: areaThumbnail('aventura'),
     projectCount: 1,
     bannerImage: areaBanner('aventura'),
-    gallery: areaGallery('aventura', 6),
+    gallery: areaGallery('aventura'),
   },
   {
     id: 'ft-lauderdale',
@@ -268,7 +269,7 @@ export const areas: Area[] = [
     image: areaThumbnail('ft-lauderdale'),
     projectCount: 8,
     bannerImage: areaBanner('ft-lauderdale'),
-    gallery: areaGallery('ft-lauderdale', 6),
+    gallery: areaGallery('ft-lauderdale'),
   },
   {
     id: 'pompano-beach',
@@ -281,7 +282,7 @@ export const areas: Area[] = [
     image: areaThumbnail('pompano-beach'),
     projectCount: 2,
     bannerImage: areaBanner('pompano-beach'),
-    gallery: areaGallery('pompano-beach', 6),
+    gallery: areaGallery('pompano-beach'),
   },
   {
     id: 'west-palm-beach',
@@ -294,7 +295,7 @@ export const areas: Area[] = [
     image: areaThumbnail('west-palm-beach'),
     projectCount: 1,
     bannerImage: areaBanner('west-palm-beach'),
-    gallery: areaGallery('west-palm-beach', 6),
+    gallery: areaGallery('west-palm-beach'),
   },
   {
     id: 'orlando',
@@ -307,7 +308,7 @@ export const areas: Area[] = [
     image: areaThumbnail('orlando'),
     projectCount: 2,
     bannerImage: areaBanner('orlando'),
-    gallery: areaGallery('orlando', 6),
+    gallery: areaGallery('orlando'),
   },
   {
     id: 'florida-city',
@@ -320,7 +321,7 @@ export const areas: Area[] = [
     image: areaThumbnail('florida-city'),
     projectCount: 4,
     bannerImage: areaBanner('florida-city'),
-    gallery: areaGallery('florida-city', 6),
+    gallery: areaGallery('florida-city'),
   },
   {
     id: 'dania-beach',
@@ -333,7 +334,7 @@ export const areas: Area[] = [
     image: areaThumbnail('dania-beach'),
     projectCount: 1,
     bannerImage: areaBanner('dania-beach'),
-    gallery: areaGallery('dania-beach', 6),
+    gallery: areaGallery('dania-beach'),
   },
   {
     id: 'pembroke-pines',
@@ -346,7 +347,7 @@ export const areas: Area[] = [
     image: areaThumbnail('pembroke-pines'),
     projectCount: 0,
     bannerImage: areaBanner('pembroke-pines'),
-    gallery: areaGallery('pembroke-pines', 14),
+    gallery: areaGallery('pembroke-pines'),
   },
   {
     id: 'miami-design-district',
@@ -359,7 +360,7 @@ export const areas: Area[] = [
     image: areaThumbnail('miami-design-district'),
     projectCount: 1,
     bannerImage: areaBanner('miami-design-district'),
-    gallery: areaGallery('miami-design-district', 6),
+    gallery: areaGallery('miami-design-district'),
   },
   {
     id: 'miami-river',
@@ -372,7 +373,7 @@ export const areas: Area[] = [
     image: areaThumbnail('miami-river'),
     projectCount: 2,
     bannerImage: areaBanner('miami-river'),
-    gallery: areaGallery('miami-river', 6),
+    gallery: areaGallery('miami-river'),
   },
   {
     id: 'north-beach',
@@ -385,7 +386,7 @@ export const areas: Area[] = [
     image: areaThumbnail('north-beach'),
     projectCount: 3,
     bannerImage: areaBanner('north-beach'),
-    gallery: areaGallery('north-beach', 6),
+    gallery: areaGallery('north-beach'),
   },
   {
     id: 'brickell-key',
@@ -398,7 +399,7 @@ export const areas: Area[] = [
     image: areaThumbnail('brickell-key'),
     projectCount: 2,
     bannerImage: areaBanner('brickell-key'),
-    gallery: areaGallery('brickell-key', 6),
+    gallery: areaGallery('brickell-key'),
   },
   {
     id: 'bal-harbour',
@@ -411,7 +412,7 @@ export const areas: Area[] = [
     image: areaThumbnail('bal-harbour'),
     projectCount: 1,
     bannerImage: areaBanner('bal-harbour'),
-    gallery: areaGallery('bal-harbour', 6),
+    gallery: areaGallery('bal-harbour'),
   },
   {
     id: 'hallandale-hollywood',
@@ -424,7 +425,7 @@ export const areas: Area[] = [
     image: areaThumbnail('hallandale-hollywood'),
     projectCount: 2,
     bannerImage: areaBanner('hallandale-hollywood'),
-    gallery: areaGallery('hallandale-hollywood', 6),
+    gallery: areaGallery('hallandale-hollywood'),
   },
   {
     id: 'surfside',
@@ -437,7 +438,7 @@ export const areas: Area[] = [
     image: areaThumbnail('surfside'),
     projectCount: 2,
     bannerImage: areaBanner('surfside'),
-    gallery: areaGallery('surfside', 6),
+    gallery: areaGallery('surfside'),
   },
   {
     id: 'south-beach',
@@ -450,7 +451,7 @@ export const areas: Area[] = [
     image: areaThumbnail('south-beach'),
     projectCount: 1,
     bannerImage: areaBanner('south-beach'),
-    gallery: areaGallery('south-beach', 6),
+    gallery: areaGallery('south-beach'),
   },
   {
     id: 'fisher-island',
@@ -463,6 +464,6 @@ export const areas: Area[] = [
     image: areaThumbnail('fisher-island'),
     projectCount: 1,
     bannerImage: areaBanner('fisher-island'),
-    gallery: areaGallery('fisher-island', 6),
+    gallery: areaGallery('fisher-island'),
   },
 ];

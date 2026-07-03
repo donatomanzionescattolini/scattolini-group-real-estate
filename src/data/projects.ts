@@ -1,4 +1,5 @@
 import { LocaleString, Project } from './types';
+import { resolveProjectMedia } from './media';
 
 type ProjectSeed = Omit<Project, 'description' | 'amenities' | 'features' | 'image' | 'thumbnail' | 'gallery' | 'factsheetPdf' | 'floorplansPdf' | 'videoUrl' | 'floors' | 'units' | 'completionYear' | 'address'>
   & Partial<Pick<Project, 'description' | 'amenities' | 'features' | 'image' | 'thumbnail' | 'gallery' | 'factsheetPdf' | 'floorplansPdf' | 'videoUrl' | 'floors' | 'units' | 'completionYear' | 'address'>>;
@@ -189,7 +190,6 @@ const projectSeeds: ProjectSeed[] = [
     ],
     factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/viceroy-brickell/pdfs/hoja.pdf',
     floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/viceroy-brickell/pdfs/planos.pdf',
-    gallery: buildGallery('viceroy-brickell', 35),
   },
   { id: 'st-regis-brickell', name: 'St. Regis Brickell', areaId: 'brickell', areaName: 'Brickell', tagline: { en: 'A celebrated service legacy arrives on Brickell Avenue', es: 'Un célebre legado de servicio llega a Brickell Avenue' }, priceFrom: '$4.2M', type: 'branded', status: 'under-construction' },
   { id: 'parkside', name: 'Parkside', areaId: 'brickell', areaName: 'Brickell', tagline: { en: 'Family-oriented luxury near Brickell\'s green edge', es: 'Lujo orientado a la familia junto al borde verde de Brickell' }, priceFrom: '$890K', type: 'residential', status: 'pre-construction' },
@@ -211,7 +211,7 @@ const projectSeeds: ProjectSeed[] = [
   { id: 'vida', name: 'Vida Residences', areaId: 'edgewater', areaName: 'Edgewater', tagline: { en: 'Well-composed residences for elevated daily living', es: 'Residencias bien compuestas para una vida diaria elevada' }, priceFrom: '$920K', type: 'residential', status: 'pre-construction' },
   { id: 'elle-residences', name: 'Elle Residences', areaId: 'edgewater', areaName: 'Edgewater', tagline: { en: 'Editorial glamour with a fashion-forward spirit', es: 'Glamour editorial con un espíritu vanguardista de la moda' }, priceFrom: '$1.1M', type: 'branded', status: 'pre-construction' },
   { id: 'edge-house-residences', name: 'Edge House Residences', areaId: 'edgewater', areaName: 'Edgewater', tagline: { en: 'Flexible luxury ownership for urban tastemakers', es: 'Propiedad de lujo flexible para creadores de tendencias urbanos' }, priceFrom: '$890K', type: 'luxury', status: 'under-construction' },
-  { id: 'cove-residences', name: 'The Cove Residences', areaId: 'edgewater', areaName: 'Edgewater', tagline: { en: 'A waterfront collection rising on Biscayne Bay', es: 'Una colección frente al agua que se eleva sobre la Bahía de Biscayne' }, address: '496 NE 29th Street, Miami, FL 33137', type: 'luxury', status: 'pre-construction', gallery: buildGallery('cove-residences', 56) },
+  { id: 'cove-residences', name: 'The Cove Residences', areaId: 'edgewater', areaName: 'Edgewater', tagline: { en: 'A waterfront collection rising on Biscayne Bay', es: 'Una colección frente al agua que se eleva sobre la Bahía de Biscayne' }, address: '496 NE 29th Street, Miami, FL 33137', type: 'luxury', status: 'pre-construction' },
   { id: 'aston-martin', name: 'Aston Martin Residences', areaId: 'downtown', areaName: 'Downtown Miami', tagline: { en: 'Automotive-inspired design at the edge of Biscayne Bay', es: 'Diseño inspirado en el automovilismo al borde de la Bahía de Biscayne' }, priceFrom: '$2.8M', type: 'branded', status: 'completed' },
   { id: 'casa-bella', name: 'Casa Bella Residences', areaId: 'downtown', areaName: 'Downtown Miami', tagline: { en: 'Italian refinement overlooking the city and bay', es: 'Refinamiento italiano con vista a la ciudad y la bahía' }, priceFrom: '$1.45M', type: 'luxury', status: 'under-construction' },
   { id: 'the-elser', name: 'The Elser Hotel & Residences', areaId: 'downtown', areaName: 'Downtown Miami', tagline: { en: 'A hospitality-led address in the heart of the action', es: 'Una dirección liderada por la hospitalidad en el corazón de la acción' }, priceFrom: '$820K', type: 'branded', status: 'completed' },
@@ -255,7 +255,6 @@ const projectSeeds: ProjectSeed[] = [
       { en: 'Two assigned parking spaces and private storage per residence', es: 'Dos estacionamientos asignados y bodega privada por residencia' },
       { en: '10-foot ceilings and floor-to-ceiling impact glass', es: 'Techos de 10 pies y ventanales de impacto de piso a techo' },
     ],
-    gallery: buildGallery('alma-mila', 24),
   },
   { id: 'vita', name: 'Vita Coconut Grove', areaId: 'coconut-grove', areaName: 'Coconut Grove', tagline: { en: 'Ultra-private bayfront residences for the discerning few', es: 'Residencias ultraprivadas frente a la bahía para unos pocos exigentes' }, priceFrom: '$5.8M', type: 'luxury', status: 'under-construction' },
   { id: 'the-well-coconut-grove', name: 'The Well Coconut Grove', areaId: 'coconut-grove', areaName: 'Coconut Grove', tagline: { en: 'Holistic design rooted in grove tranquility', es: 'Diseño holístico arraigado en la tranquilidad del Grove' }, priceFrom: '$1.9M', type: 'luxury', status: 'pre-construction' },
@@ -344,7 +343,6 @@ const projectSeeds: ProjectSeed[] = [
       { en: 'Spa-style primary baths', es: 'Baños principales estilo spa' },
       { en: 'Move-in ready, never lived in', es: 'Listas para mudarse, nunca habitadas' },
     ],
-    gallery: buildGallery('selene-fort-lauderdale', 10),
     factsheetPdf: '',
     floorplansPdf: '',
     videoUrl: '',
@@ -378,7 +376,7 @@ const projectSeeds: ProjectSeed[] = [
     'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/ombelle/image-gallery/image (26).jpg',
     'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/ombelle/image-gallery/image (27).jpg',
   ], factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/ombelle/pdfs/hoja.pdf', floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/ombelle/pdfs/planos.pdf', videoUrl: '' },
-  { id: '3000-waterside', name: '3000 Waterside', areaId: 'ft-lauderdale', areaName: 'Fort Lauderdale', tagline: { en: 'Sophisticated residences with panoramic water views', es: 'Residencias sofisticadas con vistas panorámicas al agua' }, priceFrom: '$1.0M', type: 'luxury', status: 'pre-construction', gallery: buildGallery('3000-waterside', 31), factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/3000-waterside/pdfs/hoja.pdf', floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/3000-waterside/pdfs/planos.pdf', videoUrl: '' },
+  { id: '3000-waterside', name: '3000 Waterside', areaId: 'ft-lauderdale', areaName: 'Fort Lauderdale', tagline: { en: 'Sophisticated residences with panoramic water views', es: 'Residencias sofisticadas con vistas panorámicas al agua' }, priceFrom: '$1.0M', type: 'luxury', status: 'pre-construction', factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/3000-waterside/pdfs/hoja.pdf', floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/3000-waterside/pdfs/planos.pdf', videoUrl: '' },
   { id: 'windsor-cay-resort', name: 'Windsor Cay Resort', areaId: 'orlando', areaName: 'Orlando', tagline: { en: 'A vacation-home resort designed for leisure and flexibility', es: 'Un resort de casas de vacaciones diseñado para el ocio y la flexibilidad' }, priceFrom: '$690K', type: 'resort', status: 'under-construction' },
   { id: 'doppio', name: 'Doppio Orlando', areaId: 'orlando', areaName: 'Orlando', tagline: { en: 'A dual-lifestyle resort concept near Orlando\'s major attractions', es: 'Un concepto de resort de doble estilo de vida cerca de las principales atracciones de Orlando' }, priceFrom: '$630K', type: 'resort', status: 'pre-construction' },
   { id: 'dania-project', name: 'Dania Beach Residences', areaId: 'dania-beach', areaName: 'Dania Beach', tagline: { en: 'Modern coastal living near marina, airport, and beach', es: 'Vida costera moderna cerca de la marina, el aeropuerto y la playa' }, priceFrom: '$720K', type: 'luxury', status: 'pre-construction' },
@@ -417,7 +415,6 @@ const projectSeeds: ProjectSeed[] = [
       { en: 'Finished closets and TVs in all bedrooms', es: 'Clósets terminados y TVs en todas las habitaciones' },
       { en: 'Wine coolers in select residences', es: 'Cavas de vino en residencias seleccionadas' },
     ],
-    gallery: buildGallery('one-twenty-signature', 13),
   },
   { id: 'the-residences-at-mandarin-oriental', name: 'The Residences at Mandarin Oriental', areaId: 'brickell-key', areaName: 'Brickell Key', tagline: { en: 'The Residences at Mandarin Oriental in Brickell Key', es: 'The Residences at Mandarin Oriental en Brickell Key' }, priceFrom: '$6.6M', type: 'branded', status: 'pre-construction' },
   { id: 'rivage-bal-harbour', name: 'Rivage Bal Harbour', areaId: 'bal-harbour', areaName: 'Bal Harbour', tagline: { en: 'Rivage Bal Harbour in Bal Harbour', es: 'Rivage Bal Harbour en Bal Harbour' }, priceFrom: '$8.0M', type: 'luxury', status: 'under-construction' },
@@ -458,7 +455,6 @@ const projectSeeds: ProjectSeed[] = [
       { en: 'Smart building technology', es: 'Tecnología de edificio inteligente' },
       { en: 'Views of Wynwood and the Miami skyline', es: 'Vistas de Wynwood y el skyline de Miami' },
     ],
-    gallery: buildGallery('26th-and-2nd-wynwood', 16),
   },
   { id: 'one-west-12-miami', name: 'One West 12 Miami', areaId: 'downtown', areaName: 'Downtown Miami', tagline: { en: 'One West 12 Miami in Downtown Miami', es: 'One West 12 Miami en Downtown Miami' }, priceFrom: '$550K', type: 'luxury', status: 'pre-construction' },
   { id: 'palm-tree-residences', name: 'Palm Tree Residences', areaId: 'downtown', areaName: 'Downtown Miami', tagline: { en: 'Palm Tree Residences in Downtown Miami', es: 'Palm Tree Residences en Downtown Miami' }, priceFrom: '$550K', type: 'luxury', status: 'pre-construction' },
@@ -497,7 +493,6 @@ const projectSeeds: ProjectSeed[] = [
       { en: 'Walkable to downtown Coral Gables dining and shopping', es: 'A pasos de los restaurantes y tiendas del centro de Coral Gables' },
       { en: 'Views toward Brickell, Downtown and the Gables', es: 'Vistas hacia Brickell, Downtown y los Gables' },
     ],
-    gallery: buildGallery('seventeen-gables', 12),
   },
   { id: 'the-rider-residences', name: 'The Rider Residences', areaId: 'edgewater', areaName: 'Midtown - Edgewater', tagline: { en: 'The Rider Residences in Midtown - Edgewater', es: 'The Rider Residences en Midtown - Edgewater' }, priceFrom: '$600K', type: 'luxury', status: 'under-construction' },
   { id: 'oasis-hallandale', name: 'Oasis Hallandale', areaId: 'hallandale-hollywood', areaName: 'Hallandale-Hollywood', tagline: { en: 'Oasis Hallandale in Hallandale-Hollywood', es: 'Oasis Hallandale en Hallandale-Hollywood' }, priceFrom: '$670K', type: 'luxury', status: 'under-construction' },
@@ -695,26 +690,25 @@ function buildDescription(project: ProjectSeed, index: number): LocaleString {
   };
 }
 
-function buildGallery(projectId: string, count: number): string[] {
-  return Array.from({ length: count }, (_, i) => `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${projectId}/image-gallery/image (${i + 1}).jpg`);
-}
-
 export const projects: Project[] = projectSeeds.map((project, index) => {
   const unitCount = 90 + ((index * 13) % 260);
+  // All media comes from the verified S3 manifest: URLs are guaranteed to
+  // exist, and missing media resolves to ''/[] so pages hide those blocks.
+  const media = resolveProjectMedia(project.id, project.areaId);
   return {
     ...project,
-    image: project.image ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/image-gallery/image (1).jpg`,
-    thumbnail: project.thumbnail ?? `https://pagina-mama.s3.amazonaws.com/assets2/areas/${project.areaId}/${project.id}.webp`,
+    image: media.image,
+    thumbnail: media.thumbnail,
     description: project.description ?? buildDescription(project, index),
     amenities: project.amenities ?? buildAmenities(project, index),
     features: project.features ?? buildFeatures(project, index),
     floors: project.floors ?? (18 + (index % 45)),
     units: project.units ?? { en: `${unitCount} residences`, es: `${unitCount} residencias` },
     completionYear: project.completionYear ?? completionMap[project.status][index % completionMap[project.status].length],
-    gallery: project.gallery ?? buildGallery(project.id, 6 + (index % 5)),
-    factsheetPdf: project.factsheetPdf ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/pdfs/hoja.pdf`,
-    floorplansPdf: project.floorplansPdf ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/pdfs/planos.pdf`,
-    videoUrl: project.videoUrl ?? `https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/${project.id}/video.mp4`,
+    gallery: media.gallery,
+    factsheetPdf: media.factsheetPdf,
+    floorplansPdf: media.floorplansPdf,
+    videoUrl: media.videoUrl,
   };
 });
 

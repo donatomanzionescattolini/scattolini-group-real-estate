@@ -112,7 +112,7 @@ if (!DRY_RUN && !aws.credentials) {
 /* -------- the 62 projects that had their miamiresidential media stripped -------- */
 const TARGET_IDS = new Set([
   "nobe-parc-residences","one-twenty-signature","the-residences-at-mandarin-oriental","rivage-bal-harbour",
-  "501-first-residences","the-crosby-miami-world-center","gale-hotel-and-residences","e11even-residences-miami",
+  "501-first-residences","the-crosby-miami-world-center","gale-hotel-and-residences",
   "cloud-one-residences","14-roc-miami","600-miami-world-center","26th-and-2nd-wynwood","one-west-12-miami",
   "palm-tree-residences","frida-kahlo-wynwood","7200-collins","flow-house-miami","melia-brickell",
   "seventeen-gables","the-rider-residences","smart-brickell-miami-tower-ii","oasis-hallandale","okan-tower",

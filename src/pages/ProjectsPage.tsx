@@ -61,7 +61,9 @@ export default function ProjectsPage() {
   const searchQuery = searchParams.get('q') ?? '';
 
   const areasWithProjects = useMemo(
-    () => areas.filter((area) => projects.some((project) => project.areaId === area.id)),
+    () => areas
+      .filter((area) => projects.some((project) => project.areaId === area.id))
+      .sort((a, b) => a.name.localeCompare(b.name)),
     [],
   );
 
@@ -82,11 +84,7 @@ export default function ProjectsPage() {
     }));
 
     return withScore
-      .sort((a, b) =>
-        Number(Boolean(b.project.featured)) - Number(Boolean(a.project.featured))
-        || b.score - a.score
-        || a.project.name.localeCompare(b.project.name),
-      )
+      .sort((a, b) => b.score - a.score || a.project.name.localeCompare(b.project.name))
       .map(({ project }) => project);
   }, [activeAreaId, searchQuery]);
 
@@ -106,7 +104,7 @@ export default function ProjectsPage() {
           description={t('projectsPage.description')}
         />
 
-        <div className="mt-12">
+        <div className="relative z-20 mt-12">
           <ProjectFilter
             areas={areasWithProjects}
             activeAreaId={activeAreaId}
@@ -121,7 +119,7 @@ export default function ProjectsPage() {
           <p>{t('projectsPage.curatedFor')}</p>
         </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="relative z-10 mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {visibleProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

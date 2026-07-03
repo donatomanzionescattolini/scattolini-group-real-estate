@@ -15,6 +15,7 @@ export default function PropertyFinder() {
   const [query, setQuery] = useState('');
   const [areaId, setAreaId] = useState('all');
   const [projectId, setProjectId] = useState('all');
+  const sortedAreas = useMemo(() => [...areas].sort((a, b) => a.name.localeCompare(b.name)), []);
 
   // The property list shrinks/expands to follow the chosen area.
   const availableProjects = useMemo(() => {
@@ -38,6 +39,16 @@ export default function PropertyFinder() {
       navigate(`/projects/${projectId}`);
       return;
     }
+
+    const normalizedQuery = query.trim().toLowerCase();
+    if (normalizedQuery) {
+      const areaMatch = sortedAreas.find((area) => area.name.toLowerCase().includes(normalizedQuery));
+      if (areaMatch) {
+        navigate(`/areas/${areaMatch.id}`);
+        return;
+      }
+    }
+
     const params = new URLSearchParams();
     if (query.trim()) params.set('q', query.trim());
     if (areaId !== 'all') params.set('area', areaId);
@@ -79,7 +90,7 @@ export default function PropertyFinder() {
             onChange={(event) => handleAreaChange(event.target.value)}
           >
             <option className="text-charcoal" value="all">{t('projectFilter.allAreas')}</option>
-            {areas.map((area) => (
+            {sortedAreas.map((area) => (
               <option className="text-charcoal" key={area.id} value={area.id}>{area.name}</option>
             ))}
           </select>

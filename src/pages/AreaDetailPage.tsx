@@ -42,7 +42,9 @@ function AreaDetail({ area }: { area: (typeof areas)[number] }) {
   // Gallery validated against S3 at runtime — deleted/broken images drop out.
   const gallery = useLiveAreaGallery(area);
 
-  const areaProjects = projects.filter((project) => project.areaId === area.id);
+  const areaProjects = projects
+    .filter((project) => project.areaId === area.id)
+    .sort((a, b) => a.name.localeCompare(b.name));
   const { launchPipelineCount, deliveryReadyCount } = areaProjects.reduce(
     (counts, project) => {
       if (project.status === 'completed') {

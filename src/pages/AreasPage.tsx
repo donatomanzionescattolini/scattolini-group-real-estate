@@ -5,6 +5,7 @@ import { useTranslation } from '../i18n';
 
 export default function AreasPage() {
   const { t } = useTranslation();
+  const sortedAreas = [...areas].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="bg-section-bg">
@@ -16,7 +17,7 @@ export default function AreasPage() {
           align="center"
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {areas.map((area) => (
+          {sortedAreas.map((area) => (
             <AreaCard key={area.id} area={area} />
           ))}
         </div>

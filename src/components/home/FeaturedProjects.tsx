@@ -7,6 +7,7 @@ import SectionHeader from '../ui/SectionHeader';
 
 export default function FeaturedProjects() {
   const { t } = useTranslation();
+  const sortedFeatured = [...featuredProjects].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <section className="bg-white">
@@ -24,7 +25,7 @@ export default function FeaturedProjects() {
           </div>
         </ScrollReveal>
         <div className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {featuredProjects.slice(0, 6).map((project, index) => (
+          {sortedFeatured.slice(0, 6).map((project, index) => (
             <ScrollReveal key={project.id} delay={index * 80}>
               <ProjectCard project={project} />
             </ScrollReveal>

@@ -1,6 +1,8 @@
 import { Menu, Search, X } from 'lucide-react';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { areas } from '../../data/areas';
+import { projects } from '../../data/projects';
 import { useTranslation } from '../../i18n';
 
 /**
@@ -63,10 +65,33 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { t, lang, setLang } = useTranslation();
   const c = NAV_STYLES[NAV_THEME];
+
+  const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const query = searchQuery.trim();
+  const normalizedQuery = normalize(query);
+
+  const areaResults = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return [...areas]
+      .filter((area) => normalize(area.name).includes(normalizedQuery))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 6);
+  }, [normalizedQuery]);
+
+  const projectResults = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return [...projects]
+      .filter((project) => normalize(`${project.name} ${project.areaName} ${project.id.replace(/[-_]/g, ' ')}`).includes(normalizedQuery))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 8);
+  }, [normalizedQuery]);
+
+  const hasSearchResults = areaResults.length > 0 || projectResults.length > 0;
 
   const navigation = [
     { label: t('nav.home'), to: '/' },
@@ -86,6 +111,7 @@ export default function Header() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setSearchOpen(false);
   }, [location.pathname]);
 
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
@@ -128,23 +154,73 @@ export default function Header() {
               </NavLink>
             ))}
 
-            <form onSubmit={submitSearch} className="relative hidden lg:block">
-              <input
-                type="search"
-                className="h-11 w-56 border border-navy/[0.14] bg-white px-4 pr-10 text-sm text-navy placeholder:text-muted focus:border-gold focus:outline-none"
-                placeholder={t('projectFilter.searchPlaceholder')}
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                aria-label={t('projectFilter.searchPlaceholder')}
-              />
-              <button
-                type="submit"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-navy"
-                aria-label={t('projectFilter.searchPlaceholder')}
-              >
-                <Search size={16} />
-              </button>
-            </form>
+            <div className="relative hidden lg:block" onMouseLeave={() => setSearchOpen(false)}>
+              <form onSubmit={submitSearch} className="relative">
+                <input
+                  type="search"
+                  className="h-11 w-56 border border-navy/[0.14] bg-white px-4 pr-10 text-sm text-navy placeholder:text-muted focus:border-gold focus:outline-none"
+                  placeholder={t('projectFilter.searchPlaceholder')}
+                  value={searchQuery}
+                  onFocus={() => setSearchOpen(Boolean(query))}
+                  onBlur={() => setTimeout(() => setSearchOpen(false), 120)}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    setSearchQuery(next);
+                    setSearchOpen(Boolean(next.trim()));
+                  }}
+                  aria-label={t('projectFilter.searchPlaceholder')}
+                />
+                <button
+                  type="submit"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-navy"
+                  aria-label={t('projectFilter.searchPlaceholder')}
+                >
+                  <Search size={16} />
+                </button>
+              </form>
+
+              {searchOpen && query ? (
+                <div className="absolute right-0 mt-2 w-[28rem] border border-navy/[0.14] bg-white shadow-card">
+                  {areaResults.length ? (
+                    <div className="border-b border-navy/[0.08] p-3">
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-editorial text-muted">{t('nav.areas')}</p>
+                      <div className="space-y-1">
+                        {areaResults.map((area) => (
+                          <Link
+                            key={area.id}
+                            to={`/areas/${area.id}`}
+                            className="block px-2 py-2 text-sm text-navy hover:bg-section-bg"
+                            onClick={() => setSearchOpen(false)}
+                          >
+                            {area.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {projectResults.length ? (
+                    <div className="p-3">
+                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-editorial text-muted">{t('nav.projects')}</p>
+                      <div className="max-h-64 space-y-1 overflow-auto">
+                        {projectResults.map((project) => (
+                          <Link
+                            key={project.id}
+                            to={`/projects/${project.id}`}
+                            className="block px-2 py-2 text-sm text-navy hover:bg-section-bg"
+                            onClick={() => setSearchOpen(false)}
+                          >
+                            {project.name} <span className="text-xs text-muted">({project.areaName})</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {!hasSearchResults ? <p className="p-3 text-sm text-muted">No matching areas or projects.</p> : null}
+                </div>
+              ) : null}
+            </div>
 
             {/* Language toggle */}
             <div className={`flex items-center gap-1 border ${c.toggleBorder} px-1 py-1`}>

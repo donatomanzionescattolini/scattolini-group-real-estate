@@ -11,7 +11,8 @@ export default function AreasShowcase() {
 
   const showcaseAreas = spotlightAreas
     .map((id) => areas.find((area) => area.id === id))
-    .filter((area): area is NonNullable<typeof area> => Boolean(area));
+    .filter((area): area is NonNullable<typeof area> => Boolean(area))
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <section className="bg-section-bg py-24">

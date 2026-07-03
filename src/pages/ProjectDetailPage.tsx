@@ -26,7 +26,10 @@ function ProjectDetail({ project }: { project: (typeof projects)[number] }) {
   // vanish and newly-uploaded photos/video/PDFs appear without a rebuild.
   const media = useLiveProjectMedia(project);
 
-  const relatedProjects = projects.filter((entry) => entry.areaId === project.areaId && entry.id !== project.id).slice(0, 3);
+  const relatedProjects = projects
+    .filter((entry) => entry.areaId === project.areaId && entry.id !== project.id)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .slice(0, 3);
 
   const statusLabels: Record<string, string> = {
     'pre-construction': t('projectDetail.statusLabels.pre-construction'),

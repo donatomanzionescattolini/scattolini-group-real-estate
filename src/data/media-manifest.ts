@@ -1828,7 +1828,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     ],
     "video": "video.mp4"
   },
-  "faena-residences": {
+  "faena-residences-miami-river": {
     "banner": "banner.jpg",
     "gallery": [
       "image (1).jpg",
@@ -1855,15 +1855,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (22).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf",
-    "video": "video.mp4"
-  },
-  "faena-residences-miami-river": {
-    "banner": "banner.jpg",
-    "gallery": [
-      "image (1).jpg"
-    ],
-    "factsheetPdf": "brochure.pdf"
+    "floorplansPdf": "planos.pdf"
   },
   "five-park": {
     "banner": "banner.jpg",
@@ -5467,7 +5459,6 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "72-carlyle": "72-carlyle.webp",
       "72-park": "72-park.webp",
       "ella": "ella.webp",
-      "faena-residences": "faena-residences.webp",
       "five-park": "five-park.webp",
       "nexo": "nexo.webp",
       "one-park": "one-park.webp",
@@ -5512,8 +5503,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
     ],
     "projectThumbs": {
       "14-river-district": "14-river-district.webp",
-      "faena-residences-miami-river": "faena-residences-miami-river.webp",
-      "faena-residences": "faena-residences.webp"
+      "faena-residences-miami-river": "faena-residences-miami-river.webp"
     }
   },
   "midtown-miami": {

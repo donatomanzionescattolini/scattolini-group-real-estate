@@ -371,7 +371,7 @@ export const areas: Area[] = [
       es: 'El corredor del Miami River está experimentando una notable transformación a medida que desarrolladores de clase mundial reimaginan este histórico frente de agua con icónicas torres de lujo. Los residentes disfrutan de acceso directo al río, amplias vistas a la bahía y conectividad inmediata con Brickell y el centro.',
     },
     image: areaThumbnail('miami-river'),
-    projectCount: 2,
+    projectCount: 3,
     bannerImage: areaBanner('miami-river'),
     gallery: areaGallery('miami-river'),
   },

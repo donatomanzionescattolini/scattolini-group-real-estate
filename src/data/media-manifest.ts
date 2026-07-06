@@ -853,6 +853,44 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "factsheetPdf": "hoja.pdf",
     "floorplansPdf": "planos.pdf"
   },
+  "botanic-residences": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg",
+      "image (13).jpg",
+      "image (14).jpg",
+      "image (15).jpg",
+      "image (16).jpg",
+      "image (17).jpg",
+      "image (18).jpg",
+      "image (19).jpg",
+      "image (20).jpg",
+      "image (21).jpg",
+      "image (22).jpg",
+      "image (23).jpg",
+      "image (24).jpg",
+      "image (25).jpg",
+      "image (26).jpg",
+      "image (27).jpg",
+      "image (28).jpg",
+      "image (29).jpg",
+      "image (30).jpg"
+    ],
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
+  },
   "bungalow-east": {
     "banner": "banner.jpg",
     "gallery": [
@@ -1855,7 +1893,8 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (22).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf"
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "five-park": {
     "banner": "banner.jpg",
@@ -2041,7 +2080,17 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (15).jpg",
       "image (16).jpg",
       "image (17).jpg",
-      "image (18).jpg"
+      "image (18).jpg",
+      "image (19).jpg",
+      "image (20).jpg",
+      "image (21).jpg",
+      "image (22).jpg",
+      "image (23).jpg",
+      "image (24).jpg",
+      "image (25).jpg",
+      "image (26).jpg",
+      "image (27).jpg",
+      "image (28).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
     "floorplansPdf": "planos.pdf",
@@ -5503,6 +5552,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
     ],
     "projectThumbs": {
       "14-river-district": "14-river-district.webp",
+      "botanic-residences": "botanic-residences.webp",
       "faena-residences-miami-river": "faena-residences-miami-river.webp"
     }
   },

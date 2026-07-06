@@ -293,7 +293,7 @@ export const areas: Area[] = [
       es: 'West Palm Beach es el vibrante centro cultural y comercial del condado de Palm Beach. Con su próspera escena artística, su gastronomía de alto nivel en Clematis Street y CityPlace, y el glamour de la cercana Palm Beach Island, es uno de los mercados inmobiliarios más dinámicos de Florida.',
     },
     image: areaThumbnail('west-palm-beach'),
-    projectCount: 1,
+    projectCount: 2,
     bannerImage: areaBanner('west-palm-beach'),
     gallery: areaGallery('west-palm-beach'),
   },

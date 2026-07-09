@@ -466,4 +466,30 @@ export const areas: Area[] = [
     bannerImage: areaBanner('fisher-island'),
     gallery: areaGallery('fisher-island'),
   },
+  {
+    id: 'davie',
+    name: 'Davie',
+    tagline: { en: 'Equestrian Roots, Modern Estates', es: 'Raíces Ecuestres, Estates Modernos' },
+    description: {
+      en: "Davie is Broward County's beloved equestrian town, where horse trails, sprawling homesites, and a laid-back western character meet top-rated schools and quick access to Fort Lauderdale and Weston. New gated estate communities are redefining the market, attracting families seeking space, privacy, and long-term value in the heart of South Florida.",
+      es: 'Davie es el querido pueblo ecuestre del condado de Broward, donde los senderos para caballos, los amplios lotes y un carácter western relajado se unen a escuelas de primer nivel y un rápido acceso a Fort Lauderdale y Weston. Nuevas comunidades cerradas de estates están redefiniendo el mercado, atrayendo a familias que buscan espacio, privacidad y valor a largo plazo en el corazón del Sur de Florida.',
+    },
+    image: areaThumbnail('davie'),
+    projectCount: 1,
+    bannerImage: areaBanner('davie'),
+    gallery: areaGallery('davie'),
+  },
+  {
+    id: 'miami-lakes',
+    name: 'Miami Lakes',
+    tagline: { en: 'A Master-Planned Garden Town', es: 'Un Pueblo Jardín Planificado' },
+    description: {
+      en: "Miami Lakes is one of South Florida's most successful master-planned communities, designed around tree-lined streets, more than twenty namesake lakes, and a walkable Main Street of shops and restaurants. Its established neighborhoods, parks, and strong sense of community make it a consistently sought-after address for families and professionals in northwest Miami-Dade.",
+      es: 'Miami Lakes es una de las comunidades planificadas más exitosas del Sur de Florida, diseñada en torno a calles arboladas, más de veinte lagos que le dan nombre y una Main Street caminable de tiendas y restaurantes. Sus vecindarios consolidados, parques y fuerte sentido de comunidad la convierten en una dirección constantemente codiciada para familias y profesionales del noroeste de Miami-Dade.',
+    },
+    image: areaThumbnail('miami-lakes'),
+    projectCount: 0,
+    bannerImage: areaBanner('miami-lakes'),
+    gallery: areaGallery('miami-lakes'),
+  },
 ];

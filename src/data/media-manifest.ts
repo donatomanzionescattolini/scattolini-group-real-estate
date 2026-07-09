@@ -789,16 +789,47 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
   "banyan-tree-residences-wpb": {
     "banner": "banner.jpg",
     "gallery": [
+      "image (1).JPEG",
       "image (1).jpg",
+      "image (1).webp",
       "image (2).jpg",
+      "image (3).JPEG",
       "image (3).jpg",
+      "image (3).webp",
+      "image (4).JPEG",
       "image (4).jpg",
+      "image (4).webp",
+      "image (5).JPEG",
       "image (5).jpg",
+      "image (5).webp",
+      "image (6).JPEG",
       "image (6).jpg",
-      "image (7).jpg"
+      "image (6).webp",
+      "image (7).JPEG",
+      "image (7).jpg",
+      "image (7).webp",
+      "image (8).JPEG",
+      "image (8).webp",
+      "image (9).JPEG",
+      "image (9).webp",
+      "image (10).JPEG",
+      "image (10).webp",
+      "image (11).JPEG",
+      "image (11).webp",
+      "image (12).JPEG",
+      "image (12).webp",
+      "image (13).JPEG",
+      "image (13).webp",
+      "image (14).JPEG",
+      "image (14).webp",
+      "image (15).JPEG",
+      "image (15).webp",
+      "image (16).JPEG",
+      "image (16).webp"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf"
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "bay-harbor-towers": {
     "banner": "banner.jpg",
@@ -1879,6 +1910,21 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (91).jpg"
     ],
     "video": "video.mp4"
+  },
+  "estates-by-turnberry": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg"
+    ]
   },
   "faena-residences-miami-river": {
     "banner": "banner.jpg",
@@ -5205,6 +5251,21 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "atlantica": "atlantica.webp"
     }
   },
+  "davie": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp",
+    "carousel": [
+      "carousel-1.webp",
+      "carousel-2.webp",
+      "carousel-3.webp",
+      "carousel-4.webp",
+      "carousel-5.webp",
+      "carousel-6.webp"
+    ],
+    "projectThumbs": {
+      "estates-by-turnberry": "estates-by-turnberry.webp"
+    }
+  },
   "doral": {
     "banner": "banner.webp",
     "thumbnail": "thumbnail.webp",
@@ -5552,6 +5613,16 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
     "projectThumbs": {
       "kempinski-residences": "kempinski-residences.webp"
     }
+  },
+  "miami-lakes": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp",
+    "carousel": [
+      "carousel-1.webp",
+      "carousel-2.webp",
+      "carousel-3.webp",
+      "carousel-4.webp"
+    ]
   },
   "miami-river": {
     "banner": "banner.jpg",

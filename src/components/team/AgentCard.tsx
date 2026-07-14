@@ -14,7 +14,7 @@ const AgentCard = memo(function AgentCard({ agent }: AgentCardProps) {
   return (
     <article className="flex h-full flex-col items-start overflow-hidden border border-[rgba(15,27,45,0.14)] bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-card">
       {/* Photo area */}
-      <div className="relative w-full h-full bg-cream" style={{ paddingBottom: '100%' }}>
+      <div className="relative w-full aspect-square bg-cream">
         {agent.photo ? (
           <img
             src={agent.photo}

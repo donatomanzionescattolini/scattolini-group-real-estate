@@ -1,5 +1,5 @@
 import { Menu, Search, X } from 'lucide-react';
-import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { areas } from '../../data/areas';
 import { projects } from '../../data/projects';
@@ -70,6 +70,7 @@ export default function Header() {
   const navigate = useNavigate();
   const { t, lang, setLang } = useTranslation();
   const c = NAV_STYLES[NAV_THEME];
+  const searchRef = useRef<HTMLDivElement>(null);
 
   const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
   const query = searchQuery.trim();
@@ -114,6 +115,28 @@ export default function Header() {
     setSearchOpen(false);
   }, [location.pathname]);
 
+  // Close the search dropdown only when clicking outside it (or pressing Escape),
+  // so results stay open long enough to be clicked.
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSearchOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [searchOpen]);
+
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next = searchQuery.trim();
@@ -154,7 +177,7 @@ export default function Header() {
               </NavLink>
             ))}
 
-            <div className="relative hidden lg:block" onMouseLeave={() => setSearchOpen(false)}>
+            <div ref={searchRef} className="relative hidden lg:block">
               <form onSubmit={submitSearch} className="relative">
                 <input
                   type="search"
@@ -162,7 +185,6 @@ export default function Header() {
                   placeholder={t('projectFilter.searchPlaceholder')}
                   value={searchQuery}
                   onFocus={() => setSearchOpen(Boolean(query))}
-                  onBlur={() => setTimeout(() => setSearchOpen(false), 120)}
                   onChange={(event) => {
                     const next = event.target.value;
                     setSearchQuery(next);

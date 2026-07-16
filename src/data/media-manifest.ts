@@ -1928,31 +1928,6 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
-  "vineyards": {
-    "banner": "banner.jpg",
-    "gallery": [
-      "image (1).jpg",
-      "image (2).jpg",
-      "image (3).jpg",
-      "image (4).jpg",
-      "image (5).jpg",
-      "image (6).jpg",
-      "image (7).jpg",
-      "image (8).jpg",
-      "image (9).jpg",
-      "image (10).jpg",
-      "image (11).jpg",
-      "image (12).jpg",
-      "image (13).jpg",
-      "image (14).jpg",
-      "image (15).jpg",
-      "image (16).jpg",
-      "image (17).jpg",
-      "image (18).jpg",
-      "image (19).jpg"
-    ],
-    "factsheetPdf": "hoja.pdf"
-  },
   "faena-residences-miami-river": {
     "banner": "banner.jpg",
     "gallery": [
@@ -3023,7 +2998,10 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (14).jpg",
       "image (15).jpg",
       "image (16).jpg"
-    ]
+    ],
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "one-twenty-signature": {
     "banner": "banner.jpg",
@@ -4624,6 +4602,31 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
+  "vineyards": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg",
+      "image (13).jpg",
+      "image (14).jpg",
+      "image (15).jpg",
+      "image (16).jpg",
+      "image (17).jpg",
+      "image (18).jpg"
+    ],
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf"
+  },
   "vista-harbor": {
     "banner": "banner.jpg",
     "gallery": [
@@ -5316,8 +5319,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "carousel-10.webp"
     ],
     "projectThumbs": {
-      "estates-by-turnberry": "estates-by-turnberry.webp",
-      "vineyards": "vineyards.webp"
+      "estates-by-turnberry": "estates-by-turnberry.webp"
     }
   },
   "doral": {

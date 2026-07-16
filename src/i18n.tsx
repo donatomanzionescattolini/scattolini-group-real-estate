@@ -148,6 +148,8 @@ const translations: Record<Lang, TranslationTree> = {
       eyebrow: 'Mercados',
       title: 'Explorar Nuestros Mercados',
       description: 'Una amplia presencia en el Sur de Florida que abarca núcleos urbanos de lujo, enclaves frente al mar, vecindarios residenciales históricos y destinos de estilo de vida en crecimiento.',
+      searchPlaceholder: 'Buscar un área o vecindario…',
+      noResults: 'No se encontraron áreas que coincidan con su búsqueda.',
     },
     projectsPage: {
       eyebrow: 'Desarrollos',
@@ -527,6 +529,8 @@ const translations: Record<Lang, TranslationTree> = {
       eyebrow: 'Markets',
       title: 'Explore Our Markets',
       description: 'A broad South Florida footprint spanning luxury urban cores, beachfront enclaves, legacy residential neighborhoods, and fast-growing lifestyle destinations.',
+      searchPlaceholder: 'Search for an area or neighborhood…',
+      noResults: 'No areas match your search.',
     },
     projectsPage: {
       eyebrow: 'Developments',

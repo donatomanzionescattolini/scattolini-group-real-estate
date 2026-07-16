@@ -152,6 +152,7 @@ const OFFICIAL_SITES = {
   "miami-design-residences": "https://www.fouquetsmiami.com",
   "one-west-12-miami": "https://www.onew12.com",
   "cloud-one-residences": "https://thecloudoneresidenceswynwood.com",
+  "one-twenty-brickell-residences": "https://onetwenty.miami",
 };
 
 /* --------------------------- parse projects.ts -------------------------- */

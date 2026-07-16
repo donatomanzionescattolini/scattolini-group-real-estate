@@ -46,7 +46,7 @@ export const areas: Area[] = [
       es: 'Brickell es el motor financiero de Miami y de todo el Sur de Florida. Su deslumbrante horizonte de torres, su gastronomía de clase mundial y su energía cosmopolita atraen a residentes e inversores exigentes de todo el mundo. El icónico Brickell City Centre ancla un vecindario que combina a la perfección los negocios y la vida de lujo.',
     },
     image: areaThumbnail('brickell'),
-    projectCount: 20,
+    projectCount: 21,
     bannerImage: areaBanner('brickell'),
     gallery: areaGallery('brickell'),
   },

@@ -1924,7 +1924,9 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (8).jpg",
       "image (9).jpg",
       "image (10).jpg"
-    ]
+    ],
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "faena-residences-miami-river": {
     "banner": "banner.jpg",
@@ -2976,6 +2978,27 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     ],
     "factsheetPdf": "hoja.pdf",
     "video": "video.mp4"
+  },
+  "one-twenty-brickell-residences": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg",
+      "image (13).jpg",
+      "image (14).jpg",
+      "image (15).jpg",
+      "image (16).jpg"
+    ]
   },
   "one-twenty-signature": {
     "banner": "banner.jpg",
@@ -5140,6 +5163,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "lofty": "lofty.webp",
       "melia-brickell": "melia-brickell.webp",
       "mercedes-benz-places-miami": "mercedes-benz-places-miami.webp",
+      "one-twenty-brickell-residences": "one-twenty-brickell-residences.webp",
       "one-twenty-signature": "one-twenty-signature.webp",
       "ora": "ora.webp",
       "parkside": "parkside.webp",
@@ -5260,7 +5284,11 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "carousel-3.webp",
       "carousel-4.webp",
       "carousel-5.webp",
-      "carousel-6.webp"
+      "carousel-6.webp",
+      "carousel-7.webp",
+      "carousel-8.webp",
+      "carousel-9.webp",
+      "carousel-10.webp"
     ],
     "projectThumbs": {
       "estates-by-turnberry": "estates-by-turnberry.webp"

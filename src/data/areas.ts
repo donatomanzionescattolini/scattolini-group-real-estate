@@ -475,7 +475,7 @@ export const areas: Area[] = [
       es: 'Davie es el querido pueblo ecuestre del condado de Broward, donde los senderos para caballos, los amplios lotes y un carácter western relajado se unen a escuelas de primer nivel y un rápido acceso a Fort Lauderdale y Weston. Nuevas comunidades cerradas de estates están redefiniendo el mercado, atrayendo a familias que buscan espacio, privacidad y valor a largo plazo en el corazón del Sur de Florida.',
     },
     image: areaThumbnail('davie'),
-    projectCount: 1,
+    projectCount: 2,
     bannerImage: areaBanner('davie'),
     gallery: areaGallery('davie'),
   },

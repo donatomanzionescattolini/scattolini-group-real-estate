@@ -1,5 +1,5 @@
 ﻿import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import JsonLd from './components/ui/JsonLd';
@@ -11,7 +11,7 @@ import Header from './components/layout/Header';
 import FloatingContact from './components/ui/FloatingContact';
 import FloatingLangToggle from './components/ui/FloatingLangToggle';
 import LeadCaptureModal from './components/ui/LeadCaptureModal';
-import { TranslationProvider } from './i18n';
+import { TranslationProvider, useTranslation } from './i18n';
 import { Analytics } from '@vercel/analytics/react';
 
 const AreaDetailPage = lazy(() => import('./pages/AreaDetailPage'));
@@ -20,6 +20,7 @@ const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const HomePage = lazy(() => import('./pages/HomePage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
@@ -29,7 +30,9 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Instant jump on route change — animating a full-page scroll on
+    // navigation is slow and disorienting, especially on long pages.
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
   return null;
@@ -38,6 +41,7 @@ function ScrollToTop() {
 function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const backButtonHandler = CapApp.addListener('backButton', ({ canGoBack }) => {
@@ -57,12 +61,15 @@ function AppShell() {
 
   return (
     <div className="min-h-screen bg-section-bg text-charcoal">
+      <a href="#main-content" className="skip-link">
+        {t('a11y.skipToContent')}
+      </a>
       <ScrollToTop />
       <PageMeta />
       <JsonLd />
       <SiteAnalytics />
       <Header />
-      <main className="pt-24">
+      <main id="main-content" className="pt-24">
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <Routes>
@@ -76,7 +83,7 @@ function AppShell() {
               <Route path="/team" element={<TeamPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

@@ -15,6 +15,9 @@ interface TranslationTree {
 
 const translations: Record<Lang, TranslationTree> = {
   es: {
+    a11y: {
+      skipToContent: 'Saltar al contenido principal',
+    },
     nav: {
       home: 'Inicio',
       projects: 'Proyectos',
@@ -22,6 +25,14 @@ const translations: Record<Lang, TranslationTree> = {
       team: 'Equipo',
       contact: 'Contacto',
       blog: 'Análisis',
+    },
+    notFound: {
+      eyebrow: 'Error 404',
+      title: 'Página No Encontrada',
+      description: 'La página que busca no existe o fue trasladada. Explore nuestros desarrollos y mercados, o regrese al inicio.',
+      backHome: 'Volver al Inicio',
+      exploreProjects: 'Ver Desarrollos',
+      exploreAreas: 'Ver Mercados',
     },
     footer: {
       tagline: 'Asesoría boutique de bienes raíces en el Sur de Florida para compradores, inversores y familias que buscan direcciones extraordinarias.',
@@ -108,6 +119,10 @@ const translations: Record<Lang, TranslationTree> = {
       privacy: {
         title: 'Política de Privacidad | Scattolini Group',
         description: 'Conozca cómo Scattolini Group recopila, utiliza y protege su información personal en nuestro sitio web y aplicación móvil.',
+      },
+      notFound: {
+        title: 'Página No Encontrada | Scattolini Group',
+        description: 'La página solicitada no existe. Explore desarrollos de lujo y mercados del Sur de Florida con Scattolini Group.',
       },
     },
     errorBoundary: {
@@ -396,6 +411,9 @@ const translations: Record<Lang, TranslationTree> = {
   },
 
   en: {
+    a11y: {
+      skipToContent: 'Skip to main content',
+    },
     nav: {
       home: 'Home',
       projects: 'Projects',
@@ -403,6 +421,14 @@ const translations: Record<Lang, TranslationTree> = {
       team: 'Team',
       contact: 'Contact',
       blog: 'Insights',
+    },
+    notFound: {
+      eyebrow: 'Error 404',
+      title: 'Page Not Found',
+      description: 'The page you are looking for does not exist or has been moved. Browse our developments and markets, or head back home.',
+      backHome: 'Back to Home',
+      exploreProjects: 'Browse Developments',
+      exploreAreas: 'Browse Markets',
     },
     footer: {
       tagline: 'Boutique South Florida real estate advisory for discerning buyers, investors, and families seeking extraordinary addresses.',
@@ -489,6 +515,10 @@ const translations: Record<Lang, TranslationTree> = {
       privacy: {
         title: 'Privacy Policy | Scattolini Group',
         description: 'Learn how Scattolini Group collects, uses, and protects your personal information across our website and mobile app.',
+      },
+      notFound: {
+        title: 'Page Not Found | Scattolini Group',
+        description: 'The requested page does not exist. Explore South Florida luxury developments and markets with Scattolini Group.',
       },
     },
     errorBoundary: {

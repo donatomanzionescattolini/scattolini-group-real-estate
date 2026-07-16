@@ -76,6 +76,16 @@ const ORGANIZATION = {
   ],
   areaServed: { '@type': 'State', name: 'Florida', address: { '@type': 'PostalAddress', addressCountry: 'US' } },
   knowsLanguage: ['es', 'en', 'pt', 'it'],
+  knowsAbout: [
+    'Luxury real estate',
+    'Pre-construction condominiums',
+    'Miami real estate market',
+    'South Florida waterfront properties',
+    'International buyer representation',
+    'Real estate investment advisory',
+    'Branded residences',
+    'FIRPTA guidance for foreign nationals',
+  ],
   priceRange: '$$$',
 };
 

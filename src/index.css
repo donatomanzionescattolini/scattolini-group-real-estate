@@ -124,6 +124,27 @@ body {
     @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-10;
   }
 
+  /* Accessibility: hidden until keyboard-focused, then floats above the header. */
+  .skip-link {
+    position: fixed;
+    top: -100vh;
+    left: 1rem;
+    z-index: 60;
+    padding: 0.85rem 1.5rem;
+    background: rgb(var(--navy));
+    color: rgb(var(--cream));
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid rgb(var(--gold));
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: 1rem;
+  }
+
   .button-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-editorial text-navy;
     position: relative;

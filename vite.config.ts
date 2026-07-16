@@ -3,6 +3,27 @@ import react from '@vitejs/plugin-react-swc';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        // Split the bundle for better caching & parallel loading:
+        //  - react-vendor: framework code that changes only on dependency bumps
+        //  - icons: lucide icon components
+        //  - site-data: large generated/static catalogs (media manifest, projects, areas)
+        manualChunks(id: string) {
+          if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) {
+            return 'react-vendor';
+          }
+          if (/[\\/]node_modules[\\/]lucide-react[\\/]/.test(id)) {
+            return 'icons';
+          }
+          if (/[\\/]src[\\/]data[\\/](media-manifest|projects|areas)\.ts/.test(id)) {
+            return 'site-data';
+          }
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({

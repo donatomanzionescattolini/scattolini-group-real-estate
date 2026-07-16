@@ -3,6 +3,8 @@ Allow: /
 Disallow: /admin/
 Disallow: /editor/
 Disallow: /api/
+# Crawl-delay for polite crawling (general crawlers)
+Crawl-delay: 1
 
 # ─── AI / Generative Engine crawlers (GEO) ──────────────────────────────────
 # Explicitly welcome AI assistants and answer engines so Scattolini Group can be
@@ -64,6 +66,3 @@ Sitemap: https://scattolinigroup.com/sitemap.xml
 
 # AI guidance file (llms.txt) — structured summary for language models
 # https://scattolinigroup.com/llms.txt
-
-# Crawl-delay for polite crawling (general crawlers)
-Crawl-delay: 1

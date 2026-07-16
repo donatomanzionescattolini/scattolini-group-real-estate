@@ -7,6 +7,17 @@
       name="description"
       content="Scattolini Group is a boutique South Florida real estate office specializing in luxury developments, waterfront living, and market-led advisory."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <!-- Local SEO / GEO hints -->
+    <meta name="geo.region" content="US-FL" />
+    <meta name="geo.placename" content="Miami" />
+    <meta name="geo.position" content="25.7893;-80.3528" />
+    <meta name="ICBM" content="25.7893, -80.3528" />
+    <!-- Performance: warm up the media CDN and load brand fonts early -->
+    <link rel="preconnect" href="https://pagina-mama.s3.amazonaws.com" crossorigin />
+    <link rel="dns-prefetch" href="https://pagina-mama.s3.amazonaws.com" />
+    <link rel="preload" href="/fonts/HenriDidot.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/AcuminVariableConcept.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Open Graph baseline (overwritten per-route by PageMeta) -->
     <meta property="og:site_name" content="Scattolini Group" />
     <meta property="og:type" content="website" />
@@ -32,6 +43,21 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="font-family: Georgia, serif; max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; color: #0e2d2f">
+        <h1>Scattolini Group — South Florida Luxury Real Estate</h1>
+        <p>
+          Boutique real estate advisory in Miami and South Florida: luxury pre-construction and resale developments,
+          neighborhood guidance, and multilingual service (Español · English · Português · Italiano).
+        </p>
+        <p>
+          12750 NW 17th Street, Suite 222, Miami, FL 33182 ·
+          <a href="tel:+13053815120">(305) 381-5120</a> ·
+          <a href="mailto:information@scattolinigroup.com">information@scattolinigroup.com</a>
+        </p>
+        <p>This site requires JavaScript to browse developments, neighborhoods, and market insights.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

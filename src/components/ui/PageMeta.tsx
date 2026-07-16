@@ -23,7 +23,11 @@ function resolveSeoKey(pathname: string): string {
   if (pathname.startsWith('/projects/')) return 'seo.projectDetail';
   if (pathname.startsWith('/areas/')) return 'seo.areaDetail';
   if (pathname.startsWith('/blog/')) return 'seo.blogPost';
-  return 'seo.home';
+  return 'seo.notFound';
+}
+
+function isKnownPath(pathname: string): boolean {
+  return resolveSeoKey(pathname) !== 'seo.notFound';
 }
 
 function resolveDynamicTitle(
@@ -125,6 +129,16 @@ export default function PageMeta() {
     // ── meta description ──────────────────────────────────────────────────────
     setMeta('meta[name="description"]', 'name', 'description', description);
 
+    // ── robots — index everything except unknown (404) paths ─────────────────
+    setMeta(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      isKnownPath(pathname)
+        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        : 'noindex, follow',
+    );
+
     // ── Open Graph ────────────────────────────────────────────────────────────
     const ogTags: Record<string, string> = {
       'og:title': title,
@@ -154,6 +168,23 @@ export default function PageMeta() {
 
     Object.entries(twitterTags).forEach(([name, content]) => {
       setMeta(`meta[name="${name}"]`, 'name', name, content);
+    });
+
+    // ── article:* metadata for blog posts (removed elsewhere) ────────────────
+    const post = pathname.startsWith('/blog/') && params.postId ? getPostById(params.postId) : null;
+    const articleTags: Record<string, string | null> = {
+      'article:published_time': post?.publishedAt ?? null,
+      'article:modified_time': post?.publishedAt ?? null,
+      'article:section': post ? 'Real Estate' : null,
+      'article:publisher': post ? 'https://www.facebook.com/scattolinigroup' : null,
+    };
+    Object.entries(articleTags).forEach(([property, content]) => {
+      const existing = document.querySelector(`meta[property="${property}"]`);
+      if (content === null) {
+        existing?.remove();
+      } else {
+        setMeta(`meta[property="${property}"]`, 'property', property, content);
+      }
     });
   }, [pathname, params, lang, t]);
 

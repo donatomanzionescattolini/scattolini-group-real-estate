@@ -249,6 +249,9 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setLang('es')}
+                lang="es"
+                aria-pressed={lang === 'es'}
+                aria-label="Español"
                 className={`px-2 py-1 text-xs font-semibold uppercase tracking-editorial transition-colors ${
                   lang === 'es' ? c.toggleActive : c.toggleIdle
                 }`}
@@ -258,6 +261,9 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setLang('en')}
+                lang="en"
+                aria-pressed={lang === 'en'}
+                aria-label="English"
                 className={`px-2 py-1 text-xs font-semibold uppercase tracking-editorial transition-colors ${
                   lang === 'en' ? c.toggleActive : c.toggleIdle
                 }`}

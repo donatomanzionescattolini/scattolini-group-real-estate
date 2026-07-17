@@ -4045,6 +4045,27 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
+  "the-berkeley": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg",
+      "image (9).jpg",
+      "image (10).jpg",
+      "image (11).jpg",
+      "image (12).jpg",
+      "image (13).jpg",
+      "image (14).jpg",
+      "image (15).jpg",
+      "image (16).jpg"
+    ]
+  },
   "the-colette-residences": {
     "banner": "banner.jpg",
     "thumbnail": "thumbnail.webp",
@@ -5916,6 +5937,20 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "carousel-26.webp",
       "carousel-27.webp"
     ]
+  },
+  "palm-beach": {
+    "banner": "banner.jpg",
+    "thumbnail": "thumbnail.webp",
+    "carousel": [
+      "carousel-1.jpg",
+      "carousel-2.jpg",
+      "carousel-3.jpg",
+      "carousel-4.jpg",
+      "carousel-5.jpg"
+    ],
+    "projectThumbs": {
+      "the-berkeley": "the-berkeley.webp"
+    }
   },
   "pinecrest": {
     "banner": "banner.webp",

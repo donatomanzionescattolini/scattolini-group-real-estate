@@ -298,6 +298,19 @@ export const areas: Area[] = [
     gallery: areaGallery('west-palm-beach'),
   },
   {
+    id: 'palm-beach',
+    name: 'Palm Beach',
+    tagline: { en: "America's Legendary Island Enclave", es: 'El Legendario Enclave Insular de Estados Unidos' },
+    description: {
+      en: "Palm Beach is one of the most storied addresses in America — a barrier island synonymous with old-world glamour, oceanfront estates, and the legendary Worth Avenue. From the iconic Breakers resort to a new generation of waterfront residences along its shores and the Clear Lake corridor, the Palm Beaches continue to attract the world's most discerning buyers seeking privacy, prestige, and enduring value.",
+      es: 'Palm Beach es una de las direcciones con más historia de Estados Unidos: una isla barrera sinónimo de glamour clásico, mansiones frente al mar y la legendaria Worth Avenue. Desde el icónico resort The Breakers hasta una nueva generación de residencias frente al agua a lo largo de sus costas y del corredor de Clear Lake, los Palm Beaches siguen atrayendo a los compradores más exigentes del mundo en busca de privacidad, prestigio y valor duradero.',
+    },
+    image: areaThumbnail('palm-beach'),
+    projectCount: 1,
+    bannerImage: areaBanner('palm-beach'),
+    gallery: areaGallery('palm-beach'),
+  },
+  {
     id: 'orlando',
     name: 'Orlando',
     tagline: { en: 'Where Dreams Take Shape', es: 'Donde los Sueños Toman Forma' },

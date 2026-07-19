@@ -1,0 +1,45 @@
+# Vercel ignore file
+# Prevents large or unnecessary files from being uploaded to Vercel
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Local env files
+.env
+.env.*
+.env*.local
+
+# Editor/IDE files
+.idea/
+.vscode/
+.claude/
+.github/
+
+# Mobile app directories
+android/
+ios/
+
+# Temporary and Cache files
+tmp-new-project-media/
+.tmp-*/
+.tmp-*
+build-log.txt
+.firebase/
+.vercel/
+=7.21.4
+vowels-with-tildes.txt
+tmp-dropbox.html
+
+# Application specific ignores
+public/assets2/
+extract-files-from-folder-structure/
+script-jpg-ext/
+git
+
+# Documentation
+*.md
+docs/

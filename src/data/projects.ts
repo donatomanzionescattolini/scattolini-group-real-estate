@@ -1134,6 +1134,38 @@ const projectSeeds: ProjectSeed[] = [
     ],
   },
   { id: 'st-regis-ft-lauderdale', name: 'St. Regis Residences Fort Lauderdale', areaId: 'ft-lauderdale', areaName: 'Fort Lauderdale', tagline: { en: 'St. Regis brand arrives at Bahia Mar on the Fort Lauderdale waterfront', es: 'La marca St. Regis llega a Bahia Mar en el paseo marítimo de Fort Lauderdale' }, image: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (1).jpg', thumbnail: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (1).jpg', priceFrom: '$2.5M', type: 'branded', status: 'pre-construction', gallery: ['https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (1).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (2).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (3).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (4).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (5).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (6).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (7).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (8).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (9).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (10).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (11).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (12).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (13).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (14).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (15).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (16).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (17).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (18).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (19).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (20).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (21).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (22).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (23).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (24).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (25).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (26).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (27).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (28).jpg', 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/image-gallery/image (29).jpg'], factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/pdfs/hoja.pdf', floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/st-regis-ft-lauderdale/pdfs/planos.pdf' },
+  {
+    id: 'the-lauderdale',
+    name: 'The Lauderdale',
+    areaId: 'ft-lauderdale',
+    areaName: 'Fort Lauderdale',
+    tagline: { en: 'Luxury EB-5 residential investment with direct Brightline connectivity', es: 'Inversión residencial de lujo EB-5 con conectividad directa a Brightline' },
+    description: {
+      en: 'The Lauderdale is a luxury residential development in Fort Lauderdale featuring direct access to Brightline Station with seamless connectivity to Miami, Boca Raton, Aventura, and Orlando. Positioned in a vibrant mixed-use neighborhood with high-end shopping, dining, and entertainment, the project combines sophisticated urban living with investment-grade EB-5 opportunities.',
+      es: 'The Lauderdale es un desarrollo residencial de lujo en Fort Lauderdale con acceso directo a la estación de Brightline y conectividad sin problemas a Miami, Boca Raton, Aventura y Orlando. Ubicado en un vibrante vecindario de uso mixto con tiendas de lujo, gastronomía y entretenimiento, el proyecto combina una vida urbana sofisticada con oportunidades de inversión EB-5 de primer nivel.',
+    },
+    priceFrom: '$950K',
+    type: 'luxury',
+    status: 'pre-construction',
+    amenities: [
+      { en: 'Direct Brightline station access', es: 'Acceso directo a la estación de Brightline' },
+      { en: 'Rooftop infinity pool and spa', es: 'Piscina infinita y spa en azotea' },
+      { en: 'Fitness center and wellness studio', es: 'Gimnasio y estudio de bienestar' },
+      { en: '24-hour concierge and valet', es: 'Conserjería y valet 24 horas' },
+      { en: 'Residents lounge and co-working spaces', es: 'Lounge para residentes y espacios de co-working' },
+      { en: 'Pet-friendly amenities', es: 'Amenidades amigables con mascotas' },
+    ],
+    features: [
+      { en: 'Mixed-income residential community', es: 'Comunidad residencial de ingresos mixtos' },
+      { en: 'Prime location near shopping, dining, and entertainment', es: 'Ubicación privilegiada cerca de tiendas, restaurantes y entretenimiento' },
+      { en: 'EB-5 investment opportunities', es: 'Oportunidades de inversión EB-5' },
+      { en: 'Modern architectural design', es: 'Diseño arquitectónico moderno' },
+      { en: 'Seamless urban transit connectivity', es: 'Conectividad de tránsito urbano sin problemas' },
+      { en: 'Sustainable building practices', es: 'Prácticas de construcción sostenible' },
+    ],
+    factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/pdfs/hoja.pdf',
+    floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/pdfs/brochure.pdf',
+  },
 ];
 
 function rotateTake(values: string[], start: number, count: number) {

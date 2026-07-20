@@ -2895,7 +2895,8 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (22).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf"
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "ocean-house": {
     "banner": "banner.jpg",
@@ -2936,7 +2937,8 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (1).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf"
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "okan-tower": {
     "banner": "banner.jpg",
@@ -3837,6 +3839,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (20).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
   "selene-fort-lauderdale": {
@@ -4056,7 +4059,9 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (17).jpg",
       "image (18).jpg",
       "image (19).jpg"
-    ]
+    ],
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "st-regis": {
     "banner": "banner.jpg",
@@ -4404,6 +4409,9 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     ],
     "factsheetPdf": "hoja.pdf",
     "floorplansPdf": "planos.pdf"
+  },
+  "the-lauderdale": {
+    "factsheetPdf": "hoja.pdf"
   },
   "the-lincoln-coconut-grove": {
     "banner": "banner.jpg",

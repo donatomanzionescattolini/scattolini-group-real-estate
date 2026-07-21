@@ -1144,9 +1144,21 @@ const projectSeeds: ProjectSeed[] = [
       en: 'The Lauderdale is a luxury residential development in Fort Lauderdale featuring direct access to Brightline Station with seamless connectivity to Miami, Boca Raton, Aventura, and Orlando. Positioned in a vibrant mixed-use neighborhood with high-end shopping, dining, and entertainment, the project combines sophisticated urban living with investment-grade EB-5 opportunities.',
       es: 'The Lauderdale es un desarrollo residencial de lujo en Fort Lauderdale con acceso directo a la estación de Brightline y conectividad sin problemas a Miami, Boca Raton, Aventura y Orlando. Ubicado en un vibrante vecindario de uso mixto con tiendas de lujo, gastronomía y entretenimiento, el proyecto combina una vida urbana sofisticada con oportunidades de inversión EB-5 de primer nivel.',
     },
+    image: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/banner.jpg',
+    thumbnail: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/banner.jpg',
     priceFrom: '$950K',
     type: 'luxury',
     status: 'pre-construction',
+    gallery: [
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (1).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (2).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (3).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (4).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (5).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (6).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (7).jpg',
+      'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/image-gallery/image (8).jpg',
+    ],
     amenities: [
       { en: 'Direct Brightline station access', es: 'Acceso directo a la estación de Brightline' },
       { en: 'Rooftop infinity pool and spa', es: 'Piscina infinita y spa en azotea' },
@@ -1164,7 +1176,8 @@ const projectSeeds: ProjectSeed[] = [
       { en: 'Sustainable building practices', es: 'Prácticas de construcción sostenible' },
     ],
     factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/pdfs/hoja.pdf',
-    floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/pdfs/brochure.pdf',
+    floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/pdfs/planos.pdf',
+    videoUrl: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/the-lauderdale/video.mp4',
   },
 ];
 

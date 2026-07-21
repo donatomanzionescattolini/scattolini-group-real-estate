@@ -4411,7 +4411,20 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf"
   },
   "the-lauderdale": {
-    "factsheetPdf": "hoja.pdf"
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg",
+      "image (2).jpg",
+      "image (3).jpg",
+      "image (4).jpg",
+      "image (5).jpg",
+      "image (6).jpg",
+      "image (7).jpg",
+      "image (8).jpg"
+    ],
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "the-lincoln-coconut-grove": {
     "banner": "banner.jpg",

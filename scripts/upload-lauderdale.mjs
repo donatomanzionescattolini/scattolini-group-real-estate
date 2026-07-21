@@ -37,24 +37,40 @@ async function upload() {
   
   const files = [
     {
-      local: 'C:\\Users\\donat\\Downloads\\lauderdale-staging\\EB-5 Investment 101\\EB-5 Investor Process.pdf',
-      s3: 'brochure.pdf'
+      local: 'C:\\Users\\donat\\Downloads\\lauderdale-staging\\extras\\The Lauderdale - EB-5 Brochure.pdf',
+      s3: 'brochure.pdf',
+      contentType: 'application/pdf'
     },
     {
-      local: 'C:\\Users\\donat\\Downloads\\lauderdale-staging\\Development Team\\Trusted Development Partners.pdf',
-      s3: 'hoja.pdf'
+      local: 'C:\\Users\\donat\\Downloads\\lauderdale-staging\\extras\\Fact Sheet - The Lauderdale.pdf',
+      s3: 'hoja.pdf',
+      contentType: 'application/pdf'
+    },
+    {
+      local: 'C:\\Users\\donat\\Downloads\\lauderdale-staging\\extras\\The Lauderdale - Floor Plans.pdf',
+      s3: 'planos.pdf',
+      contentType: 'application/pdf'
+    },
+    {
+      local: 'C:\\Users\\donat\\Downloads\\lauderdale-staging\\extras\\thelauderdale_video1.mp4',
+      s3: 'video.mp4',
+      contentType: 'video/mp4'
     }
   ];
   
   for (const file of files) {
     const body = fs.readFileSync(file.local);
-    const key = `assets2/desarrollos/${projectId}/pdfs/${file.s3}`;
+    // Choose S3 key location: PDFs go under /pdfs, others at project root
+    const key = file.contentType && file.contentType.startsWith('application/pdf')
+      ? `assets2/desarrollos/${projectId}/pdfs/${file.s3}`
+      : `assets2/desarrollos/${projectId}/${file.s3}`;
+
     await client.send(
       new PutObjectCommand({
         Bucket: 'pagina-mama',
         Key: key,
         Body: body,
-        ContentType: 'application/pdf'
+        ContentType: file.contentType || 'application/octet-stream'
       })
     );
     console.log(`✓ Uploaded ${file.s3}`);

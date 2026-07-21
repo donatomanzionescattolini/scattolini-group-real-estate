@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import ErrorBoundary from './components/ui/ErrorBoundary';
@@ -12,7 +12,6 @@ import FloatingContact from './components/ui/FloatingContact';
 import FloatingLangToggle from './components/ui/FloatingLangToggle';
 import LeadCaptureModal from './components/ui/LeadCaptureModal';
 import { TranslationProvider, useTranslation } from './i18n';
-import { Analytics } from '@vercel/analytics/react';
 
 const AreaDetailPage = lazy(() => import('./pages/AreaDetailPage'));
 const AreasPage = lazy(() => import('./pages/AreasPage'));
@@ -92,7 +91,6 @@ function AppShell() {
       <FloatingContact />
       <FloatingLangToggle />
       <LeadCaptureModal />
-      <Analytics />
     </div>
   );
 }

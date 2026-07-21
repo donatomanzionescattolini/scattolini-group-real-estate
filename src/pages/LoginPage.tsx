@@ -20,9 +20,9 @@ export default function LoginPage() {
     }
   }, [from, isAuthenticated, navigate]);
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (login(email, password)) {
+    if (await login(email, password)) {
       navigate(from, { replace: true });
     }
   };

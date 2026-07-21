@@ -46,27 +46,27 @@ export function subscribeAdminFirestore(
   const unsubs: Unsubscribe[] = [];
   unsubs.push(onSnapshot(
     collection(database, 'desarrollos'),
-    (snap) => {
-      projects = snap.docs.map((d) => normalizeDoc<AdminProject>(d.id, d.data()));
+    (snap: any) => {
+      projects = snap.docs.map((d: any) => normalizeDoc<AdminProject>(d.id, d.data()));
       emit();
     },
-    (error) => onError(`Firestore read failed for desarrollos: ${error.message}`),
+    (error: any) => onError(`Firestore read failed for desarrollos: ${error.message}`),
   ));
   unsubs.push(onSnapshot(
     collection(database, 'areas'),
-    (snap) => {
-      areas = snap.docs.map((d) => normalizeDoc<AdminArea>(d.id, d.data()));
+    (snap: any) => {
+      areas = snap.docs.map((d: any) => normalizeDoc<AdminArea>(d.id, d.data()));
       emit();
     },
-    (error) => onError(`Firestore read failed for areas: ${error.message}`),
+    (error: any) => onError(`Firestore read failed for areas: ${error.message}`),
   ));
   unsubs.push(onSnapshot(
     collection(database, 'agents'),
-    (snap) => {
-      agents = snap.docs.map((d) => normalizeDoc<AdminAgent>(d.id, d.data()));
+    (snap: any) => {
+      agents = snap.docs.map((d: any) => normalizeDoc<AdminAgent>(d.id, d.data()));
       emit();
     },
-    (error) => onError(`Firestore read failed for agents: ${error.message}`),
+    (error: any) => onError(`Firestore read failed for agents: ${error.message}`),
   ));
 
   return () => {

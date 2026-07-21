@@ -142,7 +142,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!firebaseConfigured || !auth) return;
-    const unsub = onAuthStateChanged(auth, (user) => {
+    const unsub = onAuthStateChanged(auth, (user: any) => {
       setIsAuthenticated(Boolean(user));
     });
     return () => unsub();

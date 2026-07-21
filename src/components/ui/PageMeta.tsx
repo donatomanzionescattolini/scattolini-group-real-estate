@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import { areas } from '../../data/areas';
+import { useAdminContent } from '../../admin/AdminContext';
 import { getPostById } from '../../data/blog';
-import { projects } from '../../data/projects';
+import { Area, Project } from '../../data/types';
 import { useTranslation } from '../../i18n';
 
 const SITE_URL = 'https://scattolinigroup.com';
@@ -33,6 +33,8 @@ function isKnownPath(pathname: string): boolean {
 function resolveDynamicTitle(
   pathname: string,
   params: Record<string, string | undefined>,
+  projects: Project[],
+  areas: Area[],
   lang: 'es' | 'en',
 ): string | null {
   if (pathname.startsWith('/projects/') && params.projectId) {
@@ -50,7 +52,12 @@ function resolveDynamicTitle(
   return null;
 }
 
-function resolveOgImage(pathname: string, params: Record<string, string | undefined>): string {
+function resolveOgImage(
+  pathname: string,
+  params: Record<string, string | undefined>,
+  projects: Project[],
+  areas: Area[],
+): string {
   if (pathname.startsWith('/projects/') && params.projectId) {
     const project = projects.find((entry) => entry.id === params.projectId);
     if (project) return project.image;
@@ -92,6 +99,7 @@ export default function PageMeta() {
   const { pathname } = useLocation();
   const params = useParams();
   const { lang, t } = useTranslation();
+  const { areas, projects } = useAdminContent();
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -99,11 +107,11 @@ export default function PageMeta() {
 
   useEffect(() => {
     const key = resolveSeoKey(pathname);
-    const dynamicTitle = resolveDynamicTitle(pathname, params, lang);
+    const dynamicTitle = resolveDynamicTitle(pathname, params, projects, areas, lang);
     const title = dynamicTitle ?? t(`${key}.title`);
     const description = t(`${key}.description`);
     const canonicalUrl = `${SITE_URL}${pathname}`;
-    const ogImage = resolveOgImage(pathname, params);
+    const ogImage = resolveOgImage(pathname, params, projects, areas);
     const ogLocale = lang === 'es' ? 'es_US' : 'en_US';
     const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_US';
     const ogType = pathname.startsWith('/blog/') ? 'article' : 'website';
@@ -186,7 +194,7 @@ export default function PageMeta() {
         setMeta(`meta[property="${property}"]`, 'property', property, content);
       }
     });
-  }, [pathname, params, lang, t]);
+  }, [pathname, params, projects, areas, lang, t]);
 
   return null;
 }

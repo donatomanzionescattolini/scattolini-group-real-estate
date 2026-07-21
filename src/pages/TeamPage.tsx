@@ -1,12 +1,13 @@
-﻿import AgentCard from '../components/team/AgentCard';
+import { useAdminContent } from '../admin/AdminContext';
+import AgentCard from '../components/team/AgentCard';
 import SectionHeader from '../components/ui/SectionHeader';
-import { agents } from '../data/agents';
 import { useTranslation } from '../i18n';
 
 const TEAM_HERO_BG = 'https://pagina-mama.s3.amazonaws.com/assets2/asociados/backgroundImage.jpg';
 
 export default function TeamPage() {
   const { t } = useTranslation();
+  const { agents } = useAdminContent();
 
   return (
     <div className="bg-section-bg">
@@ -36,3 +37,4 @@ export default function TeamPage() {
     </div>
   );
 }
+

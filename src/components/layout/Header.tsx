@@ -1,8 +1,7 @@
 import { Menu, Search, X } from 'lucide-react';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { areas } from '../../data/areas';
-import { projects } from '../../data/projects';
+import { useAdminContent } from '../../admin/AdminContext';
 import { useTranslation } from '../../i18n';
 
 /**
@@ -62,6 +61,7 @@ const NAV_STYLES: Record<NavTheme, {
 };
 
 export default function Header() {
+  const { areas, projects, isAuthenticated } = useAdminContent();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -82,7 +82,7 @@ export default function Header() {
       .filter((area) => normalize(area.name).includes(normalizedQuery))
       .sort((a, b) => a.name.localeCompare(b.name))
       .slice(0, 6);
-  }, [normalizedQuery]);
+  }, [areas, normalizedQuery]);
 
   const projectResults = useMemo(() => {
     if (!normalizedQuery) return [];
@@ -90,7 +90,7 @@ export default function Header() {
       .filter((project) => normalize(`${project.name} ${project.areaName} ${project.id.replace(/[-_]/g, ' ')}`).includes(normalizedQuery))
       .sort((a, b) => a.name.localeCompare(b.name))
       .slice(0, 8);
-  }, [normalizedQuery]);
+  }, [normalizedQuery, projects]);
 
   const hasSearchResults = areaResults.length > 0 || projectResults.length > 0;
 
@@ -101,6 +101,7 @@ export default function Header() {
     { label: t('nav.blog'), to: '/blog' },
     { label: t('nav.team'), to: '/team' },
     { label: t('nav.contact'), to: '/contact' },
+    ...(isAuthenticated ? [{ label: 'Editor', to: '/editor' }] : []),
   ];
 
   useEffect(() => {

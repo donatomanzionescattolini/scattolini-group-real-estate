@@ -1,8 +1,7 @@
 import { ArrowRight, ChevronDown, Search } from 'lucide-react';
 import { FormEvent, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { areas } from '../../data/areas';
-import { projects } from '../../data/projects';
+import { useAdminContent } from '../../admin/AdminContext';
 import { useTranslation } from '../../i18n';
 
 const fieldClass =
@@ -11,17 +10,18 @@ const selectClass = `${fieldClass} appearance-none pr-9`;
 
 export default function PropertyFinder() {
   const { t } = useTranslation();
+  const { areas, projects } = useAdminContent();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [areaId, setAreaId] = useState('all');
   const [projectId, setProjectId] = useState('all');
-  const sortedAreas = useMemo(() => [...areas].sort((a, b) => a.name.localeCompare(b.name)), []);
+  const sortedAreas = useMemo(() => [...areas].sort((a, b) => a.name.localeCompare(b.name)), [areas]);
 
   // The property list shrinks/expands to follow the chosen area.
   const availableProjects = useMemo(() => {
     const pool = areaId === 'all' ? projects : projects.filter((project) => project.areaId === areaId);
     return [...pool].sort((a, b) => a.name.localeCompare(b.name));
-  }, [areaId]);
+  }, [areaId, projects]);
 
   const handleAreaChange = (nextAreaId: string) => {
     setAreaId(nextAreaId);
@@ -124,3 +124,4 @@ export default function PropertyFinder() {
     </form>
   );
 }
+

@@ -1,14 +1,15 @@
 ﻿import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useAdminContent } from '../admin/AdminContext';
 import AreaCard from '../components/areas/AreaCard';
 import SectionHeader from '../components/ui/SectionHeader';
-import { areas } from '../data/areas';
 import { useTranslation } from '../i18n';
 
 const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 export default function AreasPage() {
   const { t } = useTranslation();
+  const { areas } = useAdminContent();
   const [query, setQuery] = useState('');
   const normalizedQuery = normalize(query.trim());
 
@@ -16,7 +17,7 @@ export default function AreasPage() {
     const sorted = [...areas].sort((a, b) => a.name.localeCompare(b.name));
     if (!normalizedQuery) return sorted;
     return sorted.filter((area) => normalize(area.name).includes(normalizedQuery));
-  }, [normalizedQuery]);
+  }, [areas, normalizedQuery]);
 
   return (
     <div className="bg-section-bg">

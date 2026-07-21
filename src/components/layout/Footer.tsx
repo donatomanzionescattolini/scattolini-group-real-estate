@@ -1,7 +1,7 @@
 import { ArrowRight, Facebook, Instagram, Linkedin, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { areas } from '../../data/areas';
+import { useAdminContent } from '../../admin/AdminContext';
 import { useTranslation } from '../../i18n';
 import { submitLead } from '../../lib/leadSubmit';
 
@@ -14,6 +14,7 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const { areas } = useAdminContent();
   const featuredAreas = areas.slice(0, 6);
   const { t } = useTranslation();
 

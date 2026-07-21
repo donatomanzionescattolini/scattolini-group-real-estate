@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useAdminContent } from '../admin/AdminContext';
 import ProjectCard from '../components/projects/ProjectCard';
 import ProjectFilter from '../components/projects/ProjectFilter';
 import SectionHeader from '../components/ui/SectionHeader';
-import { areas } from '../data/areas';
-import { projects } from '../data/projects';
+import { Project } from '../data/types';
 import { useTranslation } from '../i18n';
 
 /** Lowercase and strip diacritics so "Áreas" matches "areas". */
@@ -20,7 +20,7 @@ function toTokens(query: string): string[] {
     .filter(Boolean);
 }
 
-function buildSearchText(project: (typeof projects)[number]): string {
+function buildSearchText(project: Project): string {
   return normalize([
     project.name,
     project.areaName,
@@ -30,7 +30,7 @@ function buildSearchText(project: (typeof projects)[number]): string {
   ].join(' '));
 }
 
-function scoreProjectMatch(project: (typeof projects)[number], query: string, tokens: string[]): number {
+function scoreProjectMatch(project: Project, query: string, tokens: string[]): number {
   if (!tokens.length) return 0;
 
   const normalizedQuery = normalize(query.trim());
@@ -56,6 +56,7 @@ function scoreProjectMatch(project: (typeof projects)[number], query: string, to
 export default function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useTranslation();
+  const { areas, projects } = useAdminContent();
 
   const activeAreaId = searchParams.get('area') ?? 'all';
   const searchQuery = searchParams.get('q') ?? '';
@@ -64,7 +65,7 @@ export default function ProjectsPage() {
     () => areas
       .filter((area) => projects.some((project) => project.areaId === area.id))
       .sort((a, b) => a.name.localeCompare(b.name)),
-    [],
+    [areas, projects],
   );
 
   const visibleProjects = useMemo(() => {
@@ -86,7 +87,7 @@ export default function ProjectsPage() {
     return withScore
       .sort((a, b) => b.score - a.score || a.project.name.localeCompare(b.project.name))
       .map(({ project }) => project);
-  }, [activeAreaId, searchQuery]);
+  }, [activeAreaId, projects, searchQuery]);
 
   const updateParam = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);

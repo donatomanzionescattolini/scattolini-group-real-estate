@@ -1,11 +1,9 @@
 import { useMemo } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import { agents } from '../../data/agents';
-import { areas } from '../../data/areas';
+import { useAdminContent } from '../../admin/AdminContext';
 import { blogPosts, getPostById } from '../../data/blog';
 import { contactFaq, homeFaq } from '../../data/faq';
 import { localize, localizeBody } from '../../data/localize';
-import { projects } from '../../data/projects';
 import { testimonials } from '../../data/testimonials';
 import { useTranslation } from '../../i18n';
 
@@ -173,6 +171,7 @@ export default function JsonLd() {
   const { pathname } = useLocation();
   const params = useParams();
   const { lang, t } = useTranslation();
+  const { projects, areas, agents } = useAdminContent();
 
   const schemas = useMemo(() => {
     const graph: object[] = [ORGANIZATION, WEBSITE];
@@ -453,7 +452,7 @@ export default function JsonLd() {
     }
 
     return graph;
-  }, [pathname, params, lang, t]);
+  }, [pathname, params, lang, t, projects, areas, agents]);
 
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': schemas });
 

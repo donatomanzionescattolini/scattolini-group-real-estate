@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
+import { AdminProvider } from './admin/AdminContext';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import JsonLd from './components/ui/JsonLd';
 import PageLoader from './components/ui/PageLoader';
@@ -19,7 +21,9 @@ const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const HomePage = lazy(() => import('./pages/HomePage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const EditorPage = lazy(() => import('./pages/EditorPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
@@ -82,6 +86,8 @@ function AppShell() {
               <Route path="/team" element={<TeamPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPolicyPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/editor" element={<ProtectedRoute><EditorPage /></ProtectedRoute>} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
@@ -98,9 +104,11 @@ function AppShell() {
 export default function App() {
   return (
     <TranslationProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
+      <AdminProvider>
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </AdminProvider>
     </TranslationProvider>
   );
 }

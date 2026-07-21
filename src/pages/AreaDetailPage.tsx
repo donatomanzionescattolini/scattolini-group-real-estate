@@ -1,10 +1,11 @@
-﻿import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { useAdminContent } from '../admin/AdminContext';
 import ProjectCard from '../components/projects/ProjectCard';
 import Badge from '../components/ui/Badge';
 import ImageGallery from '../components/ui/ImageGallery';
-import { areas, BANNER_EXTENSIONS } from '../data/areas';
+import { BANNER_EXTENSIONS } from '../data/areas';
 import { localize } from '../data/localize';
-import { projects } from '../data/projects';
+import { Area } from '../data/types';
 import { useLiveAreaGallery } from '../hooks/useLiveMedia';
 import { useTranslation } from '../i18n';
 
@@ -28,6 +29,7 @@ function getMarketReadKey(launchPipelineCount: number, deliveryReadyCount: numbe
 
 export default function AreaDetailPage() {
   const { areaId } = useParams();
+  const { areas } = useAdminContent();
   const area = areas.find((entry) => entry.id === areaId);
 
   if (!area) {
@@ -37,8 +39,9 @@ export default function AreaDetailPage() {
   return <AreaDetail key={area.id} area={area} />;
 }
 
-function AreaDetail({ area }: { area: (typeof areas)[number] }) {
+function AreaDetail({ area }: { area: Area }) {
   const { t, lang } = useTranslation();
+  const { projects } = useAdminContent();
   // Gallery validated against S3 at runtime — deleted/broken images drop out.
   const gallery = useLiveAreaGallery(area);
 
@@ -98,75 +101,76 @@ function AreaDetail({ area }: { area: (typeof areas)[number] }) {
 
       <section className="bg-section-bg">
         <div className="site-container py-20">
-        <div className="grid gap-10 lg:grid-cols-[1.45fr_0.55fr]">
-          <div>
-            <p className="editorial-label">{t('areaDetail.marketOverview')}</p>
-            <h2 className="mt-4 text-4xl">{t('areaDetail.whyBuyersWatch')} {area.name}</h2>
-            <p className="mt-6 text-base leading-8 text-muted">{localize(area.description, lang)}</p>
-          </div>
-          <div className="panel-surface relative overflow-hidden p-8">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(219,176,120,0.2),transparent_55%)]" />
-            <div className="relative">
-              <p className="text-[11px] font-medium uppercase tracking-editorial text-gold">{t('areaDetail.atAGlance')}</p>
-              <p className="mt-3 text-sm leading-6 text-cream/[0.78]">{t('areaDetail.quickSnapshot')}</p>
+          <div className="grid gap-10 lg:grid-cols-[1.45fr_0.55fr]">
+            <div>
+              <p className="editorial-label">{t('areaDetail.marketOverview')}</p>
+              <h2 className="mt-4 text-4xl">{t('areaDetail.whyBuyersWatch')} {area.name}</h2>
+              <p className="mt-6 text-base leading-8 text-muted">{localize(area.description, lang)}</p>
+            </div>
+            <div className="panel-surface relative overflow-hidden p-8">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(219,176,120,0.2),transparent_55%)]" />
+              <div className="relative">
+                <p className="text-[11px] font-medium uppercase tracking-editorial text-gold">{t('areaDetail.atAGlance')}</p>
+                <p className="mt-3 text-sm leading-6 text-cream/[0.78]">{t('areaDetail.quickSnapshot')}</p>
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
-                  <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.availableProjects')}</p>
-                  <p className="mt-2 text-2xl text-cream">{areaProjects.length}</p>
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
+                    <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.availableProjects')}</p>
+                    <p className="mt-2 text-2xl text-cream">{areaProjects.length}</p>
+                  </div>
+                  <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
+                    <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.launchPipeline')}</p>
+                    <p className="mt-2 text-2xl text-cream">{launchPipelineCount}</p>
+                  </div>
+                  <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
+                    <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.deliveryReady')}</p>
+                    <p className="mt-2 text-2xl text-cream">{deliveryReadyCount}</p>
+                  </div>
+                  <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
+                    <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.galleryMoments')}</p>
+                    <p className="mt-2 text-2xl text-cream">{galleryCount}</p>
+                  </div>
                 </div>
-                <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
-                  <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.launchPipeline')}</p>
-                  <p className="mt-2 text-2xl text-cream">{launchPipelineCount}</p>
-                </div>
-                <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
-                  <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.deliveryReady')}</p>
-                  <p className="mt-2 text-2xl text-cream">{deliveryReadyCount}</p>
-                </div>
-                <div className="rounded-xl border border-cream/[0.15] bg-deep/[0.28] p-4">
-                  <p className="text-[11px] uppercase tracking-editorial text-cream/[0.72]">{t('areaDetail.galleryMoments')}</p>
-                  <p className="mt-2 text-2xl text-cream">{galleryCount}</p>
-                </div>
-              </div>
 
-              <div className="mt-6 space-y-4 border-t border-cream/[0.15] pt-5 text-sm text-cream/[0.78]">
-                <div className="flex items-start justify-between gap-4">
-                  <span>{t('areaDetail.signatureCharacter')}</span>
-                  <span className="max-w-[180px] text-right font-medium text-cream">{localize(area.tagline, lang)}</span>
+                <div className="mt-6 space-y-4 border-t border-cream/[0.15] pt-5 text-sm text-cream/[0.78]">
+                  <div className="flex items-start justify-between gap-4">
+                    <span>{t('areaDetail.signatureCharacter')}</span>
+                    <span className="max-w-[180px] text-right font-medium text-cream">{localize(area.tagline, lang)}</span>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <span>{t('areaDetail.marketPulse')}</span>
+                    <span className="max-w-[180px] text-right font-medium text-cream">{t(MARKET_READ_KEYS[marketReadKey])}</span>
+                  </div>
                 </div>
-                <div className="flex items-start justify-between gap-4">
-                  <span>{t('areaDetail.marketPulse')}</span>
-                  <span className="max-w-[180px] text-right font-medium text-cream">{t(MARKET_READ_KEYS[marketReadKey])}</span>
-                </div>
-              </div>
 
-              <div className="mt-6 text-xs uppercase tracking-editorial text-cream/[0.7]">
-                {t('areaDetail.neighborhoodComparison')} <Link className="text-gold hover:text-cream" to="/contact">{t('areaDetail.speakWithTeam')}</Link>
+                <div className="mt-6 text-xs uppercase tracking-editorial text-cream/[0.7]">
+                  {t('areaDetail.neighborhoodComparison')} <Link className="text-gold hover:text-cream" to="/contact">{t('areaDetail.speakWithTeam')}</Link>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-16">
-          <p className="editorial-label">{t('areaDetail.collection')}</p>
-          <h2 className="mt-4 text-4xl">{t('areaDetail.projectsIn')} {area.name}</h2>
+          <div className="mt-16">
+            <p className="editorial-label">{t('areaDetail.collection')}</p>
+            <h2 className="mt-4 text-4xl">{t('areaDetail.projectsIn')} {area.name}</h2>
 
-          {areaProjects.length > 0 ? (
-            <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-              {areaProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 border border-cream/[0.12] bg-navy p-10 shadow-card">
-              <p className="max-w-3xl text-base leading-8 text-cream/[0.78]">
-                {t('areaDetail.expandingMarket')}
-              </p>
-            </div>
-          )}
-        </div>
+            {areaProjects.length > 0 ? (
+              <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                {areaProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-10 border border-cream/[0.12] bg-navy p-10 shadow-card">
+                <p className="max-w-3xl text-base leading-8 text-cream/[0.78]">
+                  {t('areaDetail.expandingMarket')}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </div>
   );
 }
+

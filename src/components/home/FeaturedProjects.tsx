@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { featuredProjects } from '../../data/projects';
+import { useAdminContent } from '../../admin/AdminContext';
 import { useTranslation } from '../../i18n';
 import ProjectCard from '../projects/ProjectCard';
 import ScrollReveal from '../ui/ScrollReveal';
@@ -7,6 +7,7 @@ import SectionHeader from '../ui/SectionHeader';
 
 export default function FeaturedProjects() {
   const { t } = useTranslation();
+  const { featuredProjects } = useAdminContent();
   const sortedFeatured = [...featuredProjects].sort((a, b) => a.name.localeCompare(b.name));
 
   return (

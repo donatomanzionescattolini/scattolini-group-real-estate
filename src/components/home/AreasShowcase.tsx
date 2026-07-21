@@ -1,4 +1,4 @@
-﻿import { areas } from '../../data/areas';
+import { useAdminContent } from '../../admin/AdminContext';
 import { useTranslation } from '../../i18n';
 import AreaCard from '../areas/AreaCard';
 import ScrollReveal from '../ui/ScrollReveal';
@@ -8,6 +8,7 @@ const spotlightAreas = ['brickell', 'miami-beach', 'edgewater', 'coral-gables', 
 
 export default function AreasShowcase() {
   const { t } = useTranslation();
+  const { areas } = useAdminContent();
 
   const showcaseAreas = spotlightAreas
     .map((id) => areas.find((area) => area.id === id))
@@ -35,3 +36,4 @@ export default function AreasShowcase() {
     </section>
   );
 }
+

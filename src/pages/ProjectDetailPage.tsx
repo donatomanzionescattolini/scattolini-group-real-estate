@@ -1,16 +1,18 @@
 ﻿import { ArrowRight, CalendarDays, Download, FileText, Layers3, Play } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { useAdminContent } from '../admin/AdminContext';
 import ProjectCard from '../components/projects/ProjectCard';
 import Badge from '../components/ui/Badge';
 import ImageGallery from '../components/ui/ImageGallery';
 import InquiryForm from '../components/ui/InquiryForm';
 import { localize } from '../data/localize';
-import { projects } from '../data/projects';
+import { Project } from '../data/types';
 import { useLiveProjectMedia } from '../hooks/useLiveMedia';
 import { useTranslation } from '../i18n';
 
 export default function ProjectDetailPage() {
   const { projectId } = useParams();
+  const { projects } = useAdminContent();
   const project = projects.find((entry) => entry.id === projectId);
 
   if (!project) {
@@ -20,8 +22,9 @@ export default function ProjectDetailPage() {
   return <ProjectDetail key={project.id} project={project} />;
 }
 
-function ProjectDetail({ project }: { project: (typeof projects)[number] }) {
+function ProjectDetail({ project }: { project: Project }) {
   const { t, lang } = useTranslation();
+  const { projects } = useAdminContent();
   // Live view of the media: validated against S3 at runtime, so deleted files
   // vanish and newly-uploaded photos/video/PDFs appear without a rebuild.
   const media = useLiveProjectMedia(project);

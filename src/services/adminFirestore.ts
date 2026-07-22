@@ -1,4 +1,15 @@
-import { deleteDoc, doc, onSnapshot, setDoc, Unsubscribe, collection } from 'firebase/firestore';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  DocumentData,
+  FirestoreError,
+  onSnapshot,
+  QueryDocumentSnapshot,
+  QuerySnapshot,
+  setDoc,
+  Unsubscribe,
+} from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { AdminAgent, AdminArea, AdminProject } from '../admin/AdminContext';
 
@@ -46,27 +57,27 @@ export function subscribeAdminFirestore(
   const unsubs: Unsubscribe[] = [];
   unsubs.push(onSnapshot(
     collection(database, 'desarrollos'),
-    (snap: any) => {
-      projects = snap.docs.map((d: any) => normalizeDoc<AdminProject>(d.id, d.data()));
+    (snap: QuerySnapshot<DocumentData>) => {
+      projects = snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) => normalizeDoc<AdminProject>(d.id, d.data()));
       emit();
     },
-    (error: any) => onError(`Firestore read failed for desarrollos: ${error.message}`),
+    (error: FirestoreError) => onError(`Firestore read failed for desarrollos: ${error.message}`),
   ));
   unsubs.push(onSnapshot(
     collection(database, 'areas'),
-    (snap: any) => {
-      areas = snap.docs.map((d: any) => normalizeDoc<AdminArea>(d.id, d.data()));
+    (snap: QuerySnapshot<DocumentData>) => {
+      areas = snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) => normalizeDoc<AdminArea>(d.id, d.data()));
       emit();
     },
-    (error: any) => onError(`Firestore read failed for areas: ${error.message}`),
+    (error: FirestoreError) => onError(`Firestore read failed for areas: ${error.message}`),
   ));
   unsubs.push(onSnapshot(
     collection(database, 'agents'),
-    (snap: any) => {
-      agents = snap.docs.map((d: any) => normalizeDoc<AdminAgent>(d.id, d.data()));
+    (snap: QuerySnapshot<DocumentData>) => {
+      agents = snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) => normalizeDoc<AdminAgent>(d.id, d.data()));
       emit();
     },
-    (error: any) => onError(`Firestore read failed for agents: ${error.message}`),
+    (error: FirestoreError) => onError(`Firestore read failed for agents: ${error.message}`),
   ));
 
   return () => {
@@ -103,4 +114,3 @@ export async function deleteAgentFromFirestore(id: string) {
   const database = ensureDb();
   await deleteDoc(doc(database, 'agents', id));
 }
-

@@ -5490,6 +5490,10 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "the-well": "the-well.webp"
     }
   },
+  "boca-raton": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
   "brickell": {
     "banner": "banner.WEBP",
     "thumbnail": "thumbnail.webp",
@@ -5540,6 +5544,10 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
     "projectThumbs": {
       "the-residences-at-mandarin-oriental": "the-residences-at-mandarin-oriental.webp"
     }
+  },
+  "central-beach": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
   },
   "coconut-grove": {
     "banner": "banner.webp",
@@ -5599,6 +5607,10 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "the-avenue": "the-avenue.webp"
     }
   },
+  "coral-springs": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
   "dania-beach": {
     "banner": "banner.webp",
     "thumbnail": "thumbnail.webp",
@@ -5650,6 +5662,14 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
     "projectThumbs": {
       "estates-by-turnberry": "estates-by-turnberry.webp"
     }
+  },
+  "deerfield-beach": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
+  "delray-beach": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
   },
   "doral": {
     "banner": "banner.webp",
@@ -5944,6 +5964,18 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "terra-sol": "terra-sol.webp"
     }
   },
+  "jupiter": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
+  "key-biscayne": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
+  "las-olas-isles": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
   "miami-beach": {
     "banner": "banner.webp",
     "thumbnail": "thumbnail.webp",
@@ -6230,6 +6262,18 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "the-berkeley": "the-berkeley.webp"
     }
   },
+  "palm-beach-gardens": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp",
+    "carousel": [
+      "carousel-1.webp",
+      "carousel-2.webp",
+      "carousel-3.webp",
+      "carousel-4.webp",
+      "carousel-5.webp",
+      "carousel-6.webp"
+    ]
+  },
   "pembroke-pines": {
     "banner": "banner.webp",
     "thumbnail": "thumbnail.webp",
@@ -6277,6 +6321,10 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "pine-park-villas": "pine-park-villas.webp",
       "pine-rockland-estates": "pine-rockland-estates.webp"
     }
+  },
+  "plantation": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
   },
   "pompano-beach": {
     "banner": "banner.webp",
@@ -6394,6 +6442,10 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "the-mansions-at-acqualina": "the-mansions-at-acqualina.webp"
     }
   },
+  "sunrise": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
   "surfside": {
     "banner": "banner.webp",
     "carousel": [
@@ -6408,6 +6460,14 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "ocean-house": "ocean-house.webp",
       "surf-row-residences": "surf-row-residences.webp"
     }
+  },
+  "upper-east-side": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
+  },
+  "victoria-park": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
   },
   "west-palm-beach": {
     "banner": "banner.jpg",
@@ -6425,6 +6485,10 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "nora-house": "nora-house.webp",
       "olara": "olara.webp"
     }
+  },
+  "weston": {
+    "banner": "banner.webp",
+    "thumbnail": "thumbnail.webp"
   },
   "wynwood": {
     "banner": "banner.webp",

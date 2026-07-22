@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut, User } from 'firebase/auth';
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { auth, firebaseConfigError, firebaseConfigured } from '../config/firebase';
 import { agents as staticAgents } from '../data/agents';
@@ -142,7 +142,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!firebaseConfigured || !auth) return;
-    const unsub = onAuthStateChanged(auth, (user: any) => {
+    const unsub = onAuthStateChanged(auth, (user: User | null) => {
       setIsAuthenticated(Boolean(user));
     });
     return () => unsub();
@@ -202,6 +202,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         if (firebaseConfigured && auth) {
           try {
             await signInWithEmailAndPassword(auth, email.trim(), password);
+            setIsAuthenticated(true);
             setLoginError(null);
             return true;
           } catch (error) {
@@ -303,4 +304,3 @@ export function useAdminContent() {
   if (!context) throw new Error('useAdminContent must be used inside AdminProvider');
   return context;
 }
-

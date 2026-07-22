@@ -70,10 +70,24 @@ const COMPASS = {
   "south-beach": "south-beach",
   "bal-harbour": "bal-harbour",
   surfside: "surfside",
-  "fort-lauderdale": "fort-lauderdale",
+  "ft-lauderdale": "fort-lauderdale",
   "dania-beach": "dania-beach",
   doral: "doral",
   "north-bay-village": "north-bay-village",
+  "boca-raton": "boca-raton",
+  "central-beach": "central-beach",
+  "coral-springs": "coral-springs",
+  "deerfield-beach": "deerfield-beach",
+  "delray-beach": "delray-beach",
+  "jupiter": "jupiter",
+  "key-biscayne": "key-biscayne",
+  "las-olas-isles": "las-olas-isles",
+  "palm-beach-gardens": "palm-beach-gardens",
+  plantation: "plantation",
+  sunrise: "sunrise",
+  "upper-east-side": "upper-east-side",
+  "victoria-park": "victoria-park",
+  weston: "weston",
 };
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36";
@@ -151,7 +165,7 @@ async function main() {
     const good = [];
     for (const u of urls) {
       if (good.length >= CAROUSEL + 2) break;
-      try { const buf = await getBuf(u); const md = await metaOf(buf); if ((md?.width || 0) >= 1200) good.push({ buf, w: md.width, u }); } catch { /* skip */ }
+      try { const buf = await getBuf(u); const md = await metaOf(buf); if ((md?.width || 0) >= 1000) good.push({ buf, w: md.width, u }); } catch { /* skip */ }
     }
     console.log(`   usable=${good.length}`);
     for (const g of good.slice(0, 3)) console.log(`     ${g.w}px  ${decodeURIComponent(g.u).split("/").pop().split("?")[0].slice(0, 60)}`);
@@ -176,5 +190,3 @@ async function main() {
   console.log(`\nDone. ok=${ok}/${report.length}.`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });
-
-

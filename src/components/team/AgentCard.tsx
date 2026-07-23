@@ -42,7 +42,9 @@ const AgentCard = memo(function AgentCard({agent}: AgentCardProps) {
                 <p className="mt-3 text-sm uppercase tracking-editorial text-navy/[0.72]">{localize(agent.role, lang)}</p>
                 <a
                     className="mt-6 text-xs font-semibold uppercase tracking-editorial text-navy hover:text-gold"
-                    href={`mailto:hello@scattolinigroup.com?subject=Inquiry for ${agent.firstName} ${agent.lastName}`}
+                    href={agent.email
+                        ? `mailto:${agent.email}?subject=Inquiry for ${agent.firstName} ${agent.lastName}`
+                        : `mailto:information@scattolinigroup.com?subject=Inquiry for ${agent.firstName} ${agent.lastName}`}
                 >
                     {t('agentCard.contact')}
                 </a>

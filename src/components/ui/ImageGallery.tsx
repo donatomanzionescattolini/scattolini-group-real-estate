@@ -34,9 +34,11 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
             if (e.key === 'ArrowRight') next();
         };
         window.addEventListener('keydown', handler);
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
         return () => {
             window.removeEventListener('keydown', handler);
+            document.documentElement.style.overflow = '';
             document.body.style.overflow = '';
         };
     }, [lightboxIndex, close, prev, next]);
@@ -80,7 +82,7 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
             />
             {i === visible.length - 1 && remaining > 0 && (
                 <span
-                    className="absolute inset-0 flex items-center justify-center bg-[rgba(15,27,45,0.55)] text-lg font-medium text-amber-100">
+                    className="absolute inset-0 flex items-center justify-center bg-[rgba(15,27,45,0.55)] text-lg font-medium text-cream">
           +{remaining}
         </span>
             )}
@@ -99,14 +101,14 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
                      onClick={close}>
                     <div className="absolute right-4 top-4 z-10">
                         <button type="button" onClick={close}
-                                className="rounded-full bg-white/[0.12] p-2 text-amber-100 transition hover:bg-white/[0.24]">
+                                className="rounded-full bg-white/[0.12] p-2 text-cream transition hover:bg-white/[0.24]">
                             <X size={22}/>
                         </button>
                     </div>
 
                     <button
                         type="button"
-                        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/[0.12] p-2.5 text-amber-100 transition hover:bg-white/[0.24]"
+                        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/[0.12] p-2.5 text-cream transition hover:bg-white/[0.24]"
                         onClick={(e) => {
                             e.stopPropagation();
                             prev();
@@ -124,7 +126,7 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
 
                     <button
                         type="button"
-                        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/[0.12] p-2.5 text-amber-100 transition hover:bg-white/[0.24]"
+                        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/[0.12] p-2.5 text-cream transition hover:bg-white/[0.24]"
                         onClick={(e) => {
                             e.stopPropagation();
                             next();

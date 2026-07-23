@@ -47,7 +47,7 @@ export default function HeroSection() {
                             {t('hero.exploreProjects')}
                             <ArrowRight size={16}/>
                         </Link>
-                        <Link className="button-secondary-light" to="/team">
+                        <Link className="button-secondary" to="/team">
                             {t('hero.meetTeam')}
                         </Link>
                     </div>

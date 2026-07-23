@@ -1,11 +1,9 @@
 import FeaturedProjects from '../components/home/FeaturedProjects';
 import AreasShowcase from '../components/home/AreasShowcase';
 import HeroSection from '../components/home/HeroSection';
-// import MarketReportCTA from '../components/home/MarketReportCTA';
 import ProcessSteps from '../components/home/ProcessSteps';
 import StatsBar from '../components/home/StatsBar';
 import TeamPreview from '../components/home/TeamPreview';
-// import Testimonials from '../components/home/Testimonials';
 import WhyUs from '../components/home/WhyUs';
 import InquiryForm from '../components/ui/InquiryForm';
 import ScrollReveal from '../components/ui/ScrollReveal';

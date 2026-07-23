@@ -1,11 +1,10 @@
-﻿import {Search} from 'lucide-react';
+import {Search} from 'lucide-react';
 import {useMemo, useState} from 'react';
 import {useAdminContent} from '../admin/AdminContext';
 import AreaCard from '../components/areas/AreaCard';
 import SectionHeader from '../components/ui/SectionHeader';
+import {normalize} from '../lib/normalize';
 import {useTranslation} from '../i18n';
-
-const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
 export default function AreasPage() {
     const {t} = useTranslation();

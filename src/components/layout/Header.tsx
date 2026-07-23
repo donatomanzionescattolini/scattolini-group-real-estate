@@ -2,6 +2,7 @@ import {Menu, Search, X} from 'lucide-react';
 import {FormEvent, useEffect, useMemo, useRef, useState} from 'react';
 import {Link, NavLink, useLocation, useNavigate} from 'react-router-dom';
 import {useAdminContent} from '../../admin/AdminContext';
+import {normalize} from '../../lib/normalize';
 import {useTranslation} from '../../i18n';
 
 /**
@@ -72,7 +73,6 @@ export default function Header() {
     const c = NAV_STYLES[NAV_THEME];
     const searchRef = useRef<HTMLDivElement>(null);
 
-    const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
     const query = searchQuery.trim();
     const normalizedQuery = normalize(query);
 
@@ -246,7 +246,7 @@ export default function Header() {
                                     ) : null}
 
                                     {!hasSearchResults ?
-                                        <p className="p-3 text-sm text-muted">No matching areas or projects.</p> : null}
+                                        <p className="p-3 text-sm text-muted">{t('nav.noSearchResults')}</p> : null}
                                 </div>
                             ) : null}
                         </div>

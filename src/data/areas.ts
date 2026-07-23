@@ -391,10 +391,10 @@ export const areas: Area[] = [
     {
         id: 'north-beach',
         name: 'North Beach',
-        tagline: {en: 'Quiet Oceanfront Sophistication', es: 'Sofisticacion Frente al Mar en Calma'},
+        tagline: {en: 'Quiet Oceanfront Sophistication', es: 'Sofisticación Frente al Mar en Calma'},
         description: {
             en: 'North Beach offers a quieter, design-forward alternative to South Beach, with boutique luxury projects, walkable blocks, and growing demand from buyers seeking shoreline living with neighborhood character.',
-            es: 'North Beach ofrece una alternativa mas tranquila y de diseno frente a South Beach, con proyectos boutique de lujo, calles caminables y una demanda creciente de compradores que buscan vida costera con identidad de barrio.',
+            es: 'North Beach ofrece una alternativa más tranquila y de diseño frente a South Beach, con proyectos boutique de lujo, calles caminables y una demanda creciente de compradores que buscan vida costera con identidad de barrio.',
         },
         image: areaThumbnail('north-beach'),
         projectCount: 3,
@@ -417,10 +417,10 @@ export const areas: Area[] = [
     {
         id: 'bal-harbour',
         name: 'Bal Harbour',
-        tagline: {en: 'Ultra-Luxury by the Atlantic', es: 'Ultralujo Junto al Atlantico'},
+        tagline: {en: 'Ultra-Luxury by the Atlantic', es: 'Ultralujo Junto al Atlántico'},
         description: {
             en: 'Bal Harbour combines one of South Florida\'s most prestigious beachfront settings with globally recognized luxury retail and a tightly held inventory of high-end residences.',
-            es: 'Bal Harbour combina una de las ubicaciones frente al mar mas prestigiosas del Sur de Florida con comercio de lujo reconocido globalmente y un inventario limitado de residencias de alta gama.',
+            es: 'Bal Harbour combina una de las ubicaciones frente al mar más prestigiosas del Sur de Florida con comercio de lujo reconocido globalmente y un inventario limitado de residencias de alta gama.',
         },
         image: areaThumbnail('bal-harbour'),
         projectCount: 1,
@@ -430,10 +430,10 @@ export const areas: Area[] = [
     {
         id: 'hallandale-hollywood',
         name: 'Hallandale-Hollywood',
-        tagline: {en: 'Emerging Coastal Investment Corridor', es: 'Corredor Costero de Inversion en Crecimiento'},
+        tagline: {en: 'Emerging Coastal Investment Corridor', es: 'Corredor Costero de Inversión en Crecimiento'},
         description: {
             en: 'Hallandale-Hollywood continues to attract new residential investment thanks to beach proximity, major redevelopment momentum, and strong value relative to core Miami neighborhoods.',
-            es: 'Hallandale-Hollywood sigue atrayendo nueva inversion residencial por su cercania a la playa, el impulso de reurbanizacion y su valor relativo frente a mercados centrales de Miami.',
+            es: 'Hallandale-Hollywood sigue atrayendo nueva inversión residencial por su cercanía a la playa, el impulso de reurbanización y su valor relativo frente a mercados centrales de Miami.',
         },
         image: areaThumbnail('hallandale-hollywood'),
         projectCount: 2,
@@ -446,7 +446,7 @@ export const areas: Area[] = [
         tagline: {en: 'Boutique Oceanfront Exclusivity', es: 'Exclusividad Boutique Frente al Mar'},
         description: {
             en: 'Surfside delivers boutique oceanfront exclusivity between Bal Harbour and Miami Beach, with a limited supply of premium residences and strong long-term wealth preservation appeal.',
-            es: 'Surfside ofrece exclusividad boutique frente al mar entre Bal Harbour y Miami Beach, con una oferta limitada de residencias premium y solido atractivo de preservacion patrimonial.',
+            es: 'Surfside ofrece exclusividad boutique frente al mar entre Bal Harbour y Miami Beach, con una oferta limitada de residencias premium y sólido atractivo de preservación patrimonial.',
         },
         image: areaThumbnail('surfside'),
         projectCount: 2,
@@ -456,10 +456,10 @@ export const areas: Area[] = [
     {
         id: 'south-beach',
         name: 'South Beach',
-        tagline: {en: 'Iconic Beachfront Prestige', es: 'Prestigio Iconico Frente a la Playa'},
+        tagline: {en: 'Iconic Beachfront Prestige', es: 'Prestigio Icónico Frente a la Playa'},
         description: {
             en: 'South Beach remains one of Miami\'s most internationally recognized addresses, where trophy residences, hospitality brands, and cultural energy support resilient global demand.',
-            es: 'South Beach sigue siendo una de las direcciones mas reconocidas internacionalmente de Miami, donde residencias trofeo, marcas hoteleras y energia cultural sostienen una demanda global resiliente.',
+            es: 'South Beach sigue siendo una de las direcciones más reconocidas internacionalmente de Miami, donde residencias trofeo, marcas hoteleras y energía cultural sostienen una demanda global resiliente.',
         },
         image: areaThumbnail('south-beach'),
         projectCount: 1,
@@ -472,7 +472,7 @@ export const areas: Area[] = [
         tagline: {en: 'Private Island Ultra-Luxury', es: 'Ultralujo en Isla Privada'},
         description: {
             en: 'Fisher Island is one of the most exclusive private island communities in the United States, offering unmatched privacy, resort-level amenities, and globally sought-after trophy assets.',
-            es: 'Fisher Island es una de las comunidades privadas mas exclusivas de Estados Unidos, con privacidad incomparable, amenidades de nivel resort y activos trofeo codiciados globalmente.',
+            es: 'Fisher Island es una de las comunidades privadas más exclusivas de Estados Unidos, con privacidad incomparable, amenidades de nivel resort y activos trofeo codiciados globalmente.',
         },
         image: areaThumbnail('fisher-island'),
         projectCount: 1,
@@ -508,10 +508,10 @@ export const areas: Area[] = [
     {
         id: 'boca-raton',
         name: 'Boca Raton',
-        tagline: {en: 'Spanish-Mediterranean Coastal Luxury', es: 'Lujo Costero de Estilo Mediterraneo Espanol'},
+        tagline: {en: 'Spanish-Mediterranean Coastal Luxury', es: 'Lujo Costero de Estilo Mediterráneo Español'},
         description: {
             en: 'Boca Raton blends Spanish-Mediterranean architecture with a polished coastal lifestyle. Its elegant atmosphere, resort-like amenities, golf courses, and waterfront access make it a natural choice for buyers seeking an elevated South Florida address.',
-            es: 'Boca Raton combina arquitectura de estilo mediterraneo espanol con un estilo de vida costero refinado. Su ambiente elegante, amenidades estilo resort, campos de golf y acceso al agua lo convierten en una eleccion natural para quienes buscan una direccion distinguida en el sur de Florida.',
+            es: 'Boca Raton combina arquitectura de estilo mediterráneo español con un estilo de vida costero refinado. Su ambiente elegante, amenidades estilo resort, campos de golf y acceso al agua lo convierten en una elección natural para quienes buscan una dirección distinguida en el sur de Florida.',
         },
         image: areaThumbnail('boca-raton'),
         projectCount: 0,
@@ -521,10 +521,10 @@ export const areas: Area[] = [
     {
         id: 'central-beach',
         name: 'Central Beach',
-        tagline: {en: 'Fort Lauderdale Oceanfront Core', es: 'Nucleo Oceanfront de Fort Lauderdale'},
+        tagline: {en: 'Fort Lauderdale Oceanfront Core', es: 'Núcleo Oceanfront de Fort Lauderdale'},
         description: {
             en: "Central Beach is one of Fort Lauderdale's largest beachfront communities, with miles of sand and boardwalk along the Atlantic. Its mix of walkable shoreline living, hospitality, and urban access makes it a high-visibility market for both primary and second-home buyers.",
-            es: 'Central Beach es una de las comunidades frente al mar mas grandes de Fort Lauderdale, con millas de playa y paseo maritimo sobre el Atlantico. Su combinacion de vida costera caminable, oferta hotelera y acceso urbano la convierte en un mercado atractivo para vivienda principal y segunda residencia.',
+            es: 'Central Beach es una de las comunidades frente al mar más grandes de Fort Lauderdale, con millas de playa y paseo marítimo sobre el Atlántico. Su combinación de vida costera caminable, oferta hotelera y acceso urbano la convierte en un mercado atractivo para vivienda principal y segunda residencia.',
         },
         image: areaThumbnail('central-beach'),
         projectCount: 0,
@@ -550,7 +550,7 @@ export const areas: Area[] = [
         tagline: {en: 'Relaxed Waterfront Living', es: 'Vida Relajada Frente al Agua'},
         description: {
             en: 'Located south of Boca Raton, Deerfield Beach centers on waterfront living, charming neighborhoods, and a relaxed coastal rhythm. Beach access, a welcoming downtown, and practical day-to-day amenities make it an appealing choice for buyers who value both lifestyle and livability.',
-            es: 'Ubicado al sur de Boca Raton, Deerfield Beach se enfoca en la vida frente al agua, vecindarios con encanto y un ritmo costero relajado. El acceso a la playa, un centro acogedor y sus servicios cotidianos lo convierten en una opcion atractiva para quienes valoran estilo de vida y habitabilidad.',
+            es: 'Ubicado al sur de Boca Raton, Deerfield Beach se enfoca en la vida frente al agua, vecindarios con encanto y un ritmo costero relajado. El acceso a la playa, un centro acogedor y sus servicios cotidianos lo convierten en una opción atractiva para quienes valoran estilo de vida y habitabilidad.',
         },
         image: areaThumbnail('deerfield-beach'),
         projectCount: 0,
@@ -560,10 +560,10 @@ export const areas: Area[] = [
     {
         id: 'delray-beach',
         name: 'Delray Beach',
-        tagline: {en: 'Small-Town Vibe, Atlantic Lifestyle', es: 'Ambiente de Pueblo y Estilo de Vida Atlantico'},
+        tagline: {en: 'Small-Town Vibe, Atlantic Lifestyle', es: 'Ambiente de Pueblo y Estilo de Vida Atlántico'},
         description: {
             en: 'Delray Beach pairs a small-town feel with sandy beaches and an active dining and shopping scene. Atlantic Avenue brings year-round energy, while the surrounding streets offer a more relaxed residential character for buyers drawn to a walkable coastal lifestyle.',
-            es: 'Delray Beach combina un ambiente de pueblo con playas de arena y una oferta activa de gastronomia y compras. Atlantic Avenue aporta energia durante todo el ano, mientras que las calles cercanas ofrecen un caracter residencial mas relajado para quienes buscan una vida costera caminable.',
+            es: 'Delray Beach combina un ambiente de pueblo con playas de arena y una oferta activa de gastronomía y compras. Atlantic Avenue aporta energía durante todo el año, mientras que las calles cercanas ofrecen un carácter residencial más relajado para quienes buscan una vida costera caminable.',
         },
         image: areaThumbnail('delray-beach'),
         projectCount: 0,
@@ -576,7 +576,7 @@ export const areas: Area[] = [
         tagline: {en: 'Outdoor Coastal Golf Destination', es: 'Destino Costero de Golf y Vida al Aire Libre'},
         description: {
             en: "Jupiter is deeply connected to outdoor living, with renowned golf, boating, broad beaches, and a relaxed coastal pace. Its natural beauty and recreational culture appeal to full-time residents and seasonal buyers looking beyond Miami's urban core.",
-            es: 'Jupiter esta profundamente conectado con la vida al aire libre, con golf reconocido, navegacion, amplias playas y un ritmo costero relajado. Su belleza natural y cultura recreativa atraen a residentes permanentes y compradores estacionales que buscan una alternativa al nucleo urbano de Miami.',
+            es: 'Jupiter está profundamente conectado con la vida al aire libre, con golf reconocido, navegación, amplias playas y un ritmo costero relajado. Su belleza natural y cultura recreativa atraen a residentes permanentes y compradores estacionales que buscan una alternativa al núcleo urbano de Miami.',
         },
         image: areaThumbnail('jupiter'),
         projectCount: 0,
@@ -602,7 +602,7 @@ export const areas: Area[] = [
         tagline: {en: 'Intracoastal Waterfront Prestige', es: 'Prestigio Frente al Intracoastal'},
         description: {
             en: "Las Olas Isles is Fort Lauderdale's signature intracoastal enclave, defined by canals, private docks, and upscale waterfront estates. The neighborhood offers a premier boating lifestyle with immediate access to Las Olas Boulevard, dining, and city amenities.",
-            es: 'Las Olas Isles es el enclave intracoastal emblematico de Fort Lauderdale, definido por canales, muelles privados y residencias premium frente al agua. El vecindario ofrece un estilo de vida nautico de primer nivel con acceso inmediato a Las Olas Boulevard, gastronomia y servicios urbanos.',
+            es: 'Las Olas Isles es el enclave intracoastal emblemático de Fort Lauderdale, definido por canales, muelles privados y residencias premium frente al agua. El vecindario ofrece un estilo de vida náutico de primer nivel con acceso inmediato a Las Olas Boulevard, gastronomía y servicios urbanos.',
         },
         image: areaThumbnail('las-olas-isles'),
         projectCount: 0,
@@ -615,7 +615,7 @@ export const areas: Area[] = [
         tagline: {en: 'Golf-Centered Upscale Lifestyle', es: 'Estilo de Vida Premium Enfocado en Golf'},
         description: {
             en: 'Palm Beach Gardens combines world-class golf, upscale retail, and quick access to Atlantic beaches. Established luxury communities, strong amenities, and an easy connection to the wider Palm Beaches make it a compelling choice for refined everyday living.',
-            es: 'Palm Beach Gardens combina golf de clase mundial, retail premium y rapido acceso a playas del Atlantico. Sus comunidades de lujo consolidadas, excelentes amenidades y conexion con Palm Beaches lo convierten en una opcion atractiva para una vida cotidiana refinada.',
+            es: 'Palm Beach Gardens combina golf de clase mundial, retail premium y rápido acceso a playas del Atlántico. Sus comunidades de lujo consolidadas, excelentes amenidades y conexión con Palm Beaches lo convierten en una opción atractiva para una vida cotidiana refinada.',
         },
         image: areaThumbnail('palm-beach-gardens'),
         projectCount: 0,
@@ -628,7 +628,7 @@ export const areas: Area[] = [
         tagline: {en: 'Small-Town Feel, City Access', es: 'Ambiente de Pueblo con Acceso Urbano'},
         description: {
             en: 'West of Fort Lauderdale, Plantation combines a neighborhood-scale atmosphere with convenient access to major employment and retail corridors. Tree-lined streets, parks, and a close community feel add a quieter dimension to its practical location.',
-            es: 'Al oeste de Fort Lauderdale, Plantation combina una atmosfera barrial con acceso conveniente a corredores de empleo y retail. Sus calles arboladas, parques y sentido de comunidad aportan una dimension mas tranquila a su ubicacion practica.',
+            es: 'Al oeste de Fort Lauderdale, Plantation combina una atmósfera barrial con acceso conveniente a corredores de empleo y retail. Sus calles arboladas, parques y sentido de comunidad aportan una dimensión más tranquila a su ubicación práctica.',
         },
         image: areaThumbnail('plantation'),
         projectCount: 0,
@@ -641,7 +641,7 @@ export const areas: Area[] = [
         tagline: {en: 'Retail Hub with Residential Value', es: 'Centro Comercial con Valor Residencial'},
         description: {
             en: 'Sunrise is home to Sawgrass Mills and offers broad residential options inland from Fort Lauderdale beaches. Its convenient road connections, family-oriented neighborhoods, major entertainment, and everyday services make it a practical base in western Broward.',
-            es: 'Sunrise alberga Sawgrass Mills y ofrece una amplia oferta residencial tierra adentro de las playas de Fort Lauderdale. Sus conexiones viales, vecindarios familiares, entretenimiento y servicios cotidianos la convierten en una base practica en el oeste de Broward.',
+            es: 'Sunrise alberga Sawgrass Mills y ofrece una amplia oferta residencial tierra adentro de las playas de Fort Lauderdale. Sus conexiones viales, vecindarios familiares, entretenimiento y servicios cotidianos la convierten en una base práctica en el oeste de Broward.',
         },
         image: areaThumbnail('sunrise'),
         projectCount: 0,
@@ -651,10 +651,10 @@ export const areas: Area[] = [
     {
         id: 'upper-east-side',
         name: 'Upper East Side',
-        tagline: {en: 'Eclectic and Creative Bay Corridor', es: 'Corredor Costero Eclectico y Creativo'},
+        tagline: {en: 'Eclectic and Creative Bay Corridor', es: 'Corredor Costero Ecléctico y Creativo'},
         description: {
             en: "Miami's Upper East Side blends eclectic character, leafy residential streets, and creative local energy. Its village-like pockets and bay-adjacent setting offer neighborhood personality and a more relaxed rhythm while remaining close to central Miami.",
-            es: 'El Upper East Side de Miami combina caracter eclectico, calles residenciales arboladas y energia creativa local. Sus sectores con ambiente de pueblo y cercania a la bahia ofrecen personalidad barrial y un ritmo mas relajado cerca del centro de Miami.',
+            es: 'El Upper East Side de Miami combina carácter ecléctico, calles residenciales arboladas y energía creativa local. Sus sectores con ambiente de pueblo y cercanía a la bahía ofrecen personalidad barrial y un ritmo más relajado cerca del centro de Miami.',
         },
         image: areaThumbnail('upper-east-side'),
         projectCount: 0,
@@ -667,7 +667,7 @@ export const areas: Area[] = [
         tagline: {en: 'Quiet Enclave Near Downtown', es: 'Enclave Tranquilo Cerca del Downtown'},
         description: {
             en: 'Victoria Park offers a quieter residential setting near downtown Fort Lauderdale. Shaded streets, parks, and a mix of classic homes and updated residences create a peaceful retreat close to business districts, dining, and coastal amenities.',
-            es: 'Victoria Park ofrece un entorno residencial mas tranquilo cerca del downtown de Fort Lauderdale. Sus calles sombreadas, parques y mezcla de casas clasicas y residencias renovadas crean un refugio sereno cerca de negocios, gastronomia y amenidades costeras.',
+            es: 'Victoria Park ofrece un entorno residencial más tranquilo cerca del downtown de Fort Lauderdale. Sus calles sombreadas, parques y mezcla de casas clásicas y residencias renovadas crean un refugio sereno cerca de negocios, gastronomía y amenidades costeras.',
         },
         image: areaThumbnail('victoria-park'),
         projectCount: 0,
@@ -680,7 +680,7 @@ export const areas: Area[] = [
         tagline: {en: 'Peaceful Master-Planned Living', es: 'Vida Tranquila en Comunidad Planificada'},
         description: {
             en: 'Weston is a master-planned city known for a peaceful atmosphere, bike-friendly design, and strong residential planning. Parks, landscaped communities, and highly regarded schools support a stable, family-oriented quality of life in western Broward County.',
-            es: 'Weston es una ciudad planificada conocida por su ambiente tranquilo, diseño amigable para bicicletas y solida planificacion residencial. Sus parques, comunidades ajardinadas y colegios reconocidos respaldan una calidad de vida estable y familiar en el oeste de Broward County.',
+            es: 'Weston es una ciudad planificada conocida por su ambiente tranquilo, diseño amigable para bicicletas y sólida planificación residencial. Sus parques, comunidades ajardinadas y colegios reconocidos respaldan una calidad de vida estable y familiar en el oeste de Broward County.',
         },
         image: areaThumbnail('weston'),
         projectCount: 0,

@@ -17,6 +17,7 @@ const translations: Record<Lang, TranslationTree> = {
     es: {
         a11y: {
             skipToContent: 'Saltar al contenido principal',
+            loading: 'Cargando…',
         },
         nav: {
             home: 'Inicio',
@@ -25,6 +26,7 @@ const translations: Record<Lang, TranslationTree> = {
             team: 'Equipo',
             contact: 'Contacto',
             blog: 'Análisis',
+            noSearchResults: 'No se encontraron áreas o proyectos.',
         },
         notFound: {
             eyebrow: 'Error 404',
@@ -413,6 +415,7 @@ const translations: Record<Lang, TranslationTree> = {
     en: {
         a11y: {
             skipToContent: 'Skip to main content',
+            loading: 'Loading…',
         },
         nav: {
             home: 'Home',
@@ -421,6 +424,7 @@ const translations: Record<Lang, TranslationTree> = {
             team: 'Team',
             contact: 'Contact',
             blog: 'Insights',
+            noSearchResults: 'No matching areas or projects.',
         },
         notFound: {
             eyebrow: 'Error 404',

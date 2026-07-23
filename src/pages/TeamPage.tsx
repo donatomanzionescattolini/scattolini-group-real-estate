@@ -12,11 +12,11 @@ export default function TeamPage() {
     return (
         <div className="bg-section-bg">
             {/* Hero banner */}
-            <div className="relative isolate overflow-hidden bg-deep">
+            <div className="relative isolate max-h-[60vh] overflow-hidden bg-deep">
                 <img
                     src={TEAM_HERO_BG}
                     alt="Scattolini Group Associates"
-                    className="block h-auto w-full"
+                    className="block h-auto max-h-[60vh] w-full object-cover object-center"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-deep/[0.35]"/>
             </div>

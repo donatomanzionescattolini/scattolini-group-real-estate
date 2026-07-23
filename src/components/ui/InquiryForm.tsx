@@ -46,7 +46,7 @@ export default function InquiryForm({
 
     const inputClasses =
         theme === 'dark'
-            ? 'w-full border border-white/[0.16] bg-white/[0.08] px-4 py-3 text-sm text-amber-100 outline-none placeholder:text-white/[0.58] focus:border-gold focus:ring-1 focus:ring-gold'
+            ? 'w-full border border-white/[0.16] bg-white/[0.08] px-4 py-3 text-sm text-cream outline-none placeholder:text-white/[0.58] focus:border-gold focus:ring-1 focus:ring-gold'
             : 'input-field';
 
     const textareaClasses = `${inputClasses} ${compact ? 'min-h-[120px]' : 'min-h-[150px]'} resize-none`;
@@ -80,7 +80,7 @@ export default function InquiryForm({
 
     return (
         <div>
-            {title ? <h3 className={`text-3xl ${theme === 'dark' ? 'text-amber-100' : ''}`}>{title}</h3> : null}
+            {title ? <h3 className={`text-3xl ${theme === 'dark' ? 'text-cream' : ''}`}>{title}</h3> : null}
             {description ? (
                 <p className={`mt-3 text-sm leading-6 ${theme === 'dark' ? 'text-white/[0.76]' : 'text-muted'}`}>{description}</p>
             ) : null}
@@ -170,12 +170,12 @@ export default function InquiryForm({
                 </button>
             </form>
             {submitState === 'success' ? (
-                <p className={`mt-4 text-sm ${theme === 'dark' ? 'text-gold' : 'text-navy'}`}>
+                        <p className={`mt-4 text-sm ${theme === 'dark' ? 'text-teal' : 'text-teal'}`}>
                     {t('inquiryForm.successMessage')}
                 </p>
             ) : null}
             {submitState === 'error' ? (
-                <p className={`mt-4 text-sm ${theme === 'dark' ? 'text-gold' : 'text-navy'}`}>
+                        <p className="mt-4 text-sm text-[#b3261e]">
                     {t('inquiryForm.errorMessage')}
                 </p>
             ) : null}

@@ -4,13 +4,9 @@ import {useAdminContent} from '../admin/AdminContext';
 import ProjectCard from '../components/projects/ProjectCard';
 import ProjectFilter from '../components/projects/ProjectFilter';
 import SectionHeader from '../components/ui/SectionHeader';
+import {normalize} from '../lib/normalize';
 import {Project} from '../data/types';
 import {useTranslation} from '../i18n';
-
-/** Lowercase and strip diacritics so "Áreas" matches "areas". */
-function normalize(value: string): string {
-    return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-}
 
 function toTokens(query: string): string[] {
     return normalize(query)

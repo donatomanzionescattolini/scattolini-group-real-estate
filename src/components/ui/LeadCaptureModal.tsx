@@ -40,10 +40,12 @@ export default function LeadCaptureModal() {
         };
 
         document.addEventListener('keydown', handleKeyDown);
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
 
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
+            document.documentElement.style.overflow = '';
             document.body.style.overflow = '';
         };
     }, [open]);

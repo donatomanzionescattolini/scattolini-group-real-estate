@@ -15,7 +15,7 @@ const socialLinks = [
 
 export default function Footer() {
     const {areas} = useAdminContent();
-    const featuredAreas = areas.slice(0, 6);
+    const featuredAreas = [...areas].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 6);
     const {t} = useTranslation();
 
     const [newsletterEmail, setNewsletterEmail] = useState('');

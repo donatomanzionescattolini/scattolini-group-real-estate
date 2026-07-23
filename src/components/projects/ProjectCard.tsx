@@ -49,7 +49,7 @@ const ProjectCard = memo(function ProjectCard({project}: ProjectCardProps) {
                 ) : null}
                 <Link
                     to={`/projects/${project.id}`}
-                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-editorial text-[#EDE3D6] hover:text-white"
+                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-editorial text-cream hover:text-white"
                 >
                     <span className="link-underline">{t('projectCard.viewDetails')}</span>
                     <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1"/>

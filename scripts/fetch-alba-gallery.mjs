@@ -3,10 +3,10 @@
  * Fetches https://www.albapalmbeach.com/gallery, extracts all gallery image
  * URLs, downloads them, and uploads to S3 replacing the placeholder images.
  */
-import { readFileSync, existsSync, writeFileSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync, writeFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -22,6 +22,7 @@ function loadDotEnv(p) {
         if (!process.env[key]) process.env[key] = val;
     }
 }
+
 loadDotEnv(resolve(root, ".env.local"));
 loadDotEnv(resolve(root, ".env"));
 
@@ -45,7 +46,7 @@ const HEADERS = {
 
 async function fetchGalleryImages() {
     console.log("🌐  Fetching https://www.albapalmbeach.com/gallery …");
-    const res = await fetch("https://www.albapalmbeach.com/gallery", { headers: HEADERS });
+    const res = await fetch("https://www.albapalmbeach.com/gallery", {headers: HEADERS});
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching gallery page`);
     const html = await res.text();
 
@@ -94,7 +95,7 @@ async function fetchGalleryImages() {
 
 async function downloadImage(url) {
     const res = await fetch(url, {
-        headers: { ...HEADERS, "Accept": "image/webp,image/jpeg,image/*,*/*" },
+        headers: {...HEADERS, "Accept": "image/webp,image/jpeg,image/*,*/*"},
         redirect: "follow",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -104,7 +105,7 @@ async function downloadImage(url) {
 }
 
 async function uploadToS3(buf, key, contentType = "image/jpeg") {
-    await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: buf, ContentType: contentType }));
+    await s3.send(new PutObjectCommand({Bucket: BUCKET, Key: key, Body: buf, ContentType: contentType}));
 }
 
 async function main() {
@@ -145,7 +146,7 @@ async function main() {
             const buf = await downloadImage(url);
             await uploadToS3(buf, s3Key, ct);
             console.log(`✅  (${Math.round(buf.length / 1024)} KB)`);
-            uploaded.push({ i, url, key: s3Key });
+            uploaded.push({i, url, key: s3Key});
 
             // Use first image as banner too
             if (i === 0) {
@@ -177,5 +178,8 @@ async function main() {
     console.log(`    https://${BUCKET}.s3.amazonaws.com/assets2/desarrollos/alba-palm-beach/image-gallery/image (1).jpg\n`);
 }
 
-main().catch((e) => { console.error("Fatal:", e); process.exit(1); });
+main().catch((e) => {
+    console.error("Fatal:", e);
+    process.exit(1);
+});
 

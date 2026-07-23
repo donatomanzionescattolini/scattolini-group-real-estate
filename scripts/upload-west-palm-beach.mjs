@@ -18,10 +18,10 @@
  * Node.js 18+ required (uses native fetch).
  */
 
-import { readFileSync, existsSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 // ─── Load .env.local or .env ──────────────────────────────────────────────────
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -69,7 +69,7 @@ const s3 = new S3Client({
     credentials: {
         accessKeyId: ACCESS_KEY,
         secretAccessKey: SECRET_KEY,
-        ...(SESSION_TOKEN ? { sessionToken: SESSION_TOKEN } : {}),
+        ...(SESSION_TOKEN ? {sessionToken: SESSION_TOKEN} : {}),
     },
 });
 
@@ -88,14 +88,14 @@ const WIKIMEDIA_FILES = [
 
 // S3 targets: { key, contentType }
 const UPLOAD_TARGETS = [
-    { s3Key: `${AREA_PREFIX}/banner.jpg`, contentType: "image/jpeg" },
-    { s3Key: `${AREA_PREFIX}/firstImage.jpg`, contentType: "image/jpeg" },
-    { s3Key: `${AREA_PREFIX}/thumbnail.webp`, contentType: "image/jpeg" }, // jpeg bytes, webp extension — browsers render it fine
-    { s3Key: `${AREA_PREFIX}/carousel-1.jpg`, contentType: "image/jpeg" },
-    { s3Key: `${AREA_PREFIX}/carousel-2.jpg`, contentType: "image/jpeg" },
-    { s3Key: `${AREA_PREFIX}/carousel-3.jpg`, contentType: "image/jpeg" },
-    { s3Key: `${AREA_PREFIX}/carousel-4.jpg`, contentType: "image/jpeg" },
-    { s3Key: `${AREA_PREFIX}/carousel-5.jpg`, contentType: "image/jpeg" },
+    {s3Key: `${AREA_PREFIX}/banner.jpg`, contentType: "image/jpeg"},
+    {s3Key: `${AREA_PREFIX}/firstImage.jpg`, contentType: "image/jpeg"},
+    {s3Key: `${AREA_PREFIX}/thumbnail.webp`, contentType: "image/jpeg"}, // jpeg bytes, webp extension — browsers render it fine
+    {s3Key: `${AREA_PREFIX}/carousel-1.jpg`, contentType: "image/jpeg"},
+    {s3Key: `${AREA_PREFIX}/carousel-2.jpg`, contentType: "image/jpeg"},
+    {s3Key: `${AREA_PREFIX}/carousel-3.jpg`, contentType: "image/jpeg"},
+    {s3Key: `${AREA_PREFIX}/carousel-4.jpg`, contentType: "image/jpeg"},
+    {s3Key: `${AREA_PREFIX}/carousel-5.jpg`, contentType: "image/jpeg"},
 ];
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
@@ -124,7 +124,7 @@ async function resolveWikimediaUrl(fileTitle) {
  */
 async function downloadImage(url) {
     const resp = await fetch(url, {
-        headers: { "User-Agent": "ScattoliniGroup/1.0 (real-estate-site; contact@scattolinigroup.com)" },
+        headers: {"User-Agent": "ScattoliniGroup/1.0 (real-estate-site; contact@scattolinigroup.com)"},
     });
     if (!resp.ok) throw new Error(`Download failed (${resp.status}): ${url}`);
     const arrayBuf = await resp.arrayBuffer();

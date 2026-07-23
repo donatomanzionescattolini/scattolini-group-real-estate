@@ -5,26 +5,26 @@
  * Usage: node scripts/upload-3000-waterside-video.mjs --upload
  */
 
-import { readFileSync, existsSync } from 'node:fs';
-import { resolve, dirname, join, extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { homedir } from 'node:os';
-import { S3Client, PutObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
+import {existsSync, readFileSync} from 'node:fs';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {homedir} from 'node:os';
+import {PutObjectCommand, S3Client} from '@aws-sdk/client-s3';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dir, '..');
 
 function loadDotEnv(path) {
-  if (!existsSync(path)) return;
-  for (const line of readFileSync(path, 'utf-8').split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) continue;
-    const eqIdx = trimmed.indexOf('=');
-    if (eqIdx === -1) continue;
-    const key = trimmed.slice(0, eqIdx).trim();
-    const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
-    if (!process.env[key]) process.env[key] = val;
-  }
+    if (!existsSync(path)) return;
+    for (const line of readFileSync(path, 'utf-8').split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        const eqIdx = trimmed.indexOf('=');
+        if (eqIdx === -1) continue;
+        const key = trimmed.slice(0, eqIdx).trim();
+        const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
+        if (!process.env[key]) process.env[key] = val;
+    }
 }
 
 loadDotEnv(resolve(root, '.env.local'));
@@ -45,71 +45,71 @@ const PREFIX = `assets2/desarrollos/${PROJECT_ID}`;
 const VIDEO_KEY = `${PREFIX}/video.mp4`;
 
 const SOURCE_DIRS = [
-  join(homedir(), 'Downloads', '3000 Waterside'),
-  join(homedir(), 'Downloads', '3000-waterside'),
-  join(homedir(), 'Downloads', '3000-waterside-video'),
+    join(homedir(), 'Downloads', '3000 Waterside'),
+    join(homedir(), 'Downloads', '3000-waterside'),
+    join(homedir(), 'Downloads', '3000-waterside-video'),
 ];
 
 const s3 = ACCESS_KEY
-  ? new S3Client({
-      region: REGION,
-      credentials: {
-        accessKeyId: ACCESS_KEY,
-        secretAccessKey: SECRET_KEY,
-        ...(SESSION_TOKEN ? { sessionToken: SESSION_TOKEN } : {}),
-      },
+    ? new S3Client({
+        region: REGION,
+        credentials: {
+            accessKeyId: ACCESS_KEY,
+            secretAccessKey: SECRET_KEY,
+            ...(SESSION_TOKEN ? {sessionToken: SESSION_TOKEN} : {}),
+        },
     })
-  : null;
+    : null;
 
 async function findVideoFile() {
-  const videoExtensions = ['.mp4', '.webm', '.mov', '.avi', '.mkv'];
-  for (const dir of SOURCE_DIRS) {
-    if (!existsSync(dir)) continue;
-    const fs = require('node:fs');
-    const files = fs.readdirSync(dir);
-    for (const file of files) {
-      if (videoExtensions.some(ext => file.toLowerCase().endsWith(ext))) {
-        return join(dir, file);
-      }
+    const videoExtensions = ['.mp4', '.webm', '.mov', '.avi', '.mkv'];
+    for (const dir of SOURCE_DIRS) {
+        if (!existsSync(dir)) continue;
+        const fs = require('node:fs');
+        const files = fs.readdirSync(dir);
+        for (const file of files) {
+            if (videoExtensions.some(ext => file.toLowerCase().endsWith(ext))) {
+                return join(dir, file);
+            }
+        }
     }
-  }
-  return null;
+    return null;
 }
 
 async function uploadVideo() {
-  console.log(`📹 3000 Waterside - Video Upload`);
-  console.log(`Mode: ${DRY_RUN ? 'DRY RUN' : 'UPLOAD'}`);
-  console.log('---');
+    console.log(`📹 3000 Waterside - Video Upload`);
+    console.log(`Mode: ${DRY_RUN ? 'DRY RUN' : 'UPLOAD'}`);
+    console.log('---');
 
-  const videoPath = await findVideoFile();
-  if (!videoPath) {
-    console.error(`❌ No video found. Checked:`);
-    SOURCE_DIRS.forEach(d => console.error(`   - ${d}`));
-    return false;
-  }
+    const videoPath = await findVideoFile();
+    if (!videoPath) {
+        console.error(`❌ No video found. Checked:`);
+        SOURCE_DIRS.forEach(d => console.error(`   - ${d}`));
+        return false;
+    }
 
-  console.log(`✓ Video: ${videoPath}`);
-  const stats = require('node:fs').statSync(videoPath);
-  console.log(`✓ Size: ${(stats.size / (1024 * 1024)).toFixed(2)} MB`);
+    console.log(`✓ Video: ${videoPath}`);
+    const stats = require('node:fs').statSync(videoPath);
+    console.log(`✓ Size: ${(stats.size / (1024 * 1024)).toFixed(2)} MB`);
 
-  if (DRY_RUN) {
-    console.log(`✓ Would upload to: s3://${BUCKET}/${VIDEO_KEY}`);
-    const s3Url = `https://${BUCKET}.s3.amazonaws.com/${VIDEO_KEY}`;
-    console.log(`\nFor projects.ts: videoUrl: '${s3Url}'`);
-    return true;
-  }
+    if (DRY_RUN) {
+        console.log(`✓ Would upload to: s3://${BUCKET}/${VIDEO_KEY}`);
+        const s3Url = `https://${BUCKET}.s3.amazonaws.com/${VIDEO_KEY}`;
+        console.log(`\nFor projects.ts: videoUrl: '${s3Url}'`);
+        return true;
+    }
 
-  try {
-    const fileData = readFileSync(videoPath);
-    await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: VIDEO_KEY, Body: fileData, ContentType: 'video/mp4' }));
-    console.log(`✅ Upload complete!`);
-    const s3Url = `https://${BUCKET}.s3.amazonaws.com/${VIDEO_KEY}`;
-    console.log(`URL: ${s3Url}`);
-    return true;
-  } catch (error) {
-    console.error(`❌ Failed: ${error.message}`);
-    return false;
-  }
+    try {
+        const fileData = readFileSync(videoPath);
+        await s3.send(new PutObjectCommand({Bucket: BUCKET, Key: VIDEO_KEY, Body: fileData, ContentType: 'video/mp4'}));
+        console.log(`✅ Upload complete!`);
+        const s3Url = `https://${BUCKET}.s3.amazonaws.com/${VIDEO_KEY}`;
+        console.log(`URL: ${s3Url}`);
+        return true;
+    } catch (error) {
+        console.error(`❌ Failed: ${error.message}`);
+        return false;
+    }
 }
 
 uploadVideo().then(success => process.exit(success ? 0 : 1));

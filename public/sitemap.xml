@@ -1,239 +1,683 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- ─── Main Pages ──────────────────────────────────────────────────────── -->
-  <url>
-    <loc>https://scattolinigroup.com/</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/projects</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/projects"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/projects"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/projects"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/areas</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/areas"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/areas"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/areas"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/blog</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/blog"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/blog"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/blog"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/team</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/team"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/team"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/team"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/contact</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/contact"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/contact"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+    <!-- ─── Main Pages ──────────────────────────────────────────────────────── -->
+    <url>
+        <loc>https://scattolinigroup.com/</loc>
+        <lastmod>2026-06-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects</loc>
+        <lastmod>2026-06-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/projects"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/projects"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/projects"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas</loc>
+        <lastmod>2026-06-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/areas"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/areas"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/areas"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/blog</loc>
+        <lastmod>2026-06-19</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/blog"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/blog"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/blog"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/team</loc>
+        <lastmod>2026-06-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/team"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/team"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/team"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/contact</loc>
+        <lastmod>2026-06-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/contact"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/contact"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/contact"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/privacy</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
 
-  <!-- ─── Blog Posts ──────────────────────────────────────────────────────── -->
-  <url>
-    <loc>https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra</loc>
-    <lastmod>2026-04-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra"/>
-  </url>
-  <url>
-    <loc>https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir</loc>
-    <lastmod>2026-04-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir"/>
-  </url>
+    <!-- ─── Blog Posts ──────────────────────────────────────────────────────── -->
+    <url>
+        <loc>https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero</loc>
+        <lastmod>2026-05-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es"
+                    href="https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero"/>
+        <xhtml:link rel="alternate" hreflang="en"
+                    href="https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero"/>
+        <xhtml:link rel="alternate" hreflang="x-default"
+                    href="https://scattolinigroup.com/blog/comprar-en-miami-siendo-extranjero"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026</loc>
+        <lastmod>2026-05-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es"
+                    href="https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026"/>
+        <xhtml:link rel="alternate" hreflang="en"
+                    href="https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026"/>
+        <xhtml:link rel="alternate" hreflang="x-default"
+                    href="https://scattolinigroup.com/blog/preconstruccion-vs-reventa-2026"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra</loc>
+        <lastmod>2026-04-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es"
+                    href="https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra"/>
+        <xhtml:link rel="alternate" hreflang="en"
+                    href="https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra"/>
+        <xhtml:link rel="alternate" hreflang="x-default"
+                    href="https://scattolinigroup.com/blog/el-dolar-y-su-poder-de-compra"/>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir</loc>
+        <lastmod>2026-04-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="es"
+                    href="https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir"/>
+        <xhtml:link rel="alternate" hreflang="en"
+                    href="https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir"/>
+        <xhtml:link rel="alternate" hreflang="x-default"
+                    href="https://scattolinigroup.com/blog/brickell-edgewater-donde-invertir"/>
+    </url>
 
-  <!-- ─── Area Pages ──────────────────────────────────────────────────────── -->
-  <url><loc>https://scattolinigroup.com/areas/brickell</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/miami-beach</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/edgewater</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/downtown</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/coconut-grove</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/coral-gables</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/sunny-isles</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/wynwood</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/bay-harbor</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/midtown-miami</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/north-bay-village</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/south-miami</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/homestead</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/pinecrest</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/doral</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/hollywood</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/aventura</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/ft-lauderdale</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/pompano-beach</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/west-palm-beach</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/palm-beach</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/orlando</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/florida-city</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/dania-beach</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/pembroke-pines</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/miami-design-district</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/areas/miami-river</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <!-- ─── Area Pages ──────────────────────────────────────────────────────── -->
+    <url>
+        <loc>https://scattolinigroup.com/areas/brickell</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/miami-beach</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/edgewater</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/downtown</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/coconut-grove</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/coral-gables</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/sunny-isles</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/wynwood</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/bay-harbor</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/midtown-miami</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/north-bay-village</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/south-miami</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/homestead</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/pinecrest</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/doral</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/hollywood</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/aventura</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/ft-lauderdale</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/pompano-beach</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/west-palm-beach</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/palm-beach</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/orlando</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/florida-city</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/dania-beach</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/pembroke-pines</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/miami-design-district</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/areas/miami-river</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
 
-  <!-- ─── Project Pages ───────────────────────────────────────────────────── -->
-  <!-- Brickell -->
-  <url><loc>https://scattolinigroup.com/projects/baccarat</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/domus-brickell-center</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/domus</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/1428-brickell</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/lofty</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/ora</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/cipriani</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/mercedes-benz-places-miami</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/2200-brickell</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/888-brickell-dolce-and-gabbana-residences</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/viceroy-brickell</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/st-regis-brickell</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/parkside</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/house-of-wellness-brickell</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Miami Beach -->
-  <url><loc>https://scattolinigroup.com/projects/ella</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/five-park</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/nexo</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/one-park</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/72-park</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/palma</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-william</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/72-carlyle</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Edgewater -->
-  <url><loc>https://scattolinigroup.com/projects/aria-reserve</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/missoni-baia</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/edition-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-villa</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/vida</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/elle-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/edge-house-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/cove-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/anantara</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <!-- Downtown Miami -->
-  <url><loc>https://scattolinigroup.com/projects/aston-martin</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/casa-bella</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-elser</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/w11</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/waldorf-astoria</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/jem</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/vista-harbor</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Bay Harbor Islands -->
-  <url><loc>https://scattolinigroup.com/projects/la-baia</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/la-mar%C3%A9</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/origin</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-well</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Coconut Grove -->
-  <url><loc>https://scattolinigroup.com/projects/vita</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-well-coconut-grove</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Coral Gables -->
-  <url><loc>https://scattolinigroup.com/projects/the-avenue</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/cora-merrick-park</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/cassia</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Sunny Isles Beach -->
-  <url><loc>https://scattolinigroup.com/projects/bentley-residences</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/st-regis</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-mansions-at-acqualina</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Homestead -->
-  <url><loc>https://scattolinigroup.com/projects/salerno-estates</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/sedona-estates</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/silverland-estates</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/terra-sol</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/on-grandville</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <!-- Pinecrest -->
-  <url><loc>https://scattolinigroup.com/projects/centris</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/pine-rockland-estates</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/pine-park-villas</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Hollywood -->
-  <url><loc>https://scattolinigroup.com/projects/icon-beach-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/seven-park-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/gaia-residences</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <!-- Midtown Miami -->
-  <url><loc>https://scattolinigroup.com/projects/midtown-park-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/the-standard-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/jean-georges-miami-tropic-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Florida City -->
-  <url><loc>https://scattolinigroup.com/projects/alba</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/oasis</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/parc-villas</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/park-square</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <!-- Wynwood -->
-  <url><loc>https://scattolinigroup.com/projects/nomad-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- North Bay Village -->
-  <url><loc>https://scattolinigroup.com/projects/shoma-bay</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/tula-residences</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <!-- Pompano Beach -->
-  <url><loc>https://scattolinigroup.com/projects/w-pompano-beach</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/envy-residence</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <!-- Miami Design District -->
-  <url><loc>https://scattolinigroup.com/projects/kempinski-residences</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Miami River -->
-  <url><loc>https://scattolinigroup.com/projects/14-river-district</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/faena-residences-miami-river</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- West Palm Beach -->
-  <url><loc>https://scattolinigroup.com/projects/alba-palm-beach</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+    <!-- ─── Project Pages ───────────────────────────────────────────────────── -->
+    <!-- Brickell -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/baccarat</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/domus-brickell-center</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/domus</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/1428-brickell</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/lofty</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/ora</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/cipriani</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/mercedes-benz-places-miami</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/2200-brickell</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/888-brickell-dolce-and-gabbana-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/viceroy-brickell</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/st-regis-brickell</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/parkside</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/house-of-wellness-brickell</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Miami Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/ella</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/five-park</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/nexo</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/one-park</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/72-park</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/palma</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-william</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/72-carlyle</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Edgewater -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/aria-reserve</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/missoni-baia</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/edition-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-villa</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/vida</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/elle-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/edge-house-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/cove-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/anantara</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <!-- Downtown Miami -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/aston-martin</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/casa-bella</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-elser</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/w11</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/waldorf-astoria</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/jem</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/vista-harbor</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Bay Harbor Islands -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/la-baia</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/la-mar%C3%A9</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/origin</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-well</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Coconut Grove -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/vita</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-well-coconut-grove</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Coral Gables -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-avenue</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/cora-merrick-park</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/cassia</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Sunny Isles Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/bentley-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/st-regis</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-mansions-at-acqualina</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Homestead -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/salerno-estates</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/sedona-estates</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/silverland-estates</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/terra-sol</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/on-grandville</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <!-- Pinecrest -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/centris</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/pine-rockland-estates</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/pine-park-villas</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Hollywood -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/icon-beach-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/seven-park-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/gaia-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <!-- Midtown Miami -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/midtown-park-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-standard-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/jean-georges-miami-tropic-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Florida City -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/alba</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/oasis</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/parc-villas</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/park-square</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <!-- Wynwood -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/nomad-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- North Bay Village -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/shoma-bay</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/tula-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <!-- Pompano Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/w-pompano-beach</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/envy-residence</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <!-- Miami Design District -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/kempinski-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Miami River -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/14-river-district</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/faena-residences-miami-river</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- West Palm Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/alba-palm-beach</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
 
-  <!-- Palm Beach -->
-  <url><loc>https://scattolinigroup.com/projects/the-berkeley</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <!-- Orlando -->
-  <url><loc>https://scattolinigroup.com/projects/windsor-cay-resort</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://scattolinigroup.com/projects/doppio</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <!-- Dania Beach -->
-  <url><loc>https://scattolinigroup.com/projects/dania-project</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+    <!-- Palm Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/the-berkeley</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <!-- Orlando -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/windsor-cay-resort</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/doppio</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <!-- Dania Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/dania-project</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
 
 </urlset>

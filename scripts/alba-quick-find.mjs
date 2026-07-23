@@ -1,12 +1,13 @@
 /**
  * alba-quick-find.mjs — quick focused search for Alba PDF/video assets
  */
-import { readFileSync, existsSync, writeFileSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync, writeFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
 function loadDotEnv(p) {
     if (!existsSync(p)) return;
     for (const line of readFileSync(p, "utf-8").split("\n")) {
@@ -19,29 +20,49 @@ function loadDotEnv(p) {
         if (!process.env[k]) process.env[k] = v;
     }
 }
+
 loadDotEnv(resolve(root, ".env.local"));
 const BUCKET = process.env.VITE_S3_BUCKET || "pagina-mama";
 const s3 = new S3Client({
     region: process.env.VITE_AWS_REGION || "us-east-1",
-    credentials: { accessKeyId: process.env.VITE_AWS_ACCESS_KEY_ID, secretAccessKey: process.env.VITE_AWS_SECRET_ACCESS_KEY },
+    credentials: {
+        accessKeyId: process.env.VITE_AWS_ACCESS_KEY_ID,
+        secretAccessKey: process.env.VITE_AWS_SECRET_ACCESS_KEY
+    },
 });
 
-const H = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Referer": "https://www.albapalmbeach.com/" };
+const H = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
+    "Referer": "https://www.albapalmbeach.com/"
+};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(url) {
-    try { const r = await fetch(url, { headers: H }); return r.ok ? r.text() : null; } catch { return null; }
+    try {
+        const r = await fetch(url, {headers: H});
+        return r.ok ? r.text() : null;
+    } catch {
+        return null;
+    }
 }
+
 async function headOk(url) {
-    try { const r = await fetch(url, { method: "HEAD", headers: H, signal: AbortSignal.timeout(5000) }); return r.ok; } catch { return false; }
+    try {
+        const r = await fetch(url, {method: "HEAD", headers: H, signal: AbortSignal.timeout(5000)});
+        return r.ok;
+    } catch {
+        return false;
+    }
 }
+
 async function download(url) {
-    const r = await fetch(url, { headers: H, redirect: "follow" });
+    const r = await fetch(url, {headers: H, redirect: "follow"});
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return { buf: Buffer.from(await r.arrayBuffer()), ct: r.headers.get("content-type") || "application/octet-stream" };
+    return {buf: Buffer.from(await r.arrayBuffer()), ct: r.headers.get("content-type") || "application/octet-stream"};
 }
+
 async function upload(buf, key, ct) {
-    await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: buf, ContentType: ct }));
+    await s3.send(new PutObjectCommand({Bucket: BUCKET, Key: key, Body: buf, ContentType: ct}));
     console.log(`  ✅  → s3://${BUCKET}/${key}  (${Math.round(buf.length / 1024)} KB)`);
 }
 
@@ -64,7 +85,9 @@ async function main() {
                 if (m.source_url) pdfUrls.add(m.source_url);
                 console.log(`  PDF media: ${m.source_url}`);
             });
-        } catch { console.log("  Could not parse media"); }
+        } catch {
+            console.log("  Could not parse media");
+        }
     }
     if (videoMedia) {
         try {
@@ -72,7 +95,9 @@ async function main() {
                 if (m.source_url) mp4Urls.add(m.source_url);
                 console.log(`  Video media: ${m.source_url}`);
             });
-        } catch { console.log("  Could not parse video media"); }
+        } catch {
+            console.log("  Could not parse video media");
+        }
     }
 
     if (pages) {
@@ -83,7 +108,8 @@ async function main() {
                 for (const m of content.matchAll(/https?:\/\/[^\s"'<>\\]+\.mp4/gi)) mp4Urls.add(m[0]);
                 for (const m of content.matchAll(/(?:youtu\.be\/|youtube\.com\/embed\/|v=)([a-zA-Z0-9_-]{11})/g)) ytIds.add(m[1]);
             });
-        } catch { }
+        } catch {
+        }
     }
 
     // ── 2. Fetch homepage and search inline JavaScript data ─────────────────
@@ -120,12 +146,18 @@ async function main() {
         // Try root uploads first
         if (await headOk(`https://www.albapalmbeach.com/wp-content/uploads/${name}`)) {
             pdfUrls.add(`https://www.albapalmbeach.com/wp-content/uploads/${name}`);
-            console.log(`  ✅  /wp-content/uploads/${name}`); found = true;
+            console.log(`  ✅  /wp-content/uploads/${name}`);
+            found = true;
         }
         if (!found) {
             for (const ym of YEAR_MONTHS) {
                 const url = `https://www.albapalmbeach.com/wp-content/uploads/${ym}/${name}`;
-                if (await headOk(url)) { pdfUrls.add(url); console.log(`  ✅  ${url}`); found = true; break; }
+                if (await headOk(url)) {
+                    pdfUrls.add(url);
+                    console.log(`  ✅  ${url}`);
+                    found = true;
+                    break;
+                }
                 await sleep(50);
             }
         }
@@ -140,9 +172,11 @@ async function main() {
         console.log(`\n⬆️   Uploading ${pdfList.length} PDF(s)…`);
         for (let i = 0; i < pdfList.length && i < PDF_SLOTS.length; i++) {
             try {
-                const { buf } = await download(pdfList[i]);
+                const {buf} = await download(pdfList[i]);
                 await upload(buf, `assets2/desarrollos/alba-palm-beach/pdfs/${PDF_SLOTS[i]}`, "application/pdf");
-            } catch (e) { console.log(`  ❌  ${e.message}`); }
+            } catch (e) {
+                console.log(`  ❌  ${e.message}`);
+            }
         }
     } else {
         console.log("\n  ⚠️  No PDFs found. They are likely behind a registration form.");
@@ -155,11 +189,14 @@ async function main() {
         console.log(`\n⬆️   Uploading MP4 video…`);
         for (const url of mp4Urls) {
             try {
-                const { buf, ct } = await download(url);
+                const {buf, ct} = await download(url);
                 if (buf.length < 100000) continue;
                 await upload(buf, "assets2/desarrollos/alba-palm-beach/video.mp4", "video/mp4");
-                videoUploaded = true; break;
-            } catch (e) { console.log(`  ❌  ${e.message}`); }
+                videoUploaded = true;
+                break;
+            } catch (e) {
+                console.log(`  ❌  ${e.message}`);
+            }
         }
     }
 

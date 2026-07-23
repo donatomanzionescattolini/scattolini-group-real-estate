@@ -27,15 +27,17 @@ const SEED_PAGES = [
 
 async function fetchPage(path) {
     try {
-        const res = await fetch(BASE + path, { headers: HEADERS });
+        const res = await fetch(BASE + path, {headers: HEADERS});
         if (!res.ok) return null;
         return res.text();
-    } catch { return null; }
+    } catch {
+        return null;
+    }
 }
 
 async function main() {
     const allPdfs = new Set();
-    const allVideos = { mp4: new Set(), youtube: new Set(), vimeo: new Set() };
+    const allVideos = {mp4: new Set(), youtube: new Set(), vimeo: new Set()};
     const allLinks = new Set();
     const visited = new Set();
 
@@ -44,7 +46,10 @@ async function main() {
         visited.add(path);
         process.stdout.write(`Fetching ${path} … `);
         const html = await fetchPage(path);
-        if (!html) { console.log("❌"); continue; }
+        if (!html) {
+            console.log("❌");
+            continue;
+        }
         console.log(`✅ (${Math.round(html.length / 1024)}KB)`);
 
         // PDFs

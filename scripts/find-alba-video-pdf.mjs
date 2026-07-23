@@ -4,12 +4,13 @@
  * - Tries common WordPress PDF paths
  * - Checks the Alba YouTube channel for video IDs
  */
-import { readFileSync, existsSync, writeFileSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync, writeFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
 function loadDotEnv(p) {
     if (!existsSync(p)) return;
     for (const line of readFileSync(p, "utf-8").split("\n")) {
@@ -22,30 +23,45 @@ function loadDotEnv(p) {
         if (!process.env[k]) process.env[k] = v;
     }
 }
+
 loadDotEnv(resolve(root, ".env.local"));
 
 const BUCKET = process.env.VITE_S3_BUCKET || "pagina-mama";
 const s3 = new S3Client({
     region: process.env.VITE_AWS_REGION || "us-east-1",
-    credentials: { accessKeyId: process.env.VITE_AWS_ACCESS_KEY_ID, secretAccessKey: process.env.VITE_AWS_SECRET_ACCESS_KEY },
+    credentials: {
+        accessKeyId: process.env.VITE_AWS_ACCESS_KEY_ID,
+        secretAccessKey: process.env.VITE_AWS_SECRET_ACCESS_KEY
+    },
 });
 
-const H = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Referer": "https://www.albapalmbeach.com/" };
+const H = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
+    "Referer": "https://www.albapalmbeach.com/"
+};
 
 async function get(url) {
-    const r = await fetch(url, { headers: H });
+    const r = await fetch(url, {headers: H});
     return r.ok ? r.text() : null;
 }
+
 async function head(url) {
-    try { const r = await fetch(url, { method: "HEAD", headers: H }); return r.ok ? r : null; } catch { return null; }
+    try {
+        const r = await fetch(url, {method: "HEAD", headers: H});
+        return r.ok ? r : null;
+    } catch {
+        return null;
+    }
 }
+
 async function download(url) {
-    const r = await fetch(url, { headers: H, redirect: "follow" });
+    const r = await fetch(url, {headers: H, redirect: "follow"});
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return { buf: Buffer.from(await r.arrayBuffer()), ct: r.headers.get("content-type") || "" };
+    return {buf: Buffer.from(await r.arrayBuffer()), ct: r.headers.get("content-type") || ""};
 }
+
 async function upload(buf, key, ct) {
-    await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: buf, ContentType: ct }));
+    await s3.send(new PutObjectCommand({Bucket: BUCKET, Key: key, Body: buf, ContentType: ct}));
     console.log(`  ✅  Uploaded → s3://${BUCKET}/${key}  (${Math.round(buf.length / 1024)} KB)`);
 }
 
@@ -100,8 +116,12 @@ async function main() {
             if (Array.isArray(media) && media.length) {
                 console.log(`  Found ${media.length} PDF(s) in media library:`);
                 media.forEach(m => console.log(`  → ${m.source_url}`));
-            } else { console.log("  No PDFs in media library (public access)"); }
-        } catch { console.log("  Could not parse media response"); }
+            } else {
+                console.log("  No PDFs in media library (public access)");
+            }
+        } catch {
+            console.log("  Could not parse media response");
+        }
     }
 
     const wpVideo = await get("https://www.albapalmbeach.com/wp-json/wp/v2/media?per_page=100&mime_type=video/mp4");
@@ -111,8 +131,11 @@ async function main() {
             if (Array.isArray(media) && media.length) {
                 console.log(`  Found ${media.length} video(s):`);
                 media.forEach(m => console.log(`  → ${m.source_url}`));
-            } else { console.log("  No videos in media library (public access)"); }
-        } catch {  }
+            } else {
+                console.log("  No videos in media library (public access)");
+            }
+        } catch {
+        }
     }
 
     // ── 4. Probe common PDF filenames in wp-content/uploads ───────────────────
@@ -142,8 +165,8 @@ async function main() {
                 const path = year && month
                     ? `/wp-content/uploads/${year}/${month}/${name}`
                     : year
-                    ? `/wp-content/uploads/${year}/${name}`
-                    : `/wp-content/uploads/${name}`;
+                        ? `/wp-content/uploads/${year}/${name}`
+                        : `/wp-content/uploads/${name}`;
                 const r = await head("https://www.albapalmbeach.com" + path);
                 if (r) {
                     const url = "https://www.albapalmbeach.com" + path;
@@ -162,9 +185,11 @@ async function main() {
         const PDF_NAMES = ["brochure.pdf", "hoja.pdf", "planos.pdf"];
         for (let i = 0; i < foundPdfs.length && i < PDF_NAMES.length; i++) {
             try {
-                const { buf } = await download(foundPdfs[i]);
+                const {buf} = await download(foundPdfs[i]);
                 await upload(buf, `assets2/desarrollos/alba-palm-beach/pdfs/${PDF_NAMES[i]}`, "application/pdf");
-            } catch (e) { console.log(`  ❌  ${e.message}`); }
+            } catch (e) {
+                console.log(`  ❌  ${e.message}`);
+            }
         }
     } else {
         console.log("\n  ⚠️  No PDFs found via path probing.");

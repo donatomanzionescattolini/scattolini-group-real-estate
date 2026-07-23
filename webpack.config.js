@@ -1,4 +1,4 @@
-import { createRequire } from "module";
+import {createRequire} from "module";
 import NodePolyfillPlugin from "node-polyfill-webpack/NodePolyfillPlugin";
 
 const require = createRequire(import.meta.url);

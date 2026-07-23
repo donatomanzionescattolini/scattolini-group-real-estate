@@ -5,10 +5,10 @@
  *   - PDFs              → desarrollos/alba-palm-beach/pdfs/brochure.pdf (etc.)
  *   - Video             → desarrollos/alba-palm-beach/video.mp4
  */
-import { readFileSync, existsSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -24,6 +24,7 @@ function loadDotEnv(p) {
         if (!process.env[key]) process.env[key] = val;
     }
 }
+
 loadDotEnv(resolve(root, ".env.local"));
 loadDotEnv(resolve(root, ".env"));
 
@@ -44,19 +45,22 @@ const HEADERS = {
 };
 
 async function fetchHtml(url) {
-    const res = await fetch(url, { headers: { ...HEADERS, Accept: "text/html,*/*" } });
+    const res = await fetch(url, {headers: {...HEADERS, Accept: "text/html,*/*"}});
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return res.text();
 }
 
 async function downloadBinary(url) {
-    const res = await fetch(url, { headers: HEADERS, redirect: "follow" });
+    const res = await fetch(url, {headers: HEADERS, redirect: "follow"});
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return { buf: Buffer.from(await res.arrayBuffer()), contentType: res.headers.get("content-type") || "application/octet-stream" };
+    return {
+        buf: Buffer.from(await res.arrayBuffer()),
+        contentType: res.headers.get("content-type") || "application/octet-stream"
+    };
 }
 
 async function upload(buf, key, contentType) {
-    await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: buf, ContentType: contentType }));
+    await s3.send(new PutObjectCommand({Bucket: BUCKET, Key: key, Body: buf, ContentType: contentType}));
     console.log(`    ✅  s3://${BUCKET}/${key}  (${Math.round(buf.length / 1024)} KB)`);
 }
 
@@ -97,7 +101,7 @@ async function main() {
     console.log("\n🖼️   Uploading thumbnail (areas/west-palm-beach/alba-palm-beach.webp)…");
     for (const url of THUMBNAIL_CANDIDATES) {
         try {
-            const { buf } = await downloadBinary(url);
+            const {buf} = await downloadBinary(url);
             if (buf.length < 50000) continue;
             await upload(buf, "assets2/areas/west-palm-beach/alba-palm-beach.webp", "image/webp");
             console.log(`    Source: ${url.split("/").pop()}`);
@@ -125,16 +129,16 @@ async function main() {
 
     // Map PDFs to their S3 target names
     const PDF_KEY_MAP = [
-        { pattern: /brochure|folleto|general/i,  s3Name: "brochure.pdf" },
-        { pattern: /floor|plano|plan/i,           s3Name: "planos.pdf"   },
-        { pattern: /fact.?sheet|hoja|specs?/i,    s3Name: "hoja.pdf"     },
+        {pattern: /brochure|folleto|general/i, s3Name: "brochure.pdf"},
+        {pattern: /floor|plano|plan/i, s3Name: "planos.pdf"},
+        {pattern: /fact.?sheet|hoja|specs?/i, s3Name: "hoja.pdf"},
     ];
 
     const uploadedPdfs = new Set();
     for (const url of pdfUrls) {
         const filename = url.split("/").pop().toLowerCase();
         let s3Name = null;
-        for (const { pattern, s3Name: name } of PDF_KEY_MAP) {
+        for (const {pattern, s3Name: name} of PDF_KEY_MAP) {
             if (pattern.test(filename) && !uploadedPdfs.has(name)) {
                 s3Name = name;
                 break;
@@ -142,15 +146,18 @@ async function main() {
         }
         // If no pattern matched, use first unmapped slot
         if (!s3Name) {
-            for (const { s3Name: name } of PDF_KEY_MAP) {
-                if (!uploadedPdfs.has(name)) { s3Name = name; break; }
+            for (const {s3Name: name} of PDF_KEY_MAP) {
+                if (!uploadedPdfs.has(name)) {
+                    s3Name = name;
+                    break;
+                }
             }
         }
         if (!s3Name) break;
 
         try {
             await sleep(300);
-            const { buf } = await downloadBinary(url);
+            const {buf} = await downloadBinary(url);
             await upload(buf, `assets2/desarrollos/alba-palm-beach/pdfs/${s3Name}`, "application/pdf");
             uploadedPdfs.add(s3Name);
         } catch (e) {
@@ -181,8 +188,11 @@ async function main() {
         try {
             console.log(`    Downloading ${url.split("/").pop()} …`);
             await sleep(300);
-            const { buf, contentType } = await downloadBinary(url);
-            if (buf.length < 100000) { console.log(`    ⚠️  Too small, skipping`); continue; }
+            const {buf, contentType} = await downloadBinary(url);
+            if (buf.length < 100000) {
+                console.log(`    ⚠️  Too small, skipping`);
+                continue;
+            }
             await upload(buf, "assets2/desarrollos/alba-palm-beach/video.mp4", contentType.includes("video") ? contentType : "video/mp4");
             videoUploaded = true;
             break;
@@ -207,7 +217,7 @@ async function main() {
                         "export default project;",
                         `project.video = (\n    <iframe\n        width="100%"\n        height="100%"\n        src="https://www.youtube.com/embed/${ytId}?autoplay=0&controls=1&showinfo=0&rel=0"\n        title="Alba Palm Beach"\n        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"\n        allowFullScreen\n        style={{border: "none"}}\n    />\n);\nexport default project;`
                     );
-                    const { writeFileSync } = await import("fs");
+                    const {writeFileSync} = await import("fs");
                     writeFileSync(tsPath, src, "utf-8");
                     console.log(`    ✅  YouTube iframe added to AlbaPalmBeach.tsx`);
                 }
@@ -224,5 +234,8 @@ async function main() {
     console.log("\n🎉  Done!\n");
 }
 
-main().catch((e) => { console.error("Fatal:", e); process.exit(1); });
+main().catch((e) => {
+    console.error("Fatal:", e);
+    process.exit(1);
+});
 

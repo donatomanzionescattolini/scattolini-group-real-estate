@@ -106,7 +106,8 @@ npm run preview
 
 ### Importing Existing File-Based Content into Firestore
 
-If your existing `Area` and `Desarrollo` content still lives in `src/objects/**`, you can import that legacy content into Firestore from the admin panel.
+If your existing `Area` and `Desarrollo` content still lives in `src/objects/**`, you can import that legacy content
+into Firestore from the admin panel.
 
 1. Log in and open `/editor`
 2. At the top of the editor page, find the **Legacy content migration** panel
@@ -123,9 +124,11 @@ What this does:
 
 Important notes:
 
-- The migration is safe to re-run because it uses document IDs derived from the existing content and writes with merge semantics
+- The migration is safe to re-run because it uses document IDs derived from the existing content and writes with merge
+  semantics
 - Existing Firestore documents with the same IDs will be updated
-- Rich JSX-only fields from legacy objects are skipped or normalized during serialization so Firestore import does not fail
+- Rich JSX-only fields from legacy objects are skipped or normalized during serialization so Firestore import does not
+  fail
 
 ### Editing Areas
 
@@ -164,7 +167,8 @@ This repository already includes a `firestore.rules` file. The intended behavior
 - Public read access for `areas` and `desarrollos` so the website can render dynamic content
 - Authenticated write access for the admin editor and legacy migration tool
 
-If you are configuring rules manually in Firebase Console > Firestore Database > Rules, use the rules from this repository rather than the old fully-authenticated example.
+If you are configuring rules manually in Firebase Console > Firestore Database > Rules, use the rules from this
+repository rather than the old fully-authenticated example.
 
 Current project rules:
 
@@ -244,7 +248,8 @@ service cloud.firestore {
 3. Protected routes verify authentication
 4. Editor can import legacy file-based content into Firestore
 5. Editor changes are saved to Firestore
-6. Public site reads merged legacy-plus-Firestore content, with Firestore-backed areas and developments available dynamically
+6. Public site reads merged legacy-plus-Firestore content, with Firestore-backed areas and developments available
+   dynamically
 
 ## Next Steps
 

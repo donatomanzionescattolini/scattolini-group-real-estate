@@ -3,10 +3,10 @@
  * Fetches only the real gallery photos from albapalmbeach.com (jpg/jpeg only,
  * min 50 KB) and uploads them cleanly to S3, replacing all placeholders.
  */
-import { readFileSync, existsSync, writeFileSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand, DeleteObjectCommand, ListObjectsV2Command } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync, writeFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {DeleteObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -22,6 +22,7 @@ function loadDotEnv(p) {
         if (!process.env[key]) process.env[key] = val;
     }
 }
+
 loadDotEnv(resolve(root, ".env.local"));
 loadDotEnv(resolve(root, ".env"));
 
@@ -44,7 +45,7 @@ const FETCH_HEADERS = {
 
 async function fetchGalleryImages() {
     console.log("🌐  Fetching https://www.albapalmbeach.com/gallery …");
-    const res = await fetch("https://www.albapalmbeach.com/gallery", { headers: FETCH_HEADERS });
+    const res = await fetch("https://www.albapalmbeach.com/gallery", {headers: FETCH_HEADERS});
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
 
@@ -64,7 +65,7 @@ async function fetchGalleryImages() {
 
 async function downloadImage(url) {
     const res = await fetch(url, {
-        headers: { ...FETCH_HEADERS, "Accept": "image/jpeg,image/*,*/*" },
+        headers: {...FETCH_HEADERS, "Accept": "image/jpeg,image/*,*/*"},
         redirect: "follow",
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -75,15 +76,15 @@ async function downloadImage(url) {
 }
 
 async function uploadToS3(buf, key, contentType = "image/jpeg") {
-    await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: key, Body: buf, ContentType: contentType }));
+    await s3.send(new PutObjectCommand({Bucket: BUCKET, Key: key, Body: buf, ContentType: contentType}));
 }
 
 async function deleteOldGallery() {
     console.log("🗑️   Clearing old gallery images from S3…");
     const PREFIX = "assets2/desarrollos/alba-palm-beach/image-gallery/";
-    const listed = await s3.send(new ListObjectsV2Command({ Bucket: BUCKET, Prefix: PREFIX }));
+    const listed = await s3.send(new ListObjectsV2Command({Bucket: BUCKET, Prefix: PREFIX}));
     for (const obj of listed.Contents || []) {
-        await s3.send(new DeleteObjectCommand({ Bucket: BUCKET, Key: obj.Key }));
+        await s3.send(new DeleteObjectCommand({Bucket: BUCKET, Key: obj.Key}));
         console.log(`    Deleted: ${obj.Key.replace(PREFIX, "")}`);
     }
 }
@@ -120,7 +121,7 @@ async function main() {
             const buf = await downloadImage(url);
             await uploadToS3(buf, galleryKey);
             console.log(`✅  ${Math.round(buf.length / 1024)} KB`);
-            succeeded.push({ i, url, buf, key: galleryKey });
+            succeeded.push({i, url, buf, key: galleryKey});
         } catch (e) {
             console.log(`❌  ${e.message}`);
         }
@@ -154,5 +155,8 @@ async function main() {
     console.log(`    🌐  http://localhost:5173/desarrollos/alba-palm-beach\n`);
 }
 
-main().catch((e) => { console.error("Fatal:", e); process.exit(1); });
+main().catch((e) => {
+    console.error("Fatal:", e);
+    process.exit(1);
+});
 

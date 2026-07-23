@@ -21,10 +21,10 @@
  * Node.js 18+ required (native fetch).
  */
 
-import { readFileSync, existsSync } from "fs";
-import { resolve, dirname } from "path";
-import { fileURLToPath } from "url";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {existsSync, readFileSync} from "fs";
+import {dirname, resolve} from "path";
+import {fileURLToPath} from "url";
+import {PutObjectCommand, S3Client} from "@aws-sdk/client-s3";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dir, "..");
@@ -42,6 +42,7 @@ function loadDotEnv(path) {
         if (!process.env[key]) process.env[key] = val;
     }
 }
+
 loadDotEnv(resolve(root, ".env.local"));
 loadDotEnv(resolve(root, ".env"));
 
@@ -61,7 +62,7 @@ const s3 = new S3Client({
     credentials: {
         accessKeyId: ACCESS_KEY,
         secretAccessKey: SECRET_KEY,
-        ...(SESSION_TOKEN ? { sessionToken: SESSION_TOKEN } : {}),
+        ...(SESSION_TOKEN ? {sessionToken: SESSION_TOKEN} : {}),
     },
 });
 
@@ -76,7 +77,8 @@ async function resolveWikimediaUrl(fileTitle) {
             const imgUrl = page?.imageinfo?.[0]?.url;
             if (imgUrl) return imgUrl;
         }
-    } catch (_) { /* ignore */ }
+    } catch (_) { /* ignore */
+    }
     return null;
 }
 
@@ -138,8 +140,9 @@ async function tryDownload(urls) {
     for (const url of urls) {
         try {
             const buf = await download(url);
-            if (buf.length > 5000) return { buf, url };
-        } catch (_) { /* try next */ }
+            if (buf.length > 5000) return {buf, url};
+        } catch (_) { /* try next */
+        }
     }
     return null;
 }
@@ -178,14 +181,14 @@ async function main() {
     } else {
         // ── 2. WPB area S3 targets ───────────────────────────────────────────
         const areaTargets = [
-            { key: "assets2/areas/west-palm-beach/banner.jpg",     label: "area banner" },
-            { key: "assets2/areas/west-palm-beach/firstImage.jpg",  label: "area firstImage" },
-            { key: "assets2/areas/west-palm-beach/thumbnail.webp",  label: "area thumbnail" },
-            { key: "assets2/areas/west-palm-beach/carousel-1.jpg",  label: "carousel-1" },
-            { key: "assets2/areas/west-palm-beach/carousel-2.jpg",  label: "carousel-2" },
-            { key: "assets2/areas/west-palm-beach/carousel-3.jpg",  label: "carousel-3" },
-            { key: "assets2/areas/west-palm-beach/carousel-4.jpg",  label: "carousel-4" },
-            { key: "assets2/areas/west-palm-beach/carousel-5.jpg",  label: "carousel-5" },
+            {key: "assets2/areas/west-palm-beach/banner.jpg", label: "area banner"},
+            {key: "assets2/areas/west-palm-beach/firstImage.jpg", label: "area firstImage"},
+            {key: "assets2/areas/west-palm-beach/thumbnail.webp", label: "area thumbnail"},
+            {key: "assets2/areas/west-palm-beach/carousel-1.jpg", label: "carousel-1"},
+            {key: "assets2/areas/west-palm-beach/carousel-2.jpg", label: "carousel-2"},
+            {key: "assets2/areas/west-palm-beach/carousel-3.jpg", label: "carousel-3"},
+            {key: "assets2/areas/west-palm-beach/carousel-4.jpg", label: "carousel-4"},
+            {key: "assets2/areas/west-palm-beach/carousel-5.jpg", label: "carousel-5"},
         ];
 
         console.log("⬆️   Uploading West Palm Beach area images to S3…");
@@ -219,7 +222,9 @@ async function main() {
             const buf = await download(projectUrls[0]);
             await upload(buf, "assets2/desarrollos/alba-palm-beach/banner.jpg");
             console.log(`✅  (${Math.round(buf.length / 1024)} KB)`);
-        } catch (e) { console.log(`❌  ${e.message}`); }
+        } catch (e) {
+            console.log(`❌  ${e.message}`);
+        }
 
         // Project thumbnail inside area folder
         process.stdout.write("    alba-palm-beach.webp    ");
@@ -228,7 +233,9 @@ async function main() {
             const buf = await download(projectUrls[0]);
             await upload(buf, "assets2/areas/west-palm-beach/alba-palm-beach.webp", "image/webp");
             console.log(`✅  (${Math.round(buf.length / 1024)} KB)`);
-        } catch (e) { console.log(`❌  ${e.message}`); }
+        } catch (e) {
+            console.log(`❌  ${e.message}`);
+        }
 
         // Gallery: 8 images cycling through available URLs
         console.log("\n    Gallery images:");
@@ -240,7 +247,9 @@ async function main() {
                 const buf = await download(projectUrls[i % projectUrls.length]);
                 await upload(buf, key);
                 console.log(`✅  (${Math.round(buf.length / 1024)} KB)`);
-            } catch (e) { console.log(`❌  ${e.message}`); }
+            } catch (e) {
+                console.log(`❌  ${e.message}`);
+            }
         }
     }
 
@@ -254,5 +263,8 @@ async function main() {
     console.log(`    🌐 http://localhost:5173/desarrollos/alba-palm-beach\n`);
 }
 
-main().catch((err) => { console.error("Fatal:", err); process.exit(1); });
+main().catch((err) => {
+    console.error("Fatal:", err);
+    process.exit(1);
+});
 

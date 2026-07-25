@@ -181,6 +181,11 @@ function ProjectDetail({project}: { project: Project }) {
                                         <span>{t('projectDetail.status')}</span>
                                         <span className="font-medium text-cream">{statusLabels[project.status]}</span>
                                     </div>
+                                    <div className="flex items-center justify-between gap-4">
+                                        <span>{t('projectDetail.address')}</span>
+                                        <span
+                                            className="text-right font-medium text-cream">{project.address || `${project.areaName}, South Florida`}</span>
+                                    </div>
                                 </div>
                                 <InquiryForm compact theme="dark"
                                              defaultMessage={`${t('projectDetail.defaultMessage')} ${project.name}.`}

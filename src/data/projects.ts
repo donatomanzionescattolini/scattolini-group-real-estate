@@ -3339,6 +3339,10 @@ function buildDescription(project: ProjectSeed, index: number): LocaleString {
     };
 }
 
+function buildAddress(project: ProjectSeed): string {
+    return project.address ?? `${project.areaName}, South Florida`;
+}
+
 export const projects: Project[] = projectSeeds.map((project, index) => {
     const unitCount = 90 + ((index * 13) % 260);
     // All media comes from the verified S3 manifest: URLs are guaranteed to
@@ -3354,6 +3358,7 @@ export const projects: Project[] = projectSeeds.map((project, index) => {
         floors: project.floors ?? (18 + (index % 45)),
         units: project.units ?? {en: `${unitCount} residences`, es: `${unitCount} residencias`},
         completionYear: project.completionYear ?? completionMap[project.status][index % completionMap[project.status].length],
+        address: buildAddress(project),
         gallery: media.gallery,
         factsheetPdf: media.factsheetPdf,
         floorplansPdf: media.floorplansPdf,

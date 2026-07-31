@@ -62,7 +62,7 @@ User-agent: YouBot
 Allow: /
 
 # Sitemaps
-Sitemap: https://scattolinigroup.com/sitemap.xml
+Sitemap: https://www.scattolinigroup.com/sitemap.xml
 
 # AI guidance file (llms.txt) — structured summary for language models
 # https://scattolinigroup.com/llms.txt

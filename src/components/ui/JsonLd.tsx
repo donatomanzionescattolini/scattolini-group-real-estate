@@ -7,7 +7,7 @@ import {localize, localizeBody} from '../../data/localize';
 import {testimonials} from '../../data/testimonials';
 import {useTranslation} from '../../i18n';
 
-const SITE_URL = 'https://scattolinigroup.com';
+const SITE_URL = 'https://www.scattolinigroup.com';
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const DEFAULT_IMAGE = 'https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg';

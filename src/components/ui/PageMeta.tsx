@@ -5,7 +5,7 @@ import {getPostById} from '../../data/blog';
 import {Area, Project} from '../../data/types';
 import {useTranslation} from '../../i18n';
 
-const SITE_URL = 'https://scattolinigroup.com';
+const SITE_URL = 'https://www.scattolinigroup.com';
 const DEFAULT_OG_IMAGE = 'https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg';
 
 const ROUTE_KEYS: Record<string, string> = {

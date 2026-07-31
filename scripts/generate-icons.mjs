@@ -85,11 +85,13 @@ async function extractSymbol(src) {
         .toBuffer();
 }
 
+const symbol = await extractSymbol(logo);
 const goldLogo = await recolor(logo, GOLD);
-const creamLogo = await recolor(logo, CREAM);
+const goldSymbol = await recolor(symbol, GOLD);
+const creamSymbol = await recolor(symbol, CREAM);
 
 // ── Navbar mark (symbol only, transparent, original warm-brown) ──
-await write('public/brand/symbol.png', await extractSymbol(logo));
+await write('public/brand/symbol.png', symbol);
 
 // ── Capacitor native sources (@capacitor/assets reads these) ──
 await write('assets/icon.png', await compose({size: 1024, bg: NAVY, logo: goldLogo, scale: 0.66}));
@@ -97,11 +99,15 @@ await write('assets/splash.png', await compose({size: 2732, bg: NAVY, logo: gold
 await write('assets/splash-dark.png', await compose({size: 2732, bg: NAVY, logo: goldLogo, scale: 0.36}));
 
 // ── PWA web icons (referenced by the manifest) ──
-await write('public/pwa-192x192.png', await compose({size: 192, bg: NAVY, logo: goldLogo, scale: 0.66}));
-await write('public/pwa-512x512.png', await compose({size: 512, bg: NAVY, logo: goldLogo, scale: 0.66}));
+await write('public/pwa-192x192.png', await compose({size: 192, bg: NAVY, logo: goldSymbol, scale: 0.72}));
+await write('public/pwa-512x512.png', await compose({size: 512, bg: NAVY, logo: goldSymbol, scale: 0.72}));
 // Maskable: full navy bleed, logo inside the ~80% safe zone.
-await write('public/pwa-maskable-512x512.png', await compose({size: 512, bg: NAVY, logo: goldLogo, scale: 0.52}));
-await write('public/apple-touch-icon.png', await compose({size: 180, bg: NAVY, logo: goldLogo, scale: 0.66}));
-await write('public/favicon-32x32.png', await compose({size: 32, bg: NAVY, logo: creamLogo, scale: 0.78}));
+await write('public/pwa-maskable-512x512.png', await compose({size: 512, bg: NAVY, logo: goldSymbol, scale: 0.58}));
+await write('public/apple-touch-icon.png', await compose({size: 180, bg: NAVY, logo: goldSymbol, scale: 0.72}));
+await write('public/icon-192.png', await compose({size: 192, bg: NAVY, logo: goldSymbol, scale: 0.72}));
+await write('public/icon-512.png', await compose({size: 512, bg: NAVY, logo: goldSymbol, scale: 0.72}));
+await write('public/favicon-16x16.png', await compose({size: 16, bg: NAVY, logo: creamSymbol, scale: 0.78}));
+await write('public/favicon-32x32.png', await compose({size: 32, bg: NAVY, logo: creamSymbol, scale: 0.78}));
+await write('public/favicon-48x48.png', await compose({size: 48, bg: NAVY, logo: creamSymbol, scale: 0.78}));
 
 console.log('\nDone.');

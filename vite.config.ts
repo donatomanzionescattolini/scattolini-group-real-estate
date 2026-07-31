@@ -29,7 +29,15 @@ export default defineConfig({
         VitePWA({
             registerType: 'autoUpdate',
             injectRegister: 'auto',
-            includeAssets: ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png'],
+            includeAssets: [
+                'favicon.ico',
+                'favicon-16x16.png',
+                'favicon-32x32.png',
+                'favicon-48x48.png',
+                'apple-touch-icon.png',
+                'icon-192.png',
+                'icon-512.png',
+            ],
             manifest: {
                 name: 'Scattolini Group — South Florida Real Estate',
                 short_name: 'Scattolini',

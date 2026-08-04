@@ -3069,6 +3069,7 @@ const projectSeeds: ProjectSeed[] = [
         },
         type: 'luxury',
         status: 'pre-construction',
+        address: '955 N Railroad Avenue, Suite B, West Palm Beach, FL 33401',
         amenities: [
             {en: 'Rooftop resort pool, spa, and social areas', es: 'Piscina rooftop tipo resort, spa y areas sociales'},
             {

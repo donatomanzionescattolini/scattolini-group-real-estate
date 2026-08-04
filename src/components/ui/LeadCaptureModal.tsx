@@ -8,16 +8,58 @@ import {submitLead} from '../../lib/leadSubmit';
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
 const SESSION_KEY = 'sg-lead-modal-shown';
+const DISMISS_COOLDOWN_KEY = 'sg-lead-modal-dismiss-until';
+const SUBMIT_COOLDOWN_KEY = 'sg-lead-modal-submit-until';
+const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const SUBMIT_COOLDOWN_MS = 180 * 24 * 60 * 60 * 1000;
 
 const fieldClass =
     'w-full border border-navy/[0.15] bg-white px-4 py-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-gold focus:ring-1 focus:ring-gold';
+
+function getSuppressionExpiry(key: string): number {
+    try {
+        const storedValue = localStorage.getItem(key);
+        if (!storedValue) return 0;
+
+        const expiry = Number(storedValue);
+        if (!Number.isFinite(expiry) || expiry <= Date.now()) {
+            localStorage.removeItem(key);
+            return 0;
+        }
+
+        return expiry;
+    } catch {
+        return 0;
+    }
+}
+
+function setSuppressionExpiry(key: string, cooldownMs: number) {
+    try {
+        localStorage.setItem(key, String(Date.now() + cooldownMs));
+    } catch {
+        // Ignore storage failures; the popup will still fall back to session-only behavior.
+    }
+}
+
+function shouldSuppressLeadModal(): boolean {
+    try {
+        if (sessionStorage.getItem(SESSION_KEY)) return true;
+    } catch {
+        // Ignore storage failures and continue with the localStorage cooldowns.
+    }
+
+    const dismissUntil = getSuppressionExpiry(DISMISS_COOLDOWN_KEY);
+    const submitUntil = getSuppressionExpiry(SUBMIT_COOLDOWN_KEY);
+
+    return Math.max(dismissUntil, submitUntil) > Date.now();
+}
 
 export default function LeadCaptureModal() {
     const {t} = useTranslation();
     const {pathname} = useLocation();
     const isContactPage = pathname === '/contact';
 
-    const exitIntentTriggered = useExitIntent({enabled: !isContactPage});
+    const exitIntentTriggered = useExitIntent({enabled: !isContactPage, armDelay: 15000, touchDelay: 60000});
 
     const [open, setOpen] = useState(false);
     const [name, setName] = useState('');
@@ -26,9 +68,13 @@ export default function LeadCaptureModal() {
 
     useEffect(() => {
         if (!exitIntentTriggered || isContactPage) return;
-        if (sessionStorage.getItem(SESSION_KEY)) return;
+        if (shouldSuppressLeadModal()) return;
 
-        sessionStorage.setItem(SESSION_KEY, '1');
+        try {
+            sessionStorage.setItem(SESSION_KEY, '1');
+        } catch {
+            // Ignore storage failures; the localStorage cooldowns still do the important work.
+        }
         setOpen(true);
     }, [exitIntentTriggered, isContactPage]);
 
@@ -36,7 +82,10 @@ export default function LeadCaptureModal() {
         if (!open) return;
 
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') setOpen(false);
+            if (event.key === 'Escape') {
+                setSuppressionExpiry(DISMISS_COOLDOWN_KEY, DISMISS_COOLDOWN_MS);
+                setOpen(false);
+            }
         };
 
         document.addEventListener('keydown', handleKeyDown);
@@ -54,6 +103,11 @@ export default function LeadCaptureModal() {
 
     const isSubmitting = submitState === 'sending';
 
+    const handleDismiss = () => {
+        setSuppressionExpiry(DISMISS_COOLDOWN_KEY, DISMISS_COOLDOWN_MS);
+        setOpen(false);
+    };
+
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setSubmitState('sending');
@@ -64,6 +118,7 @@ export default function LeadCaptureModal() {
                 fromName: name,
                 fields: {name, email, message: 'Requested personalized property recommendations (exit-intent).'},
             });
+            setSuppressionExpiry(SUBMIT_COOLDOWN_KEY, SUBMIT_COOLDOWN_MS);
             setSubmitState('success');
         } catch {
             setSubmitState('error');
@@ -74,7 +129,7 @@ export default function LeadCaptureModal() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div
                 className="modal-overlay absolute inset-0 bg-[rgba(15,27,26,0.6)]"
-                onClick={() => setOpen(false)}
+                onClick={handleDismiss}
                 aria-hidden="true"
             />
             <div
@@ -85,7 +140,7 @@ export default function LeadCaptureModal() {
             >
                 <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={handleDismiss}
                     aria-label={t('leadModal.close')}
                     className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-navy transition hover:bg-navy/[0.06] hover:text-gold"
                 >
@@ -133,7 +188,7 @@ export default function LeadCaptureModal() {
 
                         <button
                             type="button"
-                            onClick={() => setOpen(false)}
+                            onClick={handleDismiss}
                             className="mt-4 w-full text-center text-xs uppercase tracking-editorial text-navy/[0.5] transition hover:text-gold"
                         >
                             {t('leadModal.dismiss')}

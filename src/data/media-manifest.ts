@@ -3740,7 +3740,7 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (7).jpg"
     ]
   },
-  "rosee": {
+  "rose-wynwood": {
     "banner": "banner.jpg",
     "gallery": [
       "image (1).jpg",
@@ -3770,15 +3770,6 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (25).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf",
-    "video": "video.mp4"
-  },
-  "rosee-wynwood": {
-    "banner": "banner.jpg",
-    "gallery": [
-      "image (1).jpg"
-    ],
-    "factsheetPdf": "brochure.pdf",
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
@@ -6347,6 +6338,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "carousel-15.webp"
     ],
     "projectThumbs": {
+      "Designer": "Designer.png",
       "envy-residence": "envy-residence.webp",
       "ocean-580": "ocean-580.webp",
       "p": "p.webp",
@@ -6529,7 +6521,7 @@ export const areaMedia: Record<string, AreaMediaEntry> = {
       "cloud-one-residences": "cloud-one-residences.webp",
       "frida-kahlo-wynwood": "frida-kahlo-wynwood.webp",
       "nomad-residences": "nomad-residences.webp",
-      "rosee": "rosee.webp"
+      "rose-wynwood": "rose-wynwood.webp"
     }
   }
 };

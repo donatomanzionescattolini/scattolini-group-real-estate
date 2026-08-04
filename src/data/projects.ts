@@ -152,6 +152,7 @@ const projectSeeds: ProjectSeed[] = [
         areaId: 'brickell',
         areaName: 'Brickell',
         tagline: {en: 'French artistry on the Miami River', es: 'Arte francés sobre el Miami River'},
+        address: '444 Brickell Avenue, Miami, FL 33131',
         priceFrom: '$2.4M',
         type: 'branded',
         status: 'under-construction',
@@ -192,6 +193,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Solar-powered skyline living for a new era',
             es: 'Vida en el horizonte con energía solar para una nueva era'
         },
+        address: '1428 Brickell Avenue, Miami, FL 33131',
         priceFrom: '$2.1M',
         type: 'luxury',
         status: 'under-construction'
@@ -399,6 +401,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'A sculptural landmark reimagining South Beach luxury',
             es: 'Un hito escultórico que reimagina el lujo de South Beach'
         },
+        address: '501 West Avenue, Miami Beach, FL 33139',
         priceFrom: '$1.7M',
         type: 'luxury',
         status: 'under-construction',
@@ -591,6 +594,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Automotive-inspired design at the edge of Biscayne Bay',
             es: 'Diseño inspirado en el automovilismo al borde de la Bahía de Biscayne'
         },
+        address: '300 Biscayne Boulevard Way, Miami, FL 33131',
         priceFrom: '$2.8M',
         type: 'branded',
         status: 'completed'
@@ -722,6 +726,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Wellness-centric ownership in a serene enclave',
             es: 'Propiedad centrada en el bienestar en un sereno enclave'
         },
+        address: '1177 96th Street, Bay Harbor Islands, FL 33154',
         priceFrom: '$1.55M',
         type: 'luxury',
         status: 'under-construction'
@@ -893,6 +898,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'A fully realized oceanfront classic for legacy ownership',
             es: 'Un clásico frente al mar plenamente realizado para una propiedad de legado'
         },
+        address: '17749 Collins Avenue, Sunny Isles Beach, FL 33160',
         priceFrom: '$6.9M',
         type: 'branded',
         status: 'completed'
@@ -2126,7 +2132,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Seventeen Gables is a boutique building of 120 one-, two-, and three-bedroom residences at Alhambra and Douglas, within walking distance of downtown Coral Gables dining and shopping. Residents enjoy a 24-hour concierge, pool, gym, sauna, co-work space, yoga lawn and more, with assigned parking and valet. Estimated completion Q1 2028.',
             es: 'Seventeen Gables es un edificio boutique de 120 residencias de una, dos y tres habitaciones en Alhambra y Douglas, a poca distancia a pie de los restaurantes y tiendas del centro de Coral Gables. Los residentes disfrutan de conserjería 24 horas, piscina, gimnasio, sauna, espacio de co-working, jardín de yoga y más, con estacionamiento asignado y valet. Finalización estimada: primer trimestre de 2028.',
         },
-        address: 'Alhambra Circle & Douglas Road, Coral Gables, FL',
+        address: 'Alhambra Circle & S Douglas Road, Coral Gables, FL 33134',
         units: {en: '120 residences', es: '120 residencias'},
         completionYear: '2028',
         priceFrom: '$635K',
@@ -2279,6 +2285,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Alana Bay Harbor Islands in Bay Harbor Islands',
             es: 'Alana Bay Harbor Islands en Bay Harbor Islands'
         },
+        address: '9901 West Bay Harbor Drive, Bay Harbor Islands, FL 33154',
         priceFrom: '$1.3M',
         type: 'luxury',
         status: 'under-construction'
@@ -2544,6 +2551,7 @@ const projectSeeds: ProjectSeed[] = [
         areaId: 'bay-harbor',
         areaName: 'Bay Harbor Islands',
         tagline: {en: 'La Baia South in Bay Harbor Islands', es: 'La Baia South en Bay Harbor Islands'},
+        address: '9201 East Bay Harbor Drive, Bay Harbor Islands, FL 33154',
         priceFrom: '$2.2M',
         type: 'luxury',
         status: 'under-construction'
@@ -2895,7 +2903,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Salato Residences at 305 Briny Avenue is a completed oceanfront condominium by U.S. Development, with architecture by Randall Stofft Architects and interiors by Steven G. The 40-residence collection focuses on larger floor plans, deep terraces, and an intimate amenity program built around the pool deck, spa, owners lounge, and service-rich resort living directly on the beach.',
             es: 'Salato Residences en 305 Briny Avenue es un condominio oceanfront completado por U.S. Development, con arquitectura de Randall Stofft Architects e interiores de Steven G. La coleccion de 40 residencias se enfoca en planos amplios, terrazas profundas y un programa intimo de amenidades alrededor de la terraza de piscina, spa, owners lounge y una vida tipo resort con servicio directamente sobre la playa.',
         },
-        address: '305 Briny Ave, Pompano Beach, FL',
+        address: '305 Briny Ave, Pompano Beach, FL 33062',
         units: {en: '40 residences including 6 penthouses', es: '40 residencias incluyendo 6 penthouses'},
         completionYear: '2026',
         priceFrom: '$2.0M',
@@ -2940,8 +2948,8 @@ const projectSeeds: ProjectSeed[] = [
         ],
     },
     {
-        id: 'rosee',
-        name: 'Rosee Wynwood',
+        id: 'rose-wynwood',
+        name: 'Rose Wynwood',
         areaId: 'wynwood',
         areaName: 'Wynwood',
         tagline: {
@@ -2949,10 +2957,10 @@ const projectSeeds: ProjectSeed[] = [
             es: 'Una direccion de diseno en Wynwood que mezcla residencias, retail y amenidades activas'
         },
         description: {
-            en: 'Rosee Wynwood is a six-story mixed-use project associated with Norwyn Development and Charles Benson, pairing 140 residences with retail frontage and lifestyle amenities in the creative core of Wynwood. The concept leans into European-inspired design, urban walkability, and a younger amenity mix built around recreation, rooftop leisure, and neighborhood connectivity.',
-            es: 'Rosee Wynwood es un proyecto mixto de seis pisos asociado a Norwyn Development y Charles Benson, que combina 140 residencias con espacios retail y amenidades de estilo de vida en el nucleo creativo de Wynwood. El concepto se apoya en un diseno de inspiracion europea, caminabilidad urbana y una mezcla de amenidades mas joven centrada en recreacion, rooftop leisure y conexion con el vecindario.',
+            en: 'Rose Wynwood is a six-story mixed-use project associated with Norwyn Development and Charles Benson, pairing 140 residences with retail frontage and lifestyle amenities in the creative core of Wynwood. The concept leans into European-inspired design, urban walkability, and a younger amenity mix built around recreation, rooftop leisure, and neighborhood connectivity.',
+            es: 'Rose Wynwood es un proyecto mixto de seis pisos asociado a Norwyn Development y Charles Benson, que combina 140 residencias con espacios retail y amenidades de estilo de vida en el nucleo creativo de Wynwood. El concepto se apoya en un diseno de inspiracion europea, caminabilidad urbana y una mezcla de amenidades mas joven centrada en recreacion, rooftop leisure y conexion con el vecindario.',
         },
-        address: '3223 NW 5th Ave, Miami, FL',
+        address: '3223 NW 5th Ave, Miami, FL 33127',
         floors: 6,
         units: {en: '140 residences', es: '140 residencias'},
         completionYear: '2027',
@@ -3109,7 +3117,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Olara brings a large-scale waterfront vision to 1919 N Flagler Drive in West Palm Beach from Savanna, with architecture by Arquitectonica and interiors by Gabellini Sheppard. The 28-story, 275-residence tower blends marina access, expansive wellness programming, branded culinary cachet, and a broad unit mix designed for buyers seeking newer Palm Beach-area luxury without sacrificing amenity depth.',
             es: 'Olara lleva una vision waterfront de gran escala a 1919 N Flagler Drive en West Palm Beach por parte de Savanna, con arquitectura de Arquitectonica e interiores de Gabellini Sheppard. La torre de 28 pisos y 275 residencias combina acceso a marina, una oferta amplia de bienestar, respaldo culinario de marca y una mezcla variada de unidades para compradores que buscan lujo nuevo en el area de Palm Beach sin renunciar a amenidades profundas.',
         },
-        address: '1919 N Flagler Dr, West Palm Beach, FL',
+        address: '1919 N Flagler Dr, West Palm Beach, FL 33407',
         floors: 28,
         units: {en: '275 residences', es: '275 residencias'},
         completionYear: '2028',
@@ -3167,7 +3175,7 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Sage Intracoastal Residences is a boutique Fort Lauderdale tower by PMG with FSMY architecture and BAMO interiors at 900 Intracoastal Drive. With only 44 residences and a construction timeline already underway, the project leans into privacy, water views protected by Bonnet House, and a wellness-first lifestyle centered on spa, movement, cabanas, and hospitality-grade resident service.',
             es: 'Sage Intracoastal Residences es una torre boutique en Fort Lauderdale de PMG con arquitectura de FSMY e interiores de BAMO en 900 Intracoastal Drive. Con solo 44 residencias y construccion ya en marcha, el proyecto apuesta por privacidad, vistas al agua protegidas por Bonnet House y un estilo de vida wellness-first centrado en spa, movimiento, cabanas y servicio residencial de nivel hospitalidad.',
         },
-        address: '900 Intracoastal Drive, Fort Lauderdale, FL',
+        address: '900 Intracoastal Drive, Fort Lauderdale, FL 33304',
         floors: 28,
         units: {en: '44 residences', es: '44 residencias'},
         completionYear: '2027',
@@ -3340,7 +3348,7 @@ function buildDescription(project: ProjectSeed, index: number): LocaleString {
 }
 
 function buildAddress(project: ProjectSeed): string {
-    return project.address ?? `${project.areaName}, South Florida`;
+    return project.address ?? '';
 }
 
 export const projects: Project[] = projectSeeds.map((project, index) => {

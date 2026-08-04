@@ -1,5 +1,6 @@
-import {ChevronLeft, ChevronRight, X} from 'lucide-react';
+import {ChevronLeft, ChevronRight, LayoutGrid, X} from 'lucide-react';
 import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useTranslation} from '../../i18n';
 
 interface ImageGalleryProps {
     images: string[];
@@ -8,7 +9,9 @@ interface ImageGalleryProps {
 
 
 export default function ImageGallery({images: sourceImages, alt}: ImageGalleryProps) {
+    const {t} = useTranslation();
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const [isOverviewOpen, setIsOverviewOpen] = useState(false);
     // Images that fail to load at runtime are dropped so the layout re-flows
     // instead of showing a broken/empty tile.
     const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
@@ -27,9 +30,12 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
     const next = useCallback(() => setLightboxIndex((i) => (i !== null ? (i + 1) % images.length : null)), [images.length]);
 
     useEffect(() => {
-        if (lightboxIndex === null) return;
+        if (lightboxIndex === null && !isOverviewOpen) return;
         const handler = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') close();
+            if (e.key === 'Escape') {
+                close();
+                setIsOverviewOpen(false);
+            }
             if (e.key === 'ArrowLeft') prev();
             if (e.key === 'ArrowRight') next();
         };
@@ -41,7 +47,7 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
             document.documentElement.style.overflow = '';
             document.body.style.overflow = '';
         };
-    }, [lightboxIndex, close, prev, next]);
+    }, [lightboxIndex, isOverviewOpen, close, prev, next]);
 
     if (!images.length) return null;
 
@@ -70,7 +76,13 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
             key={src}
             type="button"
             className={`group relative cursor-pointer overflow-hidden ${tileClass(i)}`}
-            onClick={() => setLightboxIndex(i)}
+            onClick={() => {
+                if (i === visible.length - 1 && remaining > 0) {
+                    setIsOverviewOpen(true);
+                } else {
+                    setLightboxIndex(i);
+                }
+            }}
         >
             <img
                 src={src}
@@ -91,15 +103,81 @@ export default function ImageGallery({images: sourceImages, alt}: ImageGalleryPr
 
     return (
         <>
-            <div className={`grid ${gridClass} gap-1.5 overflow-hidden rounded-lg`} style={{height: 420}}>
-                {visible.map((src, i) => galleryImg(src, i))}
+            <div className="relative group/gallery">
+                <div className={`grid ${gridClass} gap-1.5 overflow-hidden rounded-lg`} style={{height: 420}}>
+                    {visible.map((src, i) => galleryImg(src, i))}
+                </div>
+
+                {images.length > 2 && (
+                    <button
+                        type="button"
+                        onClick={() => setIsOverviewOpen(true)}
+                        className="absolute bottom-4 right-4 z-10 flex items-center gap-2 rounded-md bg-white px-3.5 py-2 text-xs font-bold uppercase tracking-editorial text-navy shadow-soft transition hover:bg-gold hover:text-white"
+                    >
+                        <LayoutGrid size={14}/>
+                        {t('projectDetail.viewAllPhotos')}
+                    </button>
+                )}
             </div>
+
+            {/* Overview Grid Modal */}
+            {isOverviewOpen && (
+                <div className="fixed inset-0 z-[60] flex flex-col bg-section-bg overflow-hidden">
+                    <div
+                        className="sticky top-0 z-10 flex items-center justify-between border-b border-navy/10 bg-section-bg px-6 py-4">
+                        <h3 className="text-xs font-bold uppercase tracking-editorial text-navy">{t('projectDetail.photoGallery')}</h3>
+                        <button
+                            type="button"
+                            onClick={() => setIsOverviewOpen(false)}
+                            className="rounded-full bg-navy/5 p-2 text-navy transition hover:bg-navy/10"
+                        >
+                            <X size={20}/>
+                        </button>
+                    </div>
+                    <div className="flex-1 overflow-y-auto site-container py-12">
+                        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                            {images.map((src, i) => (
+                                <button
+                                    key={`${src}-${i}`}
+                                    type="button"
+                                    className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg bg-navy/5"
+                                    onClick={() => {
+                                        setLightboxIndex(i);
+                                        setIsOverviewOpen(false);
+                                    }}
+                                >
+                                    <img
+                                        src={src}
+                                        alt={`${alt} ${i + 1}`}
+                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        loading="lazy"
+                                        onError={() => markFailed(src)}
+                                    />
+                                    <div className="absolute inset-0 bg-navy/0 transition-colors group-hover:bg-navy/10" />
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Lightbox overlay */}
             {lightboxIndex !== null && images[lightboxIndex] !== undefined && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.92)]"
                      onClick={close}>
-                    <div className="absolute right-4 top-4 z-10">
+                    <div className="absolute right-4 top-4 z-10 flex gap-2">
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                close();
+                                setIsOverviewOpen(true);
+                            }}
+                            className="rounded-full bg-white/[0.12] p-2 text-cream transition hover:bg-white/[0.24]"
+                            title={t('projectDetail.photoGallery')}
+                        >
+                            <LayoutGrid size={22}/>
+                        </button>
                         <button type="button" onClick={close}
                                 className="rounded-full bg-white/[0.12] p-2 text-cream transition hover:bg-white/[0.24]">
                             <X size={22}/>

@@ -1192,12 +1192,37 @@ const projectSeeds: ProjectSeed[] = [
         areaId: 'pompano-beach',
         areaName: 'Pompano Beach',
         tagline: {
-            en: 'Contemporary coastal residences with striking water views',
-            es: 'Residencias costeras contemporáneas con impactantes vistas al agua'
+            en: 'Completed marina-side residences with flexible one-month rentals',
+            es: 'Residencias terminadas junto a la marina con rentas flexibles desde un mes'
         },
-        priceFrom: '$995K',
+        description: {
+            en: 'Envy Residences Pompano Beach is a completed waterfront community designed around real day-to-day livability and immediate ownership use. The project blends contemporary interiors, marina access, and a full resort-style amenity experience in a less congested coastal setting with convenient links to Fort Lauderdale, I-95, and Miami.',
+            es: 'Envy Residences Pompano Beach es una comunidad frente al agua ya terminada, pensada para una vida diaria funcional y uso inmediato por parte del propietario. El proyecto combina interiores contemporaneos, acceso a marina privada y una experiencia completa de amenidades tipo resort en una zona costera menos congestionada y con conectividad conveniente a Fort Lauderdale, I-95 y Miami.',
+        },
+        units: {
+            en: 'Studios to 3-bedroom residences',
+            es: 'Residencias desde estudios hasta 3 habitaciones',
+        },
+        completionYear: 'Now',
+        priceFrom: '$276K',
         type: 'luxury',
-        status: 'under-construction'
+        status: 'completed',
+        amenities: [
+            {en: 'Resort-style pool deck with jacuzzi and cabana zones', es: 'Deck de piscina estilo resort con jacuzzi y zonas de cabanas'},
+            {en: 'Private marina with slips for boats up to 35 feet', es: 'Marina privada con slips para embarcaciones de hasta 35 pies'},
+            {en: 'Two-level wellness center with strength, yoga, and cardio areas', es: 'Centro wellness de dos niveles con areas de fuerza, yoga y cardio'},
+            {en: 'Outdoor social amenities including mini golf, giant chess, and ping pong', es: 'Amenidades sociales al aire libre como mini golf, ajedrez gigante y ping pong'},
+            {en: 'Open-air cinema terrace and resident gathering spaces', es: 'Terraza de cine al aire libre y espacios de reunion para residentes'},
+            {en: 'Pet spa and dog park with obstacle course', es: 'Pet spa y parque para perros con circuito de obstaculos'},
+        ],
+        features: [
+            {en: 'Completed, fully operational building with immediate move-in availability', es: 'Edificio terminado y totalmente operativo con disponibilidad inmediata'},
+            {en: 'Impact-resistant UV-protected windows and select floor-to-ceiling glazing', es: 'Ventanas de impacto con proteccion UV y, en unidades selectas, vidrio de piso a techo'},
+            {en: 'Contemporary kitchens with wood cabinetry, Corian countertops, and Samsung Energy Star appliances', es: 'Cocinas contemporaneas con gabinetes de madera, topes Corian y electrodomesticos Samsung Energy Star'},
+            {en: 'Master baths with marble tile and frameless shower enclosures', es: 'Banos principales con revestimiento en marmol y duchas con cerramientos sin marco'},
+            {en: 'ButterflyMX smartphone guest access, secure package lockers, and EV charging stations', es: 'Acceso de invitados por smartphone con ButterflyMX, lockers seguros para paquetes y estaciones de carga EV'},
+            {en: 'Flexible rental policy from one month with fully funded reserves', es: 'Politica de renta flexible desde un mes con reservas totalmente financiadas'},
+        ],
     },
     {
         id: 'kempinski-residences',

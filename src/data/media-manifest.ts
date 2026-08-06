@@ -1790,7 +1790,8 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
       "image (51).jpg"
     ],
     "factsheetPdf": "hoja.pdf",
-    "floorplansPdf": "planos.pdf"
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
   },
   "erth": {
     "banner": "banner.jpg",

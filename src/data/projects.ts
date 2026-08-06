@@ -3025,57 +3025,6 @@ const projectSeeds: ProjectSeed[] = [
         ],
     },
     {
-        id: 'spectre',
-        name: 'Spectre Miami',
-        areaId: 'edgewater',
-        areaName: 'Edgewater',
-        tagline: {
-            en: 'Architecture, silence, and waterfront luxury converge in Edgewater',
-            es: 'Arquitectura, silencio y lujo frente al agua convergen en Edgewater'
-        },
-        description: {
-            en: 'Spectre Miami is a 32-story Edgewater tower by Martinez Developments with architecture and interiors by Kobi Karp. The 138-residence concept emphasizes sculptural design, private-garage living, curated wellness and social spaces, and a quieter, more design-driven interpretation of waterfront luxury just north of Downtown and beside the creative energy of Wynwood.',
-            es: 'Spectre Miami es una torre de 32 pisos en Edgewater de Martinez Developments con arquitectura e interiores de Kobi Karp. El concepto de 138 residencias enfatiza un diseno escultorico, estilo de vida con garages privados, espacios curados de bienestar y socializacion, y una interpretacion mas silenciosa y enfocada en el diseno del lujo frente al agua al norte de Downtown y junto a la energia creativa de Wynwood.',
-        },
-        address: '2731 NE 2nd Ave, Miami, FL 33137',
-        floors: 32,
-        units: {en: '138 residences', es: '138 residencias'},
-        completionYear: '2028',
-        type: 'luxury',
-        status: 'pre-construction',
-        amenities: [
-            {en: 'Resort pool and wellness deck', es: 'Piscina resort y wellness deck'},
-            {en: 'Skyline Studio fitness center', es: 'Gimnasio Skyline Studio'},
-            {en: 'Sunset Lounge glass pavilion', es: 'Pabellon Sunset Lounge de vidrio'},
-            {en: 'Work lounge and social club spaces', es: 'Work lounge y espacios de club social'},
-            {
-                en: 'Private beach club access and signature restaurant',
-                es: 'Acceso a beach club privado y restaurante emblematico'
-            },
-            {en: 'Padel and pickleball Signature Court', es: 'Signature Court de padel y pickleball'},
-        ],
-        features: [
-            {en: 'Private enclosed garages', es: 'Garages privados cerrados'},
-            {en: 'Curved balconies and floor-to-ceiling glass', es: 'Balcones curvos y vidrio de piso a techo'},
-            {
-                en: 'Approximate 11-foot cove-lit tray ceilings',
-                es: 'Techos de aproximadamente 11 pies con iluminacion indirecta'
-            },
-            {
-                en: 'Walnut, travertine, and veined-stone finish palette',
-                es: 'Paleta de acabados en nogal, travertino y piedra veteada'
-            },
-            {
-                en: 'Freestanding stone baths and brass detailing',
-                es: 'Tinas independientes de piedra y detalles en laton'
-            },
-            {
-                en: 'Design-led residences with strong bay and skyline orientation',
-                es: 'Residencias guiadas por el diseno con orientacion a la bahia y al skyline'
-            },
-        ],
-    },
-    {
         id: 'nora-house',
         name: 'Nora House',
         areaId: 'west-palm-beach',

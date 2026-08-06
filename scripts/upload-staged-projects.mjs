@@ -38,7 +38,6 @@ const PROJECTS = [
     {id: 'waldorf-astoria-pompano-beach', areaId: 'pompano-beach'},
     {id: 'salato', areaId: 'pompano-beach'},
     {id: 'rose-wynwood', areaId: 'wynwood'},
-    {id: 'spectre', areaId: 'edgewater'},
     {id: 'nora-house', areaId: 'west-palm-beach'},
     {id: 'olara', areaId: 'west-palm-beach'},
     {id: 'sage-intracoastal', areaId: 'ft-lauderdale'},

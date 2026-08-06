@@ -68,6 +68,7 @@ const CONTENT_STORAGE_KEY = 'scattolini-admin-content-v1';
 const AUTH_STORAGE_KEY = 'scattolini-admin-auth-v1';
 const ADMIN_EMAIL = (import.meta.env.VITE_ADMIN_EMAIL as string | undefined) ?? 'admin@scattolinigroup.com';
 const ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD as string | undefined) ?? 'admin123!';
+const HIDDEN_PROJECT_IDS = new Set(['spectre']);
 
 const AdminContext = createContext<AdminContextValue | null>(null);
 
@@ -89,6 +90,7 @@ function computeAreaProjectCounts(areas: AdminArea[], projects: AdminProject[]):
 function sanitizeContent(snapshot: AdminContentSnapshot): AdminContentSnapshot {
     const areaIds = new Set(snapshot.areas.map((area) => area.id));
     const projects = snapshot.projects
+        .filter((project) => !HIDDEN_PROJECT_IDS.has(project.id))
         .filter((project) => areaIds.size === 0 || areaIds.has(project.areaId))
         .map((project) => {
             const areaMatch = snapshot.areas.find((area) => area.id === project.areaId);

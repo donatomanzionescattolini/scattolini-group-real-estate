@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {useLocation, useParams} from 'react-router-dom';
+import {matchPath, useLocation} from 'react-router-dom';
 import {useAdminContent} from '../../admin/AdminContext';
 import {getPostById} from '../../data/blog';
 import {Area, Project} from '../../data/types';
@@ -28,6 +28,14 @@ function resolveSeoKey(pathname: string): string {
 
 function isKnownPath(pathname: string): boolean {
     return resolveSeoKey(pathname) !== 'seo.notFound';
+}
+
+function resolveRouteParams(pathname: string): Record<string, string | undefined> {
+    return {
+        projectId: matchPath('/projects/:projectId', pathname)?.params.projectId,
+        areaId: matchPath('/areas/:areaId', pathname)?.params.areaId,
+        postId: matchPath('/blog/:postId', pathname)?.params.postId,
+    };
 }
 
 function resolveDynamicTitle(
@@ -97,9 +105,9 @@ function setLinkTag(rel: string, hreflang: string, href: string) {
 
 export default function PageMeta() {
     const {pathname} = useLocation();
-    const params = useParams();
     const {lang, t} = useTranslation();
     const {areas, projects} = useAdminContent();
+    const params = resolveRouteParams(pathname);
 
     useEffect(() => {
         document.documentElement.lang = lang;

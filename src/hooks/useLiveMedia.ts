@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {hasCuratedMediaOverride} from '../data/media';
 import type {Area, Project} from '../data/types';
 
 /**
@@ -107,6 +108,10 @@ export function useLiveProjectMedia(project: Project): LiveProjectMedia {
             factsheetPdf: project.factsheetPdf ?? '',
             floorplansPdf: project.floorplansPdf ?? '',
         });
+
+        // Projects whose bucket media was rejected keep exactly the curated set:
+        // probing S3 here would hand back the imagery the override removed.
+        if (hasCuratedMediaOverride(project.id)) return;
 
         const controller = new AbortController();
         const {signal} = controller;

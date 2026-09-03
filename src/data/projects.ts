@@ -1843,13 +1843,84 @@ const projectSeeds: ProjectSeed[] = [
     },
     {
         id: 'nobe-parc-residences',
-        name: 'Nobe Parc Residences',
+        name: 'NoBe Parc',
         areaId: 'north-beach',
         areaName: 'North Beach',
-        tagline: {en: 'Nobe Parc Residences in North Beach', es: 'Nobe Parc Residences en North Beach'},
-        priceFrom: '$550K',
-        type: 'luxury',
-        status: 'pre-construction'
+        tagline: {
+            en: 'Wellness-led North Beach living, furnished and free of rental restrictions',
+            es: 'Vida en North Beach centrada en el bienestar, amueblada y sin restricciones de renta'
+        },
+        description: {
+            en: 'NoBe Parc brings a wellness-oriented residential address to North Beach, on 72nd and Abbott Avenue a few blocks from the sand. The 14-story building holds 232 residences, from studios to 3 Bed + Den layouts, each delivered furnished by Crate & Barrel and paired with beach club access. There are no rental restrictions, so owners are free to use the residence themselves, rent it short-term, or do both. Robert Finvarb Companies is developing the project with architecture by Arquitectonica; pricing starts in the $580s and the deposit structure runs 20% at contract, 10% at groundbreaking in Q1 2027, 10% at top-off in Q3 2028, and the 60% balance at closing in Q2 2029.',
+            es: 'NoBe Parc trae a North Beach una dirección residencial enfocada en el bienestar, en la 72 y Abbott Avenue, a pocas cuadras de la arena. El edificio de 14 pisos alberga 232 residencias, desde estudios hasta distribuciones de 3 habitaciones más den, todas entregadas amuebladas por Crate & Barrel y con acceso a club de playa. No hay restricciones de renta, de modo que el propietario puede habitar la residencia, rentarla a corto plazo o ambas cosas. Robert Finvarb Companies desarrolla el proyecto con arquitectura de Arquitectonica; los precios comienzan desde los $580 mil y la estructura de depósitos es de 20% al contrato, 10% al inicio de obra en el primer trimestre de 2027, 10% al top-off en el tercer trimestre de 2028 y el 60% restante al cierre en el segundo trimestre de 2029.',
+        },
+        address: '7140 Abbott Avenue, Miami Beach, FL 33141',
+        floors: 14,
+        units: {
+            en: '232 residences, studios to 3 Bed + Den',
+            es: '232 residencias, de estudios a 3 habitaciones + den'
+        },
+        completionYear: '2029',
+        priceFrom: '$580K',
+        type: 'resort',
+        status: 'pre-construction',
+        featured: true,
+        amenities: [
+            {en: 'Private beach club access', es: 'Acceso a club de playa privado'},
+            {
+                en: 'Resort-style pool deck with cabanas and sun terrace',
+                es: 'Terraza de piscina estilo resort con cabanas y solárium'
+            },
+            {
+                en: 'Wellness floor with sauna, steam room and cold plunge',
+                es: 'Piso de bienestar con sauna, baño de vapor e inmersión fría'
+            },
+            {en: 'Fitness center and rooftop yoga deck', es: 'Gimnasio y terraza de yoga en la azotea'},
+            {
+                en: 'Rooftop sunset lounge and social lawn',
+                es: 'Sunset lounge y jardín social en la azotea'
+            },
+            {en: 'Club room and co-working lounge', es: 'Club room y salón de co-working'},
+            {
+                en: 'No rental restrictions — short-term rentals permitted',
+                es: 'Sin restricciones de renta: se permiten rentas de corto plazo'
+            },
+        ],
+        features: [
+            {
+                en: 'Delivered fully furnished by Crate & Barrel',
+                es: 'Entregadas totalmente amuebladas por Crate & Barrel'
+            },
+            {
+                en: 'Studios through 3 Bed + Den layouts, each with a private terrace',
+                es: 'Distribuciones de estudio a 3 habitaciones + den, cada una con terraza privada'
+            },
+            {en: 'Architecture by Arquitectonica', es: 'Arquitectura de Arquitectonica'},
+            {
+                en: 'Developed by Robert Finvarb Companies',
+                es: 'Desarrollado por Robert Finvarb Companies'
+            },
+            {
+                en: 'Walkable to the beach, the boardwalk and Ocean Terrace Park',
+                es: 'A poca distancia caminando de la playa, el boardwalk y Ocean Terrace Park'
+            },
+            {
+                en: 'Deposit structure: 20% contract, 10% groundbreaking, 10% top-off, 60% closing',
+                es: 'Estructura de depósitos: 20% contrato, 10% inicio de obra, 10% top-off, 60% cierre'
+            },
+        ],
+        image: '/images/projects/nobe-parc/01-aerial.jpg',
+        thumbnail: '/images/projects/nobe-parc/thumbnail.webp',
+        gallery: [
+            '/images/projects/nobe-parc/01-aerial.jpg',
+            '/images/projects/nobe-parc/02-ocean-terraces.jpg',
+            '/images/projects/nobe-parc/03-entrance.jpg',
+            '/images/projects/nobe-parc/04-pool-deck.jpg',
+            '/images/projects/nobe-parc/05-social-lawn.jpg',
+            '/images/projects/nobe-parc/06-club-room.jpg',
+            '/images/projects/nobe-parc/07-street-view.jpg',
+            '/images/projects/nobe-parc/08-north-beach-location.jpg',
+        ],
     },
     {
         id: 'one-twenty-signature',
@@ -2030,8 +2101,6 @@ const projectSeeds: ProjectSeed[] = [
         areaId: 'downtown',
         areaName: 'Downtown Miami',
         tagline: {en: '14 Roc Miami in Downtown Miami', es: '14 Roc Miami en Downtown Miami'},
-        image: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/14-roc-miami/image-gallery/image (1).jpg',
-        thumbnail: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/14-roc-miami/image-gallery/image (1).jpg',
         priceFrom: '$509K',
         type: 'luxury',
         status: 'pre-construction',
@@ -2120,10 +2189,81 @@ const projectSeeds: ProjectSeed[] = [
         name: 'Flow House Miami',
         areaId: 'downtown',
         areaName: 'Downtown Miami',
-        tagline: {en: 'Flow House Miami in Downtown Miami', es: 'Flow House Miami en Downtown Miami'},
-        priceFrom: '$550K',
-        type: 'luxury',
-        status: 'completed'
+        tagline: {
+            en: 'Furnished, turnkey residences at the centre of Miami Worldcenter',
+            es: 'Residencias amuebladas y llave en mano en el corazón de Miami Worldcenter'
+        },
+        description: {
+            en: 'Flow House is a completed 41-story tower at 697 North Miami Avenue, in the middle of the Miami Worldcenter district. Flow & Partners built it with Merrimac Ventures around 466 fully furnished residences, from studios to two-bedrooms of roughly 300 to 1,050 square feet, plus more than 46,000 square feet of amenities weighted toward wellness, work and community. Owners can opt into a developer-backed leaseback with fully managed rental services, and 36,900 square feet of ground-floor retail and dining sit directly below. Closings are underway and pricing starts at $480,000.',
+            es: 'Flow House es una torre terminada de 41 pisos en el 697 de North Miami Avenue, en pleno distrito de Miami Worldcenter. Flow & Partners la construyó junto a Merrimac Ventures en torno a 466 residencias totalmente amuebladas, desde estudios hasta dos habitaciones de unos 300 a 1,050 pies cuadrados, más de 46,000 pies cuadrados de amenidades orientadas al bienestar, el trabajo y la comunidad. El propietario puede optar por un leaseback respaldado por el desarrollador con gestión de renta incluida, y 36,900 pies cuadrados de retail y restaurantes ocupan la planta baja. Los cierres ya están en marcha y los precios comienzan en $480,000.',
+        },
+        address: '697 North Miami Avenue, Miami, FL 33136',
+        floors: 41,
+        units: {
+            en: '466 furnished residences, studios to 2 bedrooms',
+            es: '466 residencias amuebladas, de estudios a 2 habitaciones'
+        },
+        completionYear: 'Now',
+        priceFrom: '$480K',
+        type: 'resort',
+        status: 'completed',
+        amenities: [
+            {en: '126-foot lap pool with cabanas', es: 'Piscina de 126 pies con cabanas'},
+            {
+                en: 'Spa with sauna, steam rooms and cold plunge',
+                es: 'Spa con sauna, baños de vapor e inmersión fría'
+            },
+            {
+                en: 'Technogym fitness center, yoga and Pilates studio',
+                es: 'Gimnasio Technogym, estudio de yoga y pilates'
+            },
+            {
+                en: 'Coworking floor with private offices, boardroom and podcast studio',
+                es: 'Piso de coworking con oficinas privadas, sala de juntas y estudio de podcast'
+            },
+            {
+                en: 'Flow Social Club, screening room and game room',
+                es: 'Flow Social Club, sala de proyección y sala de juegos'
+            },
+            {
+                en: '36,900 sq ft of ground-floor retail and dining',
+                es: '36,900 pies cuadrados de retail y restaurantes en planta baja'
+            },
+            {en: 'Pet-friendly throughout', es: 'Pet friendly en todas las áreas'},
+        ],
+        features: [
+            {en: 'Delivered fully furnished and turnkey', es: 'Entregadas totalmente amuebladas y llave en mano'},
+            {
+                en: 'Studios to two-bedrooms, 300 to 1,050 square feet',
+                es: 'De estudios a dos habitaciones, de 300 a 1,050 pies cuadrados'
+            },
+            {
+                en: 'Optional developer-backed leaseback with managed rentals',
+                es: 'Leaseback opcional respaldado por el desarrollador con renta gestionada'
+            },
+            {en: 'Completed — closings underway', es: 'Terminado: cierres en marcha'},
+            {
+                en: 'Walkable to Miami Worldcenter, Bayside and the Kaseya Center',
+                es: 'A poca distancia caminando de Miami Worldcenter, Bayside y el Kaseya Center'
+            },
+            {
+                en: 'Developed by Flow & Partners with Merrimac Ventures',
+                es: 'Desarrollado por Flow & Partners junto a Merrimac Ventures'
+            },
+        ],
+        image: '/images/projects/flow-house-miami/01-entrance.jpg',
+        thumbnail: '/images/projects/flow-house-miami/thumbnail.webp',
+        gallery: [
+            '/images/projects/flow-house-miami/01-entrance.jpg',
+            '/images/projects/flow-house-miami/02-tower.jpg',
+            '/images/projects/flow-house-miami/03-pool-deck.jpg',
+            '/images/projects/flow-house-miami/04-residence.jpg',
+            '/images/projects/flow-house-miami/05-bar-lounge.jpg',
+            '/images/projects/flow-house-miami/06-cafe-bar.jpg',
+            '/images/projects/flow-house-miami/07-meeting-room.jpg',
+            '/images/projects/flow-house-miami/08-lounge.jpg',
+            '/images/projects/flow-house-miami/09-market.jpg',
+        ],
     },
     {
         id: 'melia-brickell',
@@ -2134,8 +2274,6 @@ const projectSeeds: ProjectSeed[] = [
             en: 'Branded residences at Melia in the heart of Brickell',
             es: 'Residencias de marca de Melia en el corazon de Brickell'
         },
-        image: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/melia-brickell/image-gallery/image (1).jpg',
-        thumbnail: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/melia-brickell/image-gallery/image (1).jpg',
         priceFrom: '$500K',
         type: 'branded',
         status: 'under-construction',
@@ -2286,10 +2424,69 @@ const projectSeeds: ProjectSeed[] = [
         name: 'Hollywood Moon',
         areaId: 'hallandale-hollywood',
         areaName: 'Hallandale-Hollywood',
-        tagline: {en: 'Hollywood Moon in Hallandale-Hollywood', es: 'Hollywood Moon en Hallandale-Hollywood'},
+        tagline: {
+            en: 'Forty-eight boutique residences between the ocean and the Intracoastal',
+            es: 'Cuarenta y ocho residencias boutique entre el océano y el Intracoastal'
+        },
+        description: {
+            en: 'Hollywood Moon is a boutique collection of just 48 residences on South Ocean Drive in Hollywood Beach, arranged as two sculptural volumes between the Atlantic and the Intracoastal. Floor plans run from one to five bedrooms across roughly 1,142 to 7,924 square feet, each with wraparound balconies and water views in both directions. Unilog Group is developing the project with Adache Group Architects; more than 20,000 square feet of amenities include an oceanfront infinity-edge pool, a spa, a panoramic fitness centre, a chef-ready clubhouse and the signature Moon Lounge. Completion is anticipated in 2027.',
+            es: 'Hollywood Moon es una colección boutique de solo 48 residencias sobre South Ocean Drive, en Hollywood Beach, dispuesta en dos volúmenes escultóricos entre el Atlántico y el Intracoastal. Las plantas van de una a cinco habitaciones, entre unos 1,142 y 7,924 pies cuadrados, cada una con balcones envolventes y vistas al agua en ambas direcciones. Unilog Group desarrolla el proyecto junto a Adache Group Architects; más de 20,000 pies cuadrados de amenidades incluyen piscina infinita frente al mar, spa, gimnasio panorámico, clubhouse con cocina de chef y el característico Moon Lounge. La entrega está prevista para 2027.',
+        },
+        address: '901 South Ocean Drive, Hollywood, FL 33019',
+        floors: 8,
+        units: {
+            en: '48 residences, 1 to 5 bedrooms',
+            es: '48 residencias, de 1 a 5 habitaciones'
+        },
+        completionYear: '2027',
         priceFrom: '$1.2M',
         type: 'luxury',
-        status: 'under-construction'
+        status: 'under-construction',
+        amenities: [
+            {en: 'Oceanfront infinity-edge pool', es: 'Piscina infinita frente al mar'},
+            {en: 'Spa with treatment suites', es: 'Spa con suites de tratamiento'},
+            {en: 'Panoramic fitness center', es: 'Gimnasio panorámico'},
+            {en: 'Chef-ready clubhouse', es: 'Clubhouse con cocina de chef'},
+            {en: 'The Moon Lounge for golden-hour gatherings', es: 'Moon Lounge para reuniones al atardecer'},
+            {
+                en: 'Over 20,000 sq ft of resort-style amenities',
+                es: 'Más de 20,000 pies cuadrados de amenidades tipo resort'
+            },
+        ],
+        features: [
+            {
+                en: 'One to five bedrooms, 1,142 to 7,924 square feet',
+                es: 'De una a cinco habitaciones, de 1,142 a 7,924 pies cuadrados'
+            },
+            {
+                en: 'Expansive wraparound balconies',
+                es: 'Amplios balcones envolventes'
+            },
+            {
+                en: 'Ocean or Intracoastal views from every residence',
+                es: 'Vistas al océano o al Intracoastal desde cada residencia'
+            },
+            {
+                en: 'Imported Italian kitchens with Sub-Zero and Wolf appliances',
+                es: 'Cocinas italianas importadas con electrodomésticos Sub-Zero y Wolf'
+            },
+            {en: 'Seamless indoor-outdoor living', es: 'Vida interior-exterior sin transiciones'},
+            {
+                en: 'Designed by Adache Group Architects for Unilog Group',
+                es: 'Diseñado por Adache Group Architects para Unilog Group'
+            },
+        ],
+        image: '/images/projects/hollywood-moon/01-facade-night.jpg',
+        thumbnail: '/images/projects/hollywood-moon/thumbnail.webp',
+        gallery: [
+            '/images/projects/hollywood-moon/01-facade-night.jpg',
+            '/images/projects/hollywood-moon/02-aerial.jpg',
+            '/images/projects/hollywood-moon/03-exterior-day.jpg',
+            '/images/projects/hollywood-moon/04-terrace-ocean-view.jpg',
+            '/images/projects/hollywood-moon/05-lobby.jpg',
+            '/images/projects/hollywood-moon/06-residence.jpg',
+            '/images/projects/hollywood-moon/07-pool-sunset.jpg',
+        ],
     },
     {
         id: 'arbor-coconut-grove',
@@ -2622,10 +2819,65 @@ const projectSeeds: ProjectSeed[] = [
         name: 'Koya Bay',
         areaId: 'north-beach',
         areaName: 'North Beach',
-        tagline: {en: 'Koya Bay in North Beach', es: 'Koya Bay en North Beach'},
+        tagline: {
+            en: 'Ten waterfront villas on the Eastern Shores canal',
+            es: 'Diez villas frente al agua sobre el canal de Eastern Shores'
+        },
+        description: {
+            en: 'Koya Bay is a completed enclave of ten four-story waterfront residences in the private Eastern Shores neighbourhood of North Miami Beach, set on a canal that opens to the Intracoastal beside Oleta River State Park. Each villa runs 3 to 5 bedrooms across roughly 4,300 to 5,300 square feet, with a private elevator, a rooftop terrace and a two-car garage that can take a lift. Interiors are by Dell Anno, and the community adds a pool and sundeck, a fitness centre and a yoga studio.',
+            es: 'Koya Bay es un enclave terminado de diez residencias de cuatro pisos frente al agua en el barrio privado de Eastern Shores, en North Miami Beach, sobre un canal que desemboca en el Intracoastal junto al Oleta River State Park. Cada villa ofrece de 3 a 5 habitaciones en unos 4,300 a 5,300 pies cuadrados, con ascensor privado, terraza en la azotea y garaje para dos autos con opción de elevador. Los interiores son de Dell Anno, y la comunidad suma piscina con solárium, gimnasio y estudio de yoga.',
+        },
+        address: '4098 NE 167th Street, North Miami Beach, FL 33160',
+        floors: 4,
+        units: {
+            en: '10 residences, 3 to 5 bedrooms',
+            es: '10 residencias, de 3 a 5 habitaciones'
+        },
+        completionYear: 'Now',
         priceFrom: '$2.8M',
         type: 'luxury',
-        status: 'completed'
+        status: 'completed',
+        amenities: [
+            {en: 'Waterfront pool and sundeck', es: 'Piscina y solárium frente al agua'},
+            {en: 'Fitness center and yoga studio', es: 'Gimnasio y estudio de yoga'},
+            {en: 'Private dockage on the canal', es: 'Amarre privado sobre el canal'},
+            {
+                en: 'Gated enclave of only ten residences',
+                es: 'Enclave cerrado de solo diez residencias'
+            },
+            {
+                en: 'Next to Oleta River State Park',
+                es: 'Junto al Oleta River State Park'
+            },
+            {en: 'Tropical modern landscaping', es: 'Paisajismo tropical moderno'},
+        ],
+        features: [
+            {en: 'Four-story villas with private elevator', es: 'Villas de cuatro pisos con ascensor privado'},
+            {
+                en: '3 to 5 bedrooms across 4,300 to 5,300 square feet',
+                es: 'De 3 a 5 habitaciones en 4,300 a 5,300 pies cuadrados'
+            },
+            {en: 'Expansive private rooftop terrace', es: 'Amplia terraza privada en la azotea'},
+            {
+                en: 'Two-car garage with optional car lift',
+                es: 'Garaje para dos autos con elevador opcional'
+            },
+            {en: 'Interiors by Dell Anno', es: 'Interiores de Dell Anno'},
+            {en: 'Smart-home controls throughout', es: 'Controles de hogar inteligente en toda la residencia'},
+        ],
+        image: '/images/projects/koya-bay/01-waterfront-exterior.jpg',
+        thumbnail: '/images/projects/koya-bay/thumbnail.webp',
+        gallery: [
+            '/images/projects/koya-bay/01-waterfront-exterior.jpg',
+            '/images/projects/koya-bay/02-rooftop-terrace.jpg',
+            '/images/projects/koya-bay/03-living-room.jpg',
+            '/images/projects/koya-bay/04-great-room.jpg',
+            '/images/projects/koya-bay/05-living-terrace.jpg',
+            '/images/projects/koya-bay/06-primary-bedroom.jpg',
+            '/images/projects/koya-bay/07-bedroom.jpg',
+            '/images/projects/koya-bay/08-kitchen.jpg',
+            '/images/projects/koya-bay/09-dining.jpg',
+        ],
     },
     {
         id: 'ponce-park-residences',
@@ -3328,9 +3580,17 @@ function buildAddress(project: ProjectSeed): string {
 
 export const projects: Project[] = projectSeeds.map((project, index) => {
     const unitCount = 90 + ((index * 13) % 260);
-    // All media comes from the verified S3 manifest: URLs are guaranteed to
-    // exist, and missing media resolves to ''/[] so pages hide those blocks.
-    const media = resolveProjectMedia(project.id, project.areaId);
+    // Media comes from the verified S3 manifest first and from the seed's own
+    // curated URLs where the bucket has nothing; missing media resolves to
+    // ''/[] so pages hide those blocks.
+    const media = resolveProjectMedia(project.id, project.areaId, {
+        image: project.image,
+        thumbnail: project.thumbnail,
+        gallery: project.gallery,
+        factsheetPdf: project.factsheetPdf,
+        floorplansPdf: project.floorplansPdf,
+        videoUrl: project.videoUrl,
+    });
     return {
         ...project,
         image: media.image,

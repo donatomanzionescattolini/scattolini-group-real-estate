@@ -27,6 +27,34 @@ export interface ResolvedAreaMedia {
     gallery: string[];
 }
 
+/**
+ * Media a project carries in its own seed: photography curated by hand (often
+ * from the developer's own site) for projects the S3 bucket has nothing for.
+ */
+export type CuratedProjectMedia = Partial<ResolvedProjectMedia>;
+
+/**
+ * Projects whose bucket media misrepresents them — a neighbourhood aerial or a
+ * washed-out elevation drawing where the building itself should be. Their seed
+ * media replaces the manifest rather than sitting behind it, so a manifest
+ * regeneration cannot put the wrong imagery back on the page.
+ */
+const CURATED_OVERRIDES = new Set([
+    // Bucket holds a North Beach location aerial plus stock beach photography.
+    'nobe-parc-residences',
+    // Bucket holds a near-white elevation drawing (already pulled once by hand).
+    'koya-bay',
+]);
+
+/**
+ * True when a project's bucket media has been rejected in favour of curated
+ * imagery. Runtime discovery must skip these projects, or it would re-add the
+ * very files the override exists to keep off the page.
+ */
+export function hasCuratedMediaOverride(projectId: string): boolean {
+    return CURATED_OVERRIDES.has(projectId);
+}
+
 /** Site-wide last-resort imagery, verified to exist on S3. */
 const DEFAULT_AREA = areaMedia['downtown'];
 const DEFAULT_IMAGE = DEFAULT_AREA?.banner ? areaUrl('downtown', DEFAULT_AREA.banner) : '';
@@ -40,30 +68,44 @@ function areaFallbackImage(areaId: string): string {
 }
 
 /**
- * Resolve all media for a project against the verified S3 manifest.
- * Every returned URL is guaranteed to exist; optional media resolves to ''
- * (or [] for the gallery) so pages can simply hide the corresponding block.
+ * Resolve all media for a project, preferring the verified S3 manifest and
+ * falling back to hand-curated seed media before any generic neighbourhood
+ * photo — so a project never fronts itself with a picture of another building.
+ * Optional media resolves to '' (or [] for the gallery) so pages can simply
+ * hide the corresponding block.
  */
-export function resolveProjectMedia(projectId: string, areaId: string): ResolvedProjectMedia {
-    const media = desarrolloMedia[projectId];
+export function resolveProjectMedia(
+    projectId: string,
+    areaId: string,
+    curated: CuratedProjectMedia = {},
+): ResolvedProjectMedia {
+    // An override rejects every bucket-sourced image for this project, the
+    // per-project tile in the area folder included — it is cut from the same
+    // misleading source.
+    const overridden = CURATED_OVERRIDES.has(projectId);
+    const media = overridden ? undefined : desarrolloMedia[projectId];
     const area = areaMedia[areaId];
 
-    const gallery = (media?.gallery ?? []).map((file) => desarrolloGalleryUrl(projectId, file));
+    const s3Gallery = (media?.gallery ?? []).map((file) => desarrolloGalleryUrl(projectId, file));
+    const gallery = s3Gallery.length ? s3Gallery : (curated.gallery ?? []);
     const banner = media?.banner ? desarrolloUrl(projectId, media.banner) : '';
 
-    const image = banner || gallery[0] || areaFallbackImage(areaId);
-
-    const areaThumb = area?.projectThumbs?.[projectId] ? areaUrl(areaId, area.projectThumbs[projectId]) : '';
+    // The area folder also holds a per-project tile; it still pictures *this*
+    // project, so it outranks the neighbourhood banner as a last resort.
+    const tile = overridden ? undefined : area?.projectThumbs?.[projectId];
+    const areaThumb = tile ? areaUrl(areaId, tile) : '';
     const ownThumb = media?.thumbnail ? desarrolloUrl(projectId, media.thumbnail) : '';
-    const thumbnail = ownThumb || areaThumb || banner || gallery[0] || areaFallbackImage(areaId);
+
+    const image = banner || s3Gallery[0] || curated.image || areaThumb || areaFallbackImage(areaId);
+    const thumbnail = ownThumb || curated.thumbnail || areaThumb || image;
 
     return {
         image,
         thumbnail,
         gallery,
-        factsheetPdf: media?.factsheetPdf ? desarrolloPdfUrl(projectId, media.factsheetPdf) : '',
-        floorplansPdf: media?.floorplansPdf ? desarrolloPdfUrl(projectId, media.floorplansPdf) : '',
-        videoUrl: media?.video ? desarrolloUrl(projectId, media.video) : '',
+        factsheetPdf: media?.factsheetPdf ? desarrolloPdfUrl(projectId, media.factsheetPdf) : (curated.factsheetPdf ?? ''),
+        floorplansPdf: media?.floorplansPdf ? desarrolloPdfUrl(projectId, media.floorplansPdf) : (curated.floorplansPdf ?? ''),
+        videoUrl: media?.video ? desarrolloUrl(projectId, media.video) : (curated.videoUrl ?? ''),
     };
 }
 

@@ -409,7 +409,24 @@
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
+    <!-- North Beach -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/nobe-parc-residences</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://scattolinigroup.com/projects/koya-bay</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
     <!-- Downtown Miami -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/flow-house-miami</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
     <url>
         <loc>https://scattolinigroup.com/projects/aston-martin</loc>
         <changefreq>weekly</changefreq>
@@ -552,6 +569,11 @@
         <priority>0.7</priority>
     </url>
     <!-- Hollywood -->
+    <url>
+        <loc>https://scattolinigroup.com/projects/hollywood-moon</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
     <url>
         <loc>https://scattolinigroup.com/projects/icon-beach-residences</loc>
         <changefreq>weekly</changefreq>

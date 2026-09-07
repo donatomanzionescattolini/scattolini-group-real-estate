@@ -19,8 +19,7 @@
     "mobile:android": "npm run build && cap sync android && cap open android",
     "mobile:ios": "npm run build && cap sync ios && cap open ios",
     "media:manifest": "node scripts/generate-media-manifest.mjs",
-    "seo:sitemap": "node scripts/generate-sitemap.mjs",
-    "seo:check": "node scripts/generate-sitemap.mjs --check"
+    "seo:sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1091.0",

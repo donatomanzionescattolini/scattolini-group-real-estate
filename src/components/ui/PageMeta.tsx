@@ -26,59 +26,112 @@ function resolveSeoKey(pathname: string): string {
     return 'seo.notFound';
 }
 
-function isKnownPath(pathname: string): boolean {
-    return resolveSeoKey(pathname) !== 'seo.notFound';
+function decodeRouteParam(value: string | undefined): string | undefined {
+    if (!value) return value;
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
 }
 
 function resolveRouteParams(pathname: string): Record<string, string | undefined> {
     return {
-        projectId: matchPath('/projects/:projectId', pathname)?.params.projectId,
-        areaId: matchPath('/areas/:areaId', pathname)?.params.areaId,
-        postId: matchPath('/blog/:postId', pathname)?.params.postId,
+        projectId: decodeRouteParam(matchPath('/projects/:projectId', pathname)?.params.projectId),
+        areaId: decodeRouteParam(matchPath('/areas/:areaId', pathname)?.params.areaId),
+        postId: decodeRouteParam(matchPath('/blog/:postId', pathname)?.params.postId),
     };
 }
 
-function resolveDynamicTitle(
+function isKnownPath(
     pathname: string,
+    params: Record<string, string | undefined>,
+    projects: Project[],
+    areas: Area[],
+): boolean {
+    if (ROUTE_KEYS[pathname]) return true;
+
+    if (params.projectId) {
+        return projects.some((entry) => entry.id === params.projectId);
+    }
+    if (params.areaId) {
+        return areas.some((entry) => entry.id === params.areaId);
+    }
+    if (params.postId) {
+        return Boolean(getPostById(params.postId));
+    }
+
+    return false;
+}
+
+function resolveDynamicTitle(
     params: Record<string, string | undefined>,
     projects: Project[],
     areas: Area[],
     lang: 'es' | 'en',
 ): string | null {
-    if (pathname.startsWith('/projects/') && params.projectId) {
+    if (params.projectId) {
         const project = projects.find((entry) => entry.id === params.projectId);
         if (project) return `${project.name} | Scattolini Group`;
     }
-    if (pathname.startsWith('/areas/') && params.areaId) {
+    if (params.areaId) {
         const area = areas.find((entry) => entry.id === params.areaId);
         if (area) return `${area.name} | Scattolini Group`;
     }
-    if (pathname.startsWith('/blog/') && params.postId) {
+    if (params.postId) {
         const post = getPostById(params.postId);
         if (post) return `${post.title[lang]} | Scattolini Group`;
     }
     return null;
 }
 
+function resolveDynamicDescription(
+    params: Record<string, string | undefined>,
+    projects: Project[],
+    areas: Area[],
+    lang: 'es' | 'en',
+): string | null {
+    if (params.projectId) {
+        const project = projects.find((entry) => entry.id === params.projectId);
+        if (project) return project.description[lang];
+    }
+    if (params.areaId) {
+        const area = areas.find((entry) => entry.id === params.areaId);
+        if (area) return area.description[lang];
+    }
+    if (params.postId) {
+        const post = getPostById(params.postId);
+        if (post) return post.excerpt[lang];
+    }
+    return null;
+}
+
 function resolveOgImage(
-    pathname: string,
     params: Record<string, string | undefined>,
     projects: Project[],
     areas: Area[],
 ): string {
-    if (pathname.startsWith('/projects/') && params.projectId) {
+    if (params.projectId) {
         const project = projects.find((entry) => entry.id === params.projectId);
         if (project) return project.image;
     }
-    if (pathname.startsWith('/areas/') && params.areaId) {
+    if (params.areaId) {
         const area = areas.find((entry) => entry.id === params.areaId);
         if (area) return area.bannerImage;
     }
-    if (pathname.startsWith('/blog/') && params.postId) {
+    if (params.postId) {
         const post = getPostById(params.postId);
         if (post) return post.image;
     }
     return DEFAULT_OG_IMAGE;
+}
+
+function absoluteUrl(value: string): string {
+    try {
+        return new URL(value, `${SITE_URL}/`).toString();
+    } catch {
+        return value;
+    }
 }
 
 function setMeta(selector: string, attr: string, value: string, content: string) {
@@ -89,18 +142,6 @@ function setMeta(selector: string, attr: string, value: string, content: string)
         document.head.appendChild(tag);
     }
     tag.setAttribute('content', content);
-}
-
-function setLinkTag(rel: string, hreflang: string, href: string) {
-    const selector = `link[rel="${rel}"][hreflang="${hreflang}"]`;
-    let tag = document.querySelector(selector);
-    if (!tag) {
-        tag = document.createElement('link');
-        tag.setAttribute('rel', rel);
-        tag.setAttribute('hreflang', hreflang);
-        document.head.appendChild(tag);
-    }
-    tag.setAttribute('href', href);
 }
 
 export default function PageMeta() {
@@ -115,14 +156,15 @@ export default function PageMeta() {
 
     useEffect(() => {
         const key = resolveSeoKey(pathname);
-        const dynamicTitle = resolveDynamicTitle(pathname, params, projects, areas, lang);
+        const dynamicTitle = resolveDynamicTitle(params, projects, areas, lang);
+        const dynamicDescription = resolveDynamicDescription(params, projects, areas, lang);
         const title = dynamicTitle ?? t(`${key}.title`);
-        const description = t(`${key}.description`);
+        const description = dynamicDescription ?? t(`${key}.description`);
         const canonicalUrl = `${SITE_URL}${pathname}`;
-        const ogImage = resolveOgImage(pathname, params, projects, areas);
+        const ogImage = absoluteUrl(resolveOgImage(params, projects, areas));
         const ogLocale = lang === 'es' ? 'es_US' : 'en_US';
         const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_US';
-        const ogType = pathname.startsWith('/blog/') ? 'article' : 'website';
+        const ogType = params.postId ? 'article' : 'website';
 
         // ── document.title ───────────────────────────────────────────────────────
         document.title = title;
@@ -136,21 +178,19 @@ export default function PageMeta() {
         }
         canonical.setAttribute('href', canonicalUrl);
 
-        // ── hreflang alternates ──────────────────────────────────────────────────
-        // Both languages are served at the same URL (client-side language switch).
-        setLinkTag('alternate', 'es', canonicalUrl);
-        setLinkTag('alternate', 'en', canonicalUrl);
-        setLinkTag('alternate', 'x-default', canonicalUrl);
+        // Language is currently switched client-side at the same URL. Do not emit
+        // hreflang until each language has a distinct, crawlable URL.
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((tag) => tag.remove());
 
         // ── meta description ──────────────────────────────────────────────────────
         setMeta('meta[name="description"]', 'name', 'description', description);
 
-        // ── robots — index everything except unknown (404) paths ─────────────────
+        // ── robots — index only routes backed by real content ─────────────────────
         setMeta(
             'meta[name="robots"]',
             'name',
             'robots',
-            isKnownPath(pathname)
+            isKnownPath(pathname, params, projects, areas)
                 ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
                 : 'noindex, follow',
         );
@@ -187,7 +227,7 @@ export default function PageMeta() {
         });
 
         // ── article:* metadata for blog posts (removed elsewhere) ────────────────
-        const post = pathname.startsWith('/blog/') && params.postId ? getPostById(params.postId) : null;
+        const post = params.postId ? getPostById(params.postId) : null;
         const articleTags: Record<string, string | null> = {
             'article:published_time': post?.publishedAt ?? null,
             'article:modified_time': post?.publishedAt ?? null,

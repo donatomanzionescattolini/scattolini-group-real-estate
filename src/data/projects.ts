@@ -693,7 +693,7 @@ const projectSeeds: ProjectSeed[] = [
             'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (12).png',
             'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (13).png',
         ],
-        factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/pdfs/hoja.pdf',
+        factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/pdfs/brochure.pdf',
         floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/pdfs/planos.pdf',
     },
     {

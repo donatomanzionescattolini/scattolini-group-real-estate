@@ -44,6 +44,8 @@ const CURATED_OVERRIDES = new Set([
     'nobe-parc-residences',
     // Bucket holds a near-white elevation drawing (already pulled once by hand).
     'koya-bay',
+    // Bucket banner should be replaced by gallery photo 1 for the live hero.
+    'vista-harbor',
 ]);
 
 /**

@@ -668,15 +668,33 @@ const projectSeeds: ProjectSeed[] = [
     {
         id: 'vista-harbor',
         name: 'Vista Harbor',
-        areaId: 'downtown',
-        areaName: 'Downtown Miami',
+        areaId: 'miami-river',
+        areaName: 'Miami River',
         tagline: {
-            en: 'Boutique downtown living with cinematic skyline views',
-            es: 'Vida boutique en el centro con vistas cinematográficas del horizonte'
+            en: 'Boutique riverfront living with cinematic skyline views',
+            es: 'Vida boutique frente al río con vistas cinematográficas del horizonte'
         },
         priceFrom: '$875K',
         type: 'luxury',
-        status: 'pre-construction'
+        status: 'pre-construction',
+        image: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (1).jpg',
+        gallery: [
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (1).jpg',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (2).jpg',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (3).jpg',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (4).jpg',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (5).jpg',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (6).jpg',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (7).png',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (8).png',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (9).png',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (10).png',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (11).png',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (12).png',
+            'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/image-gallery/image (13).png',
+        ],
+        factsheetPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/pdfs/hoja.pdf',
+        floorplansPdf: 'https://pagina-mama.s3.amazonaws.com/assets2/desarrollos/vista-harbor/pdfs/planos.pdf',
     },
     {
         id: 'la-baia',

@@ -215,7 +215,7 @@ export const areas: Area[] = [
             es: 'Pinecrest es sinónimo de prestigio: frondosos lotes de tamaño señorial, escuelas de primer nivel y un sereno carácter residencial que la distingue en Miami-Dade. A menudo llamada "el Beverly Hills de Miami", su cuidada oferta de viviendas atrae a los compradores más exigentes.',
         },
         image: areaThumbnail('pinecrest'),
-        projectCount: 3,
+        projectCount: 4,
         bannerImage: areaBanner('pinecrest'),
         gallery: areaGallery('pinecrest'),
     },

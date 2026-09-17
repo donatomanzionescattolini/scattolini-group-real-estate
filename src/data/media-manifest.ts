@@ -2304,6 +2304,12 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
+  "koya-bay": {
+    "banner": "banner.jpg",
+    "gallery": [
+      "image (1).jpg"
+    ]
+  },
   "la-baia": {
     "banner": "banner.jpg",
     "gallery": [

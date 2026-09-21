@@ -5386,6 +5386,11 @@ export const desarrolloMedia: Record<string, DesarrolloMediaEntry> = {
     "floorplansPdf": "planos.pdf",
     "video": "video.mp4"
   },
+  "woma-wynwood": {
+    "factsheetPdf": "hoja.pdf",
+    "floorplansPdf": "planos.pdf",
+    "video": "video.mp4"
+  },
   "ziggurat-coconut-grove-miami": {
     "banner": "banner.jpg",
     "gallery": [

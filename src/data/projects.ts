@@ -1166,6 +1166,46 @@ const projectSeeds: ProjectSeed[] = [
         status: 'under-construction'
     },
     {
+        id: 'woma-wynwood',
+        name: 'WOMA Wynwood',
+        areaId: 'wynwood',
+        areaName: 'Wynwood',
+        tagline: {
+            en: 'Colorful creative living in the heart of Wynwood Norte',
+            es: 'Vida creativa y colorida en el corazón de Wynwood Norte'
+        },
+        description: {
+            en: 'WOMA Wynwood is a seven-story mixed-use development in the emerging Wynwood Norte district, designed by MVRDV with Kobi Karp as architect of record. The project brings 163 residences together with work, retail, and community spaces, creating live/work environments shaped by art, textiles, and vibrant color. The building is designed around a central plaza and a neighborhood-focused lifestyle, pairing contemporary residential living with creative offices and storefronts.',
+            es: 'WOMA Wynwood es un desarrollo mixto de siete pisos en el emergente distrito de Wynwood Norte, diseñado por MVRDV con Kobi Karp como arquitecto de registro. El proyecto reúne 163 residencias con espacios de trabajo, retail y vida comunitaria, creando entornos de vivir/trabajar inspirados en el arte, los textiles y el color vibrante. El edificio se diseña alrededor de una plaza central y un estilo de vida centrado en el vecindario, combinando vivienda contemporánea con oficinas creativas y locales comerciales.'
+        },
+        address: '3223 NW 5th Avenue, Miami, FL 33127',
+        floors: 7,
+        units: {
+            en: '163 residences + work and retail spaces',
+            es: '163 residencias + espacios de trabajo y retail'
+        },
+        completionYear: '2029',
+        priceFrom: '$380K',
+        type: 'luxury',
+        status: 'pre-construction',
+        amenities: [
+            {en: 'Mixed-use live/work environment with offices and retail', es: 'Entorno mixto de vivir/trabajar con oficinas y retail'},
+            {en: 'Central plaza and pedestrian-friendly public spaces', es: 'Plaza central y espacios públicos peatonales'},
+            {en: 'Wellness and rooftop leisure amenities', es: 'Amenidades de bienestar y ocio en azotea'},
+            {en: 'Creative community spaces designed for art and culture', es: 'Espacios comunitarios creados para arte y cultura'},
+            {en: 'Lush greenery and contemporary urban landscaping', es: 'Jardinería urbana contemporánea y vegetación exuberante'},
+            {en: 'Close access to Wynwood dining, galleries and nightlife', es: 'Acceso cercano a gastronomía, galerías y vida nocturna de Wynwood'},
+        ],
+        features: [
+            {en: 'Micro studios to three-bedroom homes', es: 'Desde micro studios hasta hogares de tres habitaciones'},
+            {en: 'Duplex ateliers for living and working under one roof', es: 'Ateliers dúplex para vivir y trabajar bajo un mismo techo'},
+            {en: 'Textile-inspired architecture and colorful design language', es: 'Arquitectura inspirada en textiles y lenguaje cromático vibrante'},
+            {en: 'Contemporary residences blended with creative offices', es: 'Residencias contemporáneas combinadas con oficinas creativas'},
+            {en: 'Mixed-use building serving the neighborhood as a cultural hub', es: 'Edificio de uso mixto que sirve como centro cultural del vecindario'},
+            {en: 'Located in Wynwood Norte, one of Miami’s most dynamic creative districts', es: 'Ubicado en Wynwood Norte, uno de los distritos creativos más dinámicos de Miami'},
+        ],
+    },
+    {
         id: 'shoma-bay',
         name: 'Shoma Bay',
         areaId: 'north-bay-village',

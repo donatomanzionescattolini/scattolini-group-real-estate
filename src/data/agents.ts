@@ -109,4 +109,10 @@ export const agents: Agent[] = [
         role: ROLES.agent,
         photo: `${S3}/laura-transparent-bg.png`
     },
+    {
+        id: 'kristina-aguera',
+        firstName: 'Kristina',
+        lastName: 'Aguera',
+        role: ROLES.agent,
+    },
 ];

@@ -46,6 +46,11 @@ const CURATED_OVERRIDES = new Set([
     'koya-bay',
     // Bucket banner should be replaced by gallery photo 1 for the live hero.
     'vista-harbor',
+    // The S3 bucket is suspended; these use copies recovered from the local
+    // upload caches and served from /public/images/projects.
+    '619-brickell',
+    'cove-residences',
+    'anantara',
 ]);
 
 /**

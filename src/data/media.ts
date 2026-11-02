@@ -1,6 +1,7 @@
+import {mediaUrl} from '../config/media';
 import {areaMedia, desarrolloMedia} from './media-manifest';
 
-const S3_BASE = 'https://pagina-mama.s3.amazonaws.com/assets2';
+const S3_BASE = mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2');
 
 const desarrolloUrl = (dir: string, file: string) => `${S3_BASE}/desarrollos/${dir}/${file}`;
 const desarrolloGalleryUrl = (dir: string, file: string) => `${S3_BASE}/desarrollos/${dir}/image-gallery/${file}`;

@@ -1,3 +1,4 @@
+import {mediaUrl} from '../config/media';
 import {useEffect, useState} from 'react';
 import {hasCuratedMediaOverride} from '../data/media';
 import type {Area, Project} from '../data/types';
@@ -14,7 +15,7 @@ import type {Area, Project} from '../data/types';
  * network or CORS fails, the build-time manifest values are kept as-is.
  */
 
-const S3_BASE = 'https://pagina-mama.s3.amazonaws.com/assets2';
+const S3_BASE = mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2');
 
 // Same quality thresholds as scripts/generate-media-manifest.mjs.
 const MIN_IMAGE_BYTES = 5 * 1024;

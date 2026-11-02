@@ -1,3 +1,4 @@
+import {mediaUrl} from '../config/media';
 import FeaturedProjects from '../components/home/FeaturedProjects';
 import AreasShowcase from '../components/home/AreasShowcase';
 import HeroSection from '../components/home/HeroSection';
@@ -41,7 +42,7 @@ export default function HomePage() {
                         <div className="mt-8 flex items-start gap-6">
                             <div className="flex-shrink-0">
                                 <img
-                                    src="https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg"
+                                    src={mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg')}
                                     alt="Elda Scattolini, Founder and Broker of Scattolini Group"
                                     className="h-32 w-32 rounded-full border-2 border-gold object-cover shadow-card"
                                     loading="lazy"

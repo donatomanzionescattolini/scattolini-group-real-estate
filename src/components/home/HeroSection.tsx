@@ -1,9 +1,10 @@
+import {mediaUrl} from '../../config/media';
 import {ArrowRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {useTranslation} from '../../i18n';
 import PropertyFinder from './PropertyFinder';
 
-const VIDEO_SRC = 'https://pagina-mama.s3.amazonaws.com/assets2/video-homepage.mp4';
+const VIDEO_SRC = mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2/video-homepage.mp4');
 const POSTER_SRC = '/images/header-video-poster.jpg';
 
 export default function HeroSection() {

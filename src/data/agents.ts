@@ -1,6 +1,7 @@
+import {mediaUrl} from '../config/media';
 import {Agent} from './types';
 
-const S3 = 'https://pagina-mama.s3.amazonaws.com/assets2/asociados';
+const S3 = mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2/asociados');
 
 const ROLES = {
     ownerAgent: {en: 'Owner & Agent', es: 'Propietaria y Agente'},

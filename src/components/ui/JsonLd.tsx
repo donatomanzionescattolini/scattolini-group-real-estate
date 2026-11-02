@@ -1,3 +1,4 @@
+import {mediaUrl} from '../../config/media';
 import {useMemo} from 'react';
 import {useLocation, useParams} from 'react-router-dom';
 import {useAdminContent} from '../../admin/AdminContext';
@@ -10,7 +11,7 @@ import {useTranslation} from '../../i18n';
 const SITE_URL = 'https://www.scattolinigroup.com';
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const DEFAULT_IMAGE = 'https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg';
+const DEFAULT_IMAGE = mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg');
 
 const ORGANIZATION = {
     '@type': ['RealEstateAgent', 'LocalBusiness'],

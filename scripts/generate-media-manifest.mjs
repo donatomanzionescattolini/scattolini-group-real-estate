@@ -186,6 +186,12 @@ function buildManifest(objects) {
     return {desarrolloMedia, areaMedia};
 }
 
+// Hosted media migrations must not depend on the suspended AWS account at build time.
+if (process.env.VITE_MEDIA_BASE_URL && !process.env.VITE_MEDIA_BASE_URL.startsWith('https://pagina-mama.s3.amazonaws.com')) {
+    console.log('media-manifest: using committed inventory for the configured media host.');
+    process.exit(0);
+}
+
 const objects = await listBucket().catch((err) => {
     // Fail-soft when run as `prebuild`: keep the committed manifest if the
     // bucket can't be listed (no credentials, offline CI, …).

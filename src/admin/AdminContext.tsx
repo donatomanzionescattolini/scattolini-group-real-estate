@@ -1,3 +1,4 @@
+import {remapMediaContent} from '../config/media';
 /* eslint-disable react-refresh/only-export-components */
 import {onAuthStateChanged, signInWithEmailAndPassword, signOut, User} from 'firebase/auth';
 import {createContext, ReactNode, useContext, useEffect, useMemo, useState} from 'react';
@@ -88,6 +89,7 @@ function computeAreaProjectCounts(areas: AdminArea[], projects: AdminProject[]):
 }
 
 function sanitizeContent(snapshot: AdminContentSnapshot): AdminContentSnapshot {
+    snapshot = remapMediaContent(snapshot);
     const areaIds = new Set(snapshot.areas.map((area) => area.id));
     const projects = snapshot.projects
         .filter((project) => !HIDDEN_PROJECT_IDS.has(project.id))

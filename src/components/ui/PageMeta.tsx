@@ -1,3 +1,4 @@
+import {mediaUrl} from '../../config/media';
 import {useEffect} from 'react';
 import {matchPath, useLocation} from 'react-router-dom';
 import {useAdminContent} from '../../admin/AdminContext';
@@ -6,7 +7,7 @@ import {Area, Project} from '../../data/types';
 import {useTranslation} from '../../i18n';
 
 const SITE_URL = 'https://www.scattolinigroup.com';
-const DEFAULT_OG_IMAGE = 'https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg';
+const DEFAULT_OG_IMAGE = mediaUrl('https://pagina-mama.s3.amazonaws.com/assets2/elda/elda.jpg');
 
 const ROUTE_KEYS: Record<string, string> = {
     '/': 'seo.home',

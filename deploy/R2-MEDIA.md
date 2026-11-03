@@ -17,7 +17,9 @@ The editor requests short-lived signed PUT URLs from `/api/s3`. Firebase sign-in
 
 Configure bucket CORS for GET/HEAD from the websites and PUT from the editor origins. Expose Content-Length, Content-Range, Accept-Ranges and ETag. Preserve the existing object paths and Content-Type values. Verify video Range requests and PDFs before switching production.
 
-R2 custom domains require an active Cloudflare DNS zone. Keep domain registration at GoDaddy if desired. Before moving nameservers, export and compare all current DNS records (including MX, TXT, DKIM, DMARC, verification records, and website records), then keep the Vercel website records DNS-only. Add the dedicated media domain through R2 custom-domain configuration. Do not use the rate-limited r2.dev development URL as the permanent production endpoint.
+Production media root: `https://pagina-mama-media.donato-manz-sc.workers.dev`. GoDaddy remains the DNS provider; do not change nameservers. The Cloudflare Worker uses the `MEDIA` R2 binding to `pagina-mama`. Its source is in `deploy/r2-media-worker.mjs`; deploy it through Cloudflare Workers. It permits GET/HEAD/OPTIONS only, supports byte ranges for video seeking, and does not expose bucket listings or credentials. The Workers free plan has a shared account limit of 100,000 requests/day; exceeding this can interrupt delivery. A paid Workers upgrade requires separate approval. R2 billing remains usage based.
+
+A future custom media domain can be discussed separately. The rate-limited r2.dev endpoint is not used.
 
 Builds with a custom media host use the committed manifest rather than requiring AWS access. Regenerate the media manifest when adding new filename patterns; runtime discovery covers the documented sequential gallery and video/PDF paths.
 

@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/generate-sitemap.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/generate-media-manifest.mjs --soft",
+    "prebuild": "node scripts/generate-media-manifest.mjs --soft && node scripts/generate-sitemap.mjs",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint . --ext ts,tsx --max-warnings 0",
     "preview": "vite preview",
@@ -17,7 +18,8 @@
     "mobile:sync": "npm run build && cap sync",
     "mobile:android": "npm run build && cap sync android && cap open android",
     "mobile:ios": "npm run build && cap sync ios && cap open ios",
-    "media:manifest": "node scripts/generate-media-manifest.mjs"
+    "media:manifest": "node scripts/generate-media-manifest.mjs",
+    "seo:sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1091.0",

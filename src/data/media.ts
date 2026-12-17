@@ -52,6 +52,10 @@ const CURATED_OVERRIDES = new Set([
     '619-brickell',
     'cove-residences',
     'anantara',
+    'palm-tree-residences',
+    'botanic-residences',
+    'plazelle',
+    '21-hollywood',
 ]);
 
 /**

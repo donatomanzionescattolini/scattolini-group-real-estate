@@ -1405,6 +1405,174 @@ const projectSeeds: ProjectSeed[] = [
                 es: 'Diseñado por CLA+D Architecture para Forth Development y MICL'
             },
         ],
+        image: '/images/projects/botanic-residences/01-hero.jpg',
+        thumbnail: '/images/projects/botanic-residences/thumbnail.jpg',
+        gallery: [
+            '/images/projects/botanic-residences/01-hero.jpg',
+            '/images/projects/botanic-residences/02-exterior-2.jpg',
+            '/images/projects/botanic-residences/03-exterior-3.jpg',
+            '/images/projects/botanic-residences/04-pool.jpg',
+            '/images/projects/botanic-residences/05-pool-2.jpg',
+            '/images/projects/botanic-residences/06-hall.jpg',
+            '/images/projects/botanic-residences/07-elevator-foyer.jpg',
+            '/images/projects/botanic-residences/08-gym.jpg',
+            '/images/projects/botanic-residences/09-shared-office.jpg',
+            '/images/projects/botanic-residences/10-office.jpg',
+            '/images/projects/botanic-residences/11-living.jpg',
+            '/images/projects/botanic-residences/12-kitchen-living.jpg',
+            '/images/projects/botanic-residences/13-kitchen.jpg',
+            '/images/projects/botanic-residences/14-bedroom.jpg',
+            '/images/projects/botanic-residences/15-bathroom.jpg',
+            '/images/projects/botanic-residences/16-view.jpg',
+        ],
+        factsheetPdf: '/images/projects/botanic-residences/hoja.pdf',
+        floorplansPdf: '/images/projects/botanic-residences/planos.pdf',
+    },
+    {
+        id: 'plazelle',
+        name: 'Plazelle Coconut Grove',
+        areaId: 'coconut-grove',
+        areaName: 'Coconut Grove',
+        tagline: {
+            en: 'Sixteen boutique residences on the quiet townhome side of the Grove',
+            es: 'Dieciséis residencias boutique en el lado tranquilo de townhomes del Grove'
+        },
+        description: {
+            en: 'Plazelle Coconut Grove is a boutique collection of sixteen one- and two-bedroom residences at 3069 Plaza Street, on the quiet townhome side of the Grove and one block from Coral Gables. A coral stone facade with a living green wall lobby, thoughtfully selected finishes and intimate shared spaces bring together the calm of a home and the ease of a building. CocoWalk, Miracle Mile and the Shops at Merrick Park are close by, with the Douglas Road Metrorail and The Underline one block away. Owners can live in the residence, use it as a Miami pied-a-terre or lease it, with short- and long-term options subject to condominium rules.',
+            es: 'Plazelle Coconut Grove es una colección boutique de dieciséis residencias de una y dos habitaciones en 3069 Plaza Street, en el lado tranquilo de townhomes del Grove y a una cuadra de Coral Gables. Una fachada de piedra coralina con un lobby de muro verde vivo, acabados cuidadosamente seleccionados y espacios compartidos íntimos combinan la calma de un hogar con la comodidad de un edificio. CocoWalk, Miracle Mile y The Shops at Merrick Park quedan cerca, con el Metrorail de Douglas Road y The Underline a una cuadra. Los propietarios pueden vivir en la residencia, usarla como pied-a-terre en Miami o rentarla, con opciones de corto y largo plazo sujetas a las reglas del condominio.',
+        },
+        address: '3069 Plaza Street, Miami, FL 33133',
+        units: {
+            en: '16 residences: four 1-bedroom and twelve 2-bedroom',
+            es: '16 residencias: cuatro de 1 habitación y doce de 2 habitaciones'
+        },
+        type: 'residential',
+        status: 'pre-construction',
+        amenities: [
+            {
+                en: 'Rooftop terrace with heated plunge pool and jets',
+                es: 'Terraza en la azotea con piscina de inmersión climatizada y jets'
+            },
+            {
+                en: 'Sun loungers, outdoor grills and shaded seating',
+                es: 'Camastros, parrillas al aire libre y áreas sombreadas'
+            },
+            {
+                en: 'Fitness room with cardio, strength and trainer-on-demand displays',
+                es: 'Gimnasio con cardio, fuerza y pantallas de entrenador a demanda'
+            },
+            {
+                en: 'Secure package storage, private mailboxes and bicycle racks',
+                es: 'Almacenamiento seguro de paquetes, buzones privados y bicicleteros'
+            },
+            {en: 'Covered parking and elevator access to every floor', es: 'Estacionamiento techado y ascensor a todos los pisos'},
+        ],
+        features: [
+            {
+                en: 'Coral stone facade and lobby with a living green wall',
+                es: 'Fachada de piedra coralina y lobby con muro verde vivo'
+            },
+            {
+                en: 'Ceilings over nine feet and floor-to-ceiling impact windows',
+                es: 'Techos de más de nueve pies y ventanas de impacto de piso a techo'
+            },
+            {
+                en: 'Italian cabinetry, Fisher & Paykel refrigerator and dishwasher, LG cooktop and wall oven',
+                es: 'Gabinetes italianos, refrigerador y lavaplatos Fisher & Paykel, cooktop y horno LG'
+            },
+            {en: 'In-residence washer and dryer', es: 'Lavadora y secadora dentro de la residencia'},
+            {
+                en: 'Private balconies in two-bedroom residences',
+                es: 'Balcones privados en las residencias de 2 habitaciones'
+            },
+            {
+                en: 'Developed by SSA Group, architecture by Atelier305, rental management by Homeclub',
+                es: 'Desarrollado por SSA Group, arquitectura de Atelier305, administración de rentas por Homeclub'
+            },
+        ],
+        image: '/images/projects/plazelle/01-hero-golden-hour.jpg',
+        thumbnail: '/images/projects/plazelle/thumbnail.jpg',
+        gallery: [
+            '/images/projects/plazelle/01-hero-golden-hour.jpg',
+            '/images/projects/plazelle/02-night-coral-stone.jpg',
+            '/images/projects/plazelle/03-rooftop-day.jpg',
+            '/images/projects/plazelle/04-rooftop-low.jpg',
+            '/images/projects/plazelle/05-lobby.jpg',
+            '/images/projects/plazelle/06-lobby-2.jpg',
+            '/images/projects/plazelle/07-gym.jpg',
+            '/images/projects/plazelle/08-corridor.jpg',
+            '/images/projects/plazelle/09-unit-a-living.jpg',
+            '/images/projects/plazelle/10-unit-a-kitchen.jpg',
+            '/images/projects/plazelle/11-unit-a-bedroom.jpg',
+            '/images/projects/plazelle/12-unit-a-bath.jpg',
+            '/images/projects/plazelle/13-unit-b.jpg',
+            '/images/projects/plazelle/14-unit-c.jpg',
+            '/images/projects/plazelle/15-unit-d.jpg',
+        ],
+        factsheetPdf: '/images/projects/plazelle/hoja.pdf',
+        floorplansPdf: '/images/projects/plazelle/planos.pdf',
+    },
+    {
+        id: '21-hollywood',
+        name: '21 Hollywood',
+        areaId: 'hollywood',
+        areaName: 'Hollywood',
+        tagline: {
+            en: 'Resort-style residences minutes from Hollywood Beach and Downtown Hollywood',
+            es: 'Residencias estilo resort a minutos de Hollywood Beach y Downtown Hollywood'
+        },
+        description: {
+            en: '21 Hollywood brings elevated living to the heart of Hollywood, Florida, at 2100 N Federal Highway. Studio, 1-, 2- and 3-bedroom floor plans sit minutes from Downtown Hollywood, Hollywood Beach, Fort Lauderdale-Hollywood International Airport and premier shopping, dining and entertainment. Each residence features contemporary finishes, designer kitchens with quartz countertops, Bosch appliances, an in-unit washer and dryer, floor-to-ceiling windows and private balconies, with an 85-ft resort-style pool, rooftop pickleball court, spa and cold plunge, movie theater and resident shuttle service.',
+            es: '21 Hollywood trae una vida elevada al corazón de Hollywood, Florida, en 2100 N Federal Highway. Distribuciones de estudio, 1, 2 y 3 habitaciones a minutos de Downtown Hollywood, Hollywood Beach, el Aeropuerto Internacional Fort Lauderdale-Hollywood y las mejores zonas de compras, gastronomía y entretenimiento. Cada residencia cuenta con acabados contemporáneos, cocinas de diseño con cubiertas de cuarzo, electrodomésticos Bosch, lavadora y secadora en la unidad, ventanas de piso a techo y balcones privados, con una piscina estilo resort de 85 pies, cancha de pickleball en la azotea, spa y cold plunge, cine y servicio de transporte para residentes.',
+        },
+        address: '2100 N Federal Highway, Hollywood, FL 33020',
+        units: {
+            en: 'Studio, 1-, 2- and 3-bedroom residences',
+            es: 'Residencias de estudio, 1, 2 y 3 habitaciones'
+        },
+        type: 'resort',
+        status: 'completed',
+        amenities: [
+            {en: '85-ft resort-style pool', es: 'Piscina estilo resort de 85 pies'},
+            {en: 'Sun deck with private cabanas', es: 'Solárium con cabanas privadas'},
+            {en: 'Outdoor grilling and entertainment area', es: 'Área de parrillas y entretenimiento al aire libre'},
+            {en: 'Spa and cold plunge', es: 'Spa y cold plunge'},
+            {en: 'Rooftop pickleball court', es: 'Cancha de pickleball en la azotea'},
+            {en: 'State-of-the-art fitness center, yoga and Pilates room', es: 'Gimnasio de última generación y sala de yoga y Pilates'},
+            {en: 'Movie theater and podcast room', es: 'Cine y sala de podcast'},
+            {en: 'Co-working lounge and conference room', es: 'Salón de co-working y sala de conferencias'},
+            {en: 'Pet bark park and children\'s playground', es: 'Parque para mascotas y área de juegos infantil'},
+            {en: 'Exclusive resident shuttle transportation', es: 'Transporte exclusivo para residentes'},
+        ],
+        features: [
+            {en: 'Designer kitchens with quartz countertops and Bosch appliances', es: 'Cocinas de diseño con cubiertas de cuarzo y electrodomésticos Bosch'},
+            {en: 'In-unit washer and dryer', es: 'Lavadora y secadora en la unidad'},
+            {en: 'Floor-to-ceiling windows and private balconies', es: 'Ventanas de piso a techo y balcones privados'},
+            {en: 'On-site storage lockers and bicycle room with repair station', es: 'Bodegas en el sitio y cuarto de bicicletas con estación de reparación'},
+        ],
+        image: '/images/projects/21-hollywood/01-entrance.jpg',
+        thumbnail: '/images/projects/21-hollywood/thumbnail.jpg',
+        gallery: [
+            '/images/projects/21-hollywood/01-entrance.jpg',
+            '/images/projects/21-hollywood/02-building-day.jpg',
+            '/images/projects/21-hollywood/03-courtyard.jpg',
+            '/images/projects/21-hollywood/04-building-dusk.jpg',
+            '/images/projects/21-hollywood/05-pool-deck.jpg',
+            '/images/projects/21-hollywood/06-pool-aerial.jpg',
+            '/images/projects/21-hollywood/07-aerial.jpg',
+            '/images/projects/21-hollywood/08-cabanas.jpg',
+            '/images/projects/21-hollywood/09-pool.jpg',
+            '/images/projects/21-hollywood/10-lobby.jpg',
+            '/images/projects/21-hollywood/11-fitness.jpg',
+            '/images/projects/21-hollywood/12-coworking.jpg',
+            '/images/projects/21-hollywood/13-lounge.jpg',
+            '/images/projects/21-hollywood/14-theater.jpg',
+            '/images/projects/21-hollywood/15-kitchen.jpg',
+            '/images/projects/21-hollywood/16-living-room.jpg',
+            '/images/projects/21-hollywood/17-bedroom.jpg',
+            '/images/projects/21-hollywood/18-terrace-view.jpg',
+        ],
+        factsheetPdf: '/images/projects/21-hollywood/hoja.pdf',
     },
     {
         id: 'alba-palm-beach',
@@ -2023,6 +2191,83 @@ const projectSeeds: ProjectSeed[] = [
         ],
     },
     {
+        id: 'palm-tree-residences',
+        name: 'Palm Tree Residences Miami',
+        areaId: 'downtown',
+        areaName: 'Downtown Miami',
+        tagline: {
+            en: 'Fully furnished, hospitality-driven living in Downtown Miami\'s entertainment corridor',
+            es: 'Vida totalmente amueblada con servicios de hospitalidad en el corredor de entretenimiento de Downtown Miami'
+        },
+        description: {
+            en: 'Palm Tree Residences Miami rises 37 stories at 31 NW 10th Street in the heart of Downtown Miami\'s entertainment corridor. The tower holds 483 residences — Junior Suites, Junior Suites + Den, 1 Bed + Den, 2 and 3 Bedrooms, plus 8 penthouses — each delivered completely finished and furnished, with no rental restrictions. Prices start in the $500,000s for studios and reach $1.8 million for three-bedroom residences, with an HOA of $1.79 per square foot. Hospitality-inspired services include a beach club, two complimentary vehicles for residents, concierge, front desk, a full security team, pool attendants with towel and water service, a spa and gym, valet and bellman service, and newspaper delivery. Delivery is expected in Q1 2030.',
+            es: 'Palm Tree Residences Miami se eleva 37 pisos en 31 NW 10th Street, en el corazón del corredor de entretenimiento de Downtown Miami. La torre cuenta con 483 residencias — Junior Suites, Junior Suites + Den, 1 dormitorio + Den, 2 y 3 dormitorios, además de 8 penthouses — todas entregadas completamente terminadas y amuebladas, sin restricciones de alquiler. Los precios comienzan en los $500,000 para estudios y llegan hasta $1.8 millones para los de tres habitaciones, con un HOA de $1.79 por pie cuadrado. Los servicios inspirados en hospitalidad incluyen club de playa, 2 vehículos de cortesía para residentes, concierge, recepción, equipo completo de seguridad, asistentes de piscina con servicio de toallas y agua, spa y gimnasio, servicio de valet y botones, y entrega de periódicos. Entrega estimada en el primer trimestre de 2030.',
+        },
+        address: '31 NW 10th Street, Miami, FL 33136',
+        floors: 37,
+        units: {
+            en: '483 residences, Junior Suites to 3 Bedrooms plus 8 penthouses',
+            es: '483 residencias, de Junior Suites a 3 dormitorios más 8 penthouses'
+        },
+        completionYear: '2030',
+        priceFrom: '$500K',
+        type: 'resort',
+        status: 'pre-construction',
+        featured: true,
+        amenities: [
+            {en: 'Beach club', es: 'Club de playa'},
+            {en: '2 complimentary vehicles for residents', es: '2 vehículos de cortesía para residentes'},
+            {en: 'Concierge and front desk', es: 'Concierge y recepción'},
+            {en: 'Full security team', es: 'Equipo completo de seguridad'},
+            {
+                en: 'Pool attendants with towel and water service',
+                es: 'Asistentes de piscina con servicio de toallas y agua'
+            },
+            {en: 'Spa and gym with towel and water service', es: 'Spa y gimnasio con servicio de toallas y agua'},
+            {en: 'Rooftop pool deck and padel court', es: 'Terraza de piscina en la azotea y cancha de pádel'},
+            {en: 'Valet and bellman service', es: 'Servicio de valet y botones'},
+            {en: 'Newspaper delivery service', es: 'Servicio de entrega de periódicos'},
+            {
+                en: 'No rental restrictions',
+                es: 'Sin restricciones de alquiler'
+            },
+        ],
+        features: [
+            {
+                en: 'Delivered completely finished and furnished',
+                es: 'Entregadas completamente terminadas y amuebladas'
+            },
+            {
+                en: 'Junior Suites (avg. 501 sq ft), Junior Suites + Den (626), 1 Bed + Den (605), 2 Bed (857), 3 Bed (1,209) and Penthouses (1,390)',
+                es: 'Junior Suites (prom. 501 pies²), Junior Suites + Den (626), 1 dormitorio + Den (605), 2 dormitorios (857), 3 dormitorios (1,209) y Penthouses (1,390)'
+            },
+            {en: 'HOA of $1.79 per square foot', es: 'HOA de $1.79 por pie cuadrado'},
+            {
+                en: 'Deposit structure: 10% at contract, 10% at 6 months, 10% at groundbreaking (April 2027), 10% at groundbreaking anniversary',
+                es: 'Estructura de depósitos: 10% al contrato, 10% a los 6 meses, 10% al inicio de obra (abril 2027), 10% al aniversario del inicio de obra'
+            },
+            {en: 'Estimated delivery Q1 2030', es: 'Entrega estimada en el primer trimestre de 2030'},
+        ],
+        image: '/images/projects/palm-tree-residences/01-hero.jpg',
+        thumbnail: '/images/projects/palm-tree-residences/thumbnail.jpg',
+        gallery: [
+            '/images/projects/palm-tree-residences/01-hero.jpg',
+            '/images/projects/palm-tree-residences/02-rooftop-pool-deck.jpg',
+            '/images/projects/palm-tree-residences/03-ground-level-venue.jpg',
+            '/images/projects/palm-tree-residences/04-lobby.jpg',
+            '/images/projects/palm-tree-residences/05-reception.jpg',
+            '/images/projects/palm-tree-residences/06-gym.jpg',
+            '/images/projects/palm-tree-residences/07-padel-court.jpg',
+            '/images/projects/palm-tree-residences/08-office.jpg',
+            '/images/projects/palm-tree-residences/09-living-room.jpg',
+            '/images/projects/palm-tree-residences/10-kitchen.jpg',
+            '/images/projects/palm-tree-residences/11-primary-bedroom.jpg',
+            '/images/projects/palm-tree-residences/12-primary-bathroom.jpg',
+        ],
+        factsheetPdf: '/images/projects/palm-tree-residences/hoja.pdf',
+        floorplansPdf: '/images/projects/palm-tree-residences/planos.pdf',
+    },
+    {
         id: 'one-twenty-signature',
         name: 'One Twenty Signature',
         areaId: 'brickell',
@@ -2250,16 +2495,6 @@ const projectSeeds: ProjectSeed[] = [
         areaId: 'downtown',
         areaName: 'Downtown Miami',
         tagline: {en: 'One West 12 Miami in Downtown Miami', es: 'One West 12 Miami en Downtown Miami'},
-        priceFrom: '$550K',
-        type: 'luxury',
-        status: 'pre-construction'
-    },
-    {
-        id: 'palm-tree-residences',
-        name: 'Palm Tree Residences',
-        areaId: 'downtown',
-        areaName: 'Downtown Miami',
-        tagline: {en: 'Palm Tree Residences in Downtown Miami', es: 'Palm Tree Residences en Downtown Miami'},
         priceFrom: '$550K',
         type: 'luxury',
         status: 'pre-construction'

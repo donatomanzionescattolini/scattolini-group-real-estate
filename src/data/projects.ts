@@ -1426,6 +1426,7 @@ const projectSeeds: ProjectSeed[] = [
             '/images/projects/botanic-residences/16-view.jpg',
         ],
         factsheetPdf: '/images/projects/botanic-residences/hoja.pdf',
+        videoUrl: '/images/projects/botanic-residences/video.mp4',
         floorplansPdf: '/images/projects/botanic-residences/planos.pdf',
     },
     {
@@ -2265,6 +2266,7 @@ const projectSeeds: ProjectSeed[] = [
             '/images/projects/palm-tree-residences/12-primary-bathroom.jpg',
         ],
         factsheetPdf: '/images/projects/palm-tree-residences/hoja.pdf',
+        videoUrl: '/images/projects/palm-tree-residences/video.mp4',
         floorplansPdf: '/images/projects/palm-tree-residences/planos.pdf',
     },
     {
